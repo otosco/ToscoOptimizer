@@ -12,7 +12,7 @@ public sealed class CatalogValidationException : Exception
 /// <summary>Parser e validador do catálogo declarativo (tweaks.json / custom_tweaks.json).</summary>
 public static class TweakCatalog
 {
-    public static readonly string[] TiposAcao = { "registry", "service", "bcdedit", "powercfg", "nic_property", "tcp_interface", "device_property", "schtask" };
+    public static readonly string[] TiposAcao = { "registry", "service", "bcdedit", "powercfg", "nic_property", "tcp_interface", "device_property", "schtask", "nvapi_drs" };
     public static readonly string[] TiposValor = { "dword", "qword", "string", "expand_string", "multi_string", "binary" };
 
     public const string JustificativaPersonalizado = "Ajuste personalizado: o Tosco não mediu o ganho; o rótulo marginal é o mais conservador possível.";
@@ -201,6 +201,21 @@ public static class TweakCatalog
                 Req("palavra_chave", a.PalavraChave); Req("caminho", a.Caminho); Req("nome", a.Nome);
                 if (a.PalavraChave != null && !a.PalavraChave.Contains(':')) erros.Add($"{p}: palavra_chave deve ser 'BARRAMENTO:Classe' (ex.: PCI:Display)");
                 if (!a.Ausente) Req("valor", a.Valor);
+                break;
+            case "nvapi_drs":
+                // nome = id do setting DRS em hex ("0x1057EB71"); valor = DWORD decimal. Só settings conhecidos e valores que o Tosco aplica.
+                Req("nome", a.Nome);
+                if (a.Nome != null)
+                {
+                    var def = Nvidia.NvDrsSettings.TentaParseId(a.Nome, out var nvId) ? Nvidia.NvDrsSettings.Buscar(nvId) : null;
+                    if (def is null) { erros.Add($"{p}: setting NVIDIA DRS desconhecido '{a.Nome}'"); break; }
+                    if (!a.Ausente)
+                    {
+                        Req("valor", a.Valor);
+                        if (a.Valor != null && !(uint.TryParse(a.Valor, out var nvVal) && def.ValoresAplicaveis.Contains(nvVal)))
+                            erros.Add($"{p}: valor '{a.Valor}' não permitido para {def.Nome}");
+                    }
+                }
                 break;
             case "schtask":
                 Req("nome", a.Nome);

@@ -155,6 +155,12 @@ public sealed class DiagnosticsService
                 Loc.T("Standby é cache de arquivos reaproveitável: o Windows a libera sob demanda, então um valor alto sozinho NÃO é problema. Limpar só ajuda em casos de stutter por Standby gigante com pouca RAM livre; depois da limpeza o cache precisa ser reconstruído do disco."));
         });
 
+        Add(() =>
+        {
+            var u = UptimeService.Atual();
+            return new("uptime", Loc.T("Tempo ligado (uptime)"), Loc.T("{0:0.#} dias", u.Dias), u.Longo ? "atencao" : "ok", u.Mensagem);
+        });
+
         return itens;
     }
 

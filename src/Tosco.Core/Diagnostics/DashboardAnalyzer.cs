@@ -80,6 +80,13 @@ public static class DashboardAnalyzer
         if (gm != null && gm.Nivel == "atencao")
             r.Add(new("game_mode", Loc.T("Modo de Jogo do Windows está desativado"), "atencao", gm.Explicacao, Loc.T("Baixo, sem custo"), "gpu", new[] { "sys_game_mode_on" }));
 
+        var uptime = D("uptime");
+        if (uptime != null && uptime.Nivel == "atencao")
+        {
+            r.Add(new("uptime", Loc.T("PC ligado há {0} sem reiniciar", uptime.Valor), "atencao", uptime.Explicacao,
+                Loc.T("Baixo a Médio em fluidez e 1% Low; efeito real e sem custo"), null, Array.Empty<string>()));
+        }
+
         var ram = D("ram");
         if (ram != null && ram.Nivel == "atencao")
             r.Add(new("ram_livre", Loc.T("Pouca RAM livre agora"), "atencao", ram.Valor + ". " + ram.Explicacao, Loc.T("Alto em 1% Low enquanto durar"), "debloat", Array.Empty<string>()));

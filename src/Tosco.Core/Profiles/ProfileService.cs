@@ -47,14 +47,19 @@ public sealed class ProfileService
     // só quando o usuário os liga um a um.
     private static readonly HashSet<string> SomenteManual = new(StringComparer.OrdinalIgnoreCase)
     {
-        "debloat_disable_wsearch", "net_disable_teredo_policy", "debloat_svchost_no_split", "kernel_ntfs_disable_8dot3_creation"
+        "debloat_disable_wsearch", "net_disable_teredo_policy", "debloat_svchost_no_split", "kernel_ntfs_disable_8dot3_creation",
+        "debloat_disable_spooler", "kernel_fast_shutdown_timeouts", "gpu_disable_d3cold",
+        // Driver NVIDIA: energia em desempenho máximo (calor/consumo constantes) e cache de shader sem limite (disco) ficam fora dos perfis.
+        "nvidia_drs_power_max_performance", "nvidia_drs_shader_cache_unlimited"
     };
 
     // O perfil Equilibrado fica no conservador: sem mudanças visuais, de inicialização ou de agendador.
     private static readonly HashSet<string> ExclusoesEquilibrado = new(StringComparer.OrdinalIgnoreCase)
     {
         "cpu_prio_sep_competitivo", "gpu_disable_transparency", "gpu_disable_window_animations",
-        "debloat_classic_context_menu", "kernel_disable_fast_startup"
+        "debloat_classic_context_menu", "kernel_disable_fast_startup", "debloat_browsers_no_background",
+        // Mudam o comportamento global do driver (tearing, limite de fila, refresh): só no Competitivo, nunca no perfil do dia a dia.
+        "nvidia_drs_vsync_off", "nvidia_drs_prerender_limit_1", "nvidia_drs_refresh_rate_max"
     };
 
     private static readonly JsonSerializerOptions Json = new()

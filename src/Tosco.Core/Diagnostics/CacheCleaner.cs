@@ -1,10 +1,65 @@
 namespace Tosco.Core.Diagnostics;
 
-public sealed record CacheAlvo(string Id, string Nome, string Caminho, string Aviso, bool MarcadoPadrao = true);
+/// <param name="Servicos">Serviços do Windows que seguram arquivos deste cache: são parados antes da limpeza e reiniciados depois (só os que estavam rodando). Se algum não parar, o alvo é pulado.</param>
+public sealed record CacheAlvo(string Id, string Nome, string Caminho, string Aviso, bool MarcadoPadrao = true, IReadOnlyList<string>? Servicos = null);
 
 public sealed record CacheMedida(string Id, string Nome, string Caminho, bool Existe, double Mb, int Arquivos, string Aviso, bool MarcadoPadrao = true);
 
 public sealed record LimpezaCacheResult(double LiberadoMb, int ArquivosRemovidos, int ArquivosEmUso, IReadOnlyList<CacheMedida> Detalhes, IReadOnlyList<string> Falhas);
+
+public enum EstadoServico { Inexistente, Parado, Rodando, Transitorio }
+
+/// <summary>Controle mínimo de serviços do Windows (abstração para testes).</summary>
+public interface IServicoWindows
+{
+    EstadoServico Estado(string nome);
+    /// <summary>Pede a parada e espera até o tempo limite. Retorna true se o serviço terminou parado.</summary>
+    bool Parar(string nome, TimeSpan limite);
+    void Iniciar(string nome, TimeSpan limite);
+}
+
+public sealed class SistemaServicoWindows : IServicoWindows
+{
+    public EstadoServico Estado(string nome)
+    {
+        try
+        {
+            using var sc = new System.ServiceProcess.ServiceController(nome);
+            return sc.Status switch
+            {
+                System.ServiceProcess.ServiceControllerStatus.Stopped => EstadoServico.Parado,
+                System.ServiceProcess.ServiceControllerStatus.Running => EstadoServico.Rodando,
+                _ => EstadoServico.Transitorio
+            };
+        }
+        catch { return EstadoServico.Inexistente; }
+    }
+
+    public bool Parar(string nome, TimeSpan limite)
+    {
+        try
+        {
+            using var sc = new System.ServiceProcess.ServiceController(nome);
+            if (sc.Status == System.ServiceProcess.ServiceControllerStatus.Stopped) return true;
+            sc.Stop();
+            sc.WaitForStatus(System.ServiceProcess.ServiceControllerStatus.Stopped, limite);
+            return sc.Status == System.ServiceProcess.ServiceControllerStatus.Stopped;
+        }
+        catch { return false; }
+    }
+
+    public void Iniciar(string nome, TimeSpan limite)
+    {
+        try
+        {
+            using var sc = new System.ServiceProcess.ServiceController(nome);
+            if (sc.Status == System.ServiceProcess.ServiceControllerStatus.Running) return;
+            sc.Start();
+            sc.WaitForStatus(System.ServiceProcess.ServiceControllerStatus.Running, limite);
+        }
+        catch { /* o Windows reinicia o serviço sob demanda */ }
+    }
+}
 
 /// <summary>
 /// Limpeza de caches temporários com cálculo real de espaço liberado. Só apaga conteúdo de pastas de cache conhecidas
@@ -14,11 +69,14 @@ public sealed class CacheCleaner
 {
     private readonly IReadOnlyList<CacheAlvo> _alvos;
     private readonly bool _validarCaminhos;
+    private readonly IServicoWindows _servicos;
+    private static readonly TimeSpan LimiteServico = TimeSpan.FromSeconds(10);
 
-    public CacheCleaner(IEnumerable<CacheAlvo>? alvos = null)
+    public CacheCleaner(IEnumerable<CacheAlvo>? alvos = null, IServicoWindows? servicos = null)
     {
         _validarCaminhos = alvos is null; // alvos injetados (testes) já são pastas temporárias controladas
         _alvos = (alvos ?? AlvosPadrao()).ToList();
+        _servicos = servicos ?? new SistemaServicoWindows();
     }
 
     public static IReadOnlyList<CacheAlvo> AlvosPadrao()
@@ -27,7 +85,8 @@ public sealed class CacheCleaner
         var roaming = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
         var perfil = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
         var windows = Environment.GetFolderPath(Environment.SpecialFolder.Windows);
-        var lowLevel = Path.Combine(perfil, "AppData", "LocalLow", "NVIDIA");
+        var lowRoot = Path.Combine(perfil, "AppData", "LocalLow");
+        var lowLevel = Path.Combine(lowRoot, "NVIDIA");
         return new List<CacheAlvo>
         {
             new("temp_usuario", Loc.K("Arquivos temporários do usuário (%TEMP%)"), Path.GetTempPath().TrimEnd('\\'),
@@ -48,6 +107,21 @@ public sealed class CacheCleaner
                 Loc.K("Cache de shaders OpenGL; recriado automaticamente (primeiro launch mais lento).")),
             new("nvidia_computecache", Loc.K("NVIDIA ComputeCache (CUDA/OpenCL)"), Path.Combine(roaming, "NVIDIA", "ComputeCache"),
                 Loc.K("Cache de kernels de computação (CUDA/OpenCL); recompilado sob demanda, apps que usam GPU podem demorar mais na primeira execução.")),
+            new("amd_dxcache", Loc.K("AMD DxCache (shaders DirectX)"), Path.Combine(local, "AMD", "DxCache"),
+                Loc.K("Cache de shaders DirectX 11 da AMD; recriado pelo driver. O primeiro launch dos jogos pode ter stutter único enquanto os shaders são recompilados.")),
+            new("amd_dxccache", Loc.K("AMD DxcCache (shaders DirectX 12)"), Path.Combine(local, "AMD", "DxcCache"),
+                Loc.K("Cache de shaders DirectX 12 da AMD; recriado pelo driver (primeiro launch mais lento).")),
+            new("amd_glcache", Loc.K("AMD GLCache (shaders OpenGL)"), Path.Combine(local, "AMD", "GLCache"),
+                Loc.K("Cache de shaders OpenGL da AMD; recriado automaticamente (primeiro launch mais lento).")),
+            new("amd_vkcache", Loc.K("AMD VkCache (shaders Vulkan)"), Path.Combine(local, "AMD", "VkCache"),
+                Loc.K("Cache de shaders Vulkan da AMD; recriado automaticamente (primeiro launch mais lento).")),
+            new("intel_shadercache", Loc.K("Intel ShaderCache (Local)"), Path.Combine(local, "Intel", "ShaderCache"),
+                Loc.K("Cache de shaders da GPU Intel; recriado pelo driver. O primeiro launch dos jogos pode ser mais lento.")),
+            new("intel_shadercache_lowlow", Loc.K("Intel ShaderCache (LocalLow)"), Path.Combine(lowRoot, "Intel", "ShaderCache"),
+                Loc.K("Cache de shaders da GPU Intel (LocalLow); recriado pelo driver (primeiro launch mais lento).")),
+            new("fontcache", Loc.K("Cache de fontes do Windows (FontCache) — opcional"), Path.Combine(windows, "ServiceProfiles", "LocalService", "AppData", "Local", "FontCache"),
+                Loc.K("OPCIONAL, desmarcado por padrão. Só ajuda se as fontes aparecem erradas ou corrompidas; não dá ganho de FPS. O Tosco para o serviço FontCache, apaga o cache e reinicia o serviço; se ele não parar, o item é pulado. O Windows reconstrói o cache e a primeira abertura de apps com muitas fontes pode ser mais lenta."),
+                MarcadoPadrao: false, Servicos: new[] { "FontCache", "FontCache3.0.0.0" }),
             new("prefetch", Loc.K("Prefetch do Windows (%WINDIR%\\Prefetch) — opcional"), Path.Combine(windows, "Prefetch"),
                 Loc.K("OPCIONAL, desmarcado por padrão. O Prefetch acelera o carregamento dos programas; limpar normalmente PIORA o primeiro carregamento dos apps e NÃO dá ganho de FPS. O Windows o reconstrói com o uso."),
                 MarcadoPadrao: false),
@@ -78,12 +152,41 @@ public sealed class CacheCleaner
                 falhas.Add(Loc.T("{0}: caminho recusado por segurança ({1})", Loc.T(a.Nome), a.Caminho));
                 continue;
             }
-            var (bytes, n) = Percorrer(a.Caminho, apagar: true, out var uso, out var erros);
+            var parados = new List<string>();
+            if (a.Servicos is { Count: > 0 } && !PararServicos(a.Servicos, parados))
+            {
+                ReiniciarServicos(parados);
+                falhas.Add(Loc.T("{0}: o serviço do Windows que usa este cache não parou; item ignorado, nada foi apagado.", Loc.T(a.Nome)));
+                detalhes.Add(new CacheMedida(a.Id, Loc.T(a.Nome), a.Caminho, Directory.Exists(a.Caminho), 0, 0, Loc.T(a.Aviso), a.MarcadoPadrao));
+                continue;
+            }
+            long bytes; int n, uso; List<string> erros;
+            try { (bytes, n) = Percorrer(a.Caminho, apagar: true, out uso, out erros); }
+            finally { ReiniciarServicos(parados); }
             total += bytes; removidos += n; emUso += uso;
             falhas.AddRange(erros.Take(3).Select(e => $"{Loc.T(a.Nome)}: {e}"));
             detalhes.Add(new CacheMedida(a.Id, Loc.T(a.Nome), a.Caminho, Directory.Exists(a.Caminho), Mb(bytes), n, Loc.T(a.Aviso), a.MarcadoPadrao));
         }
         return new LimpezaCacheResult(Mb(total), removidos, emUso, detalhes, falhas);
+    }
+
+    /// <summary>Para os serviços que estiverem rodando (registrando em <paramref name="parados"/> os que foram parados). False se algum não parar.</summary>
+    private bool PararServicos(IReadOnlyList<string> nomes, List<string> parados)
+    {
+        foreach (var nome in nomes)
+        {
+            var estado = _servicos.Estado(nome);
+            if (estado == EstadoServico.Inexistente || estado == EstadoServico.Parado) continue;
+            if (!_servicos.Parar(nome, LimiteServico)) return false;
+            parados.Add(nome);
+        }
+        return true;
+    }
+
+    private void ReiniciarServicos(List<string> parados)
+    {
+        for (int i = parados.Count - 1; i >= 0; i--) _servicos.Iniciar(parados[i], LimiteServico);
+        parados.Clear();
     }
 
     private List<CacheAlvo> Selecionar(IEnumerable<string>? ids, bool soPadrao = false)

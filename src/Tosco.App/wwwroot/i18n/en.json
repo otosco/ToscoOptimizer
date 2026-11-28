@@ -178,8 +178,8 @@
  "factory.toastOk": "Restored ({n} items). Restart Windows.",
  "factory.toastErr": "Restore finished with errors: see the log.",
  "booster.transparency": "Transparency: what the session does",
- "booster.does": "When a game from the list opens: High priority on the game process (outside Safe Mode), game affinity on the P-Cores / CCD0, heavy background apps isolated on the E-Cores / CCD1 and Standby List cleanup.",
- "booster.doesNot": "It does not change the Registry, does not close programs and does not persist anything. It does not create FPS out of thin air: on CPUs without P/E-Cores or multiple CCDs the main effect is just the priority.",
+ "booster.does": "When a game from the list opens: High priority on the game process (outside Safe Mode), game affinity on the P-Cores / CCD0, heavy background apps isolated on the E-Cores / CCD1 and Standby List cleanup. Optionally, it holds the timer at 0.5 ms only while the game runs.",
+ "booster.doesNot": "It does not change the Registry, does not close programs and does not persist, install or schedule anything. It does not create FPS out of thin air: on CPUs without P/E-Cores or multiple CCDs the main effect is just the priority.",
  "booster.when": "With many apps open in the background (browser, Discord, launcher). It reverts everything automatically when the game closes or the session ends.",
  "booster.readingStatus": "Reading status",
  "booster.loadingList": "Loading list",
@@ -301,5 +301,14 @@
  "init.needHost": "This interface needs the Tosco.exe host (WebView2). Open the application through the executable.",
  "init.noBridge": "window.chrome.webview missing: IPC bridge unavailable.",
  "init.stateLoaded": "State loaded: {n} compatible tweak(s), {hw} hidden by hardware, {ac} by Safe Mode.",
- "init.loadFail": "Failed to load state: {msg}"
+ "init.loadFail": "Failed to load state: {msg}",
+ "booster.uptimeTitle": "Restart before playing?",
+ "booster.timerLabel": "0.5 ms timer while the game runs (optional)",
+ "booster.timerHint": "Tosco requests a 0.5 ms timer resolution only while a game from the list is open and hands it back to Windows when the game closes or the session ends; if the app closes, Windows undoes the request by itself. Nothing is installed or scheduled. The real gain varies by Windows version and CPU: on recent Windows 11 the request is per process and usually affects the game little. Measure before and after.",
+ "booster.timerActive": "Timer requested: {ms} ms in effect",
+ "booster.timerWaiting": "Timer waiting for a game to open",
+ "nv.title": "NVIDIA driver (global profile)",
+ "nv.gpuDriver": "GPU: {gpu} | Driver: {driver}",
+ "nv.info": "The \"NVIDIA driver\" tweaks use the API of your installed driver (the same global profile as the NVIDIA Control Panel). Each original value is saved to the backup before changing, and \"Revert\" restores exactly what was there, or removes the override. Nothing is downloaded or installed.",
+ "nv.unavailable": "NVIDIA driver section disabled: {motivo}"
 }

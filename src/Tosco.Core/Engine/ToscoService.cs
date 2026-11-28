@@ -4,6 +4,7 @@ using Tosco.Core.Diagnostics;
 using Tosco.Core.Diff;
 using Tosco.Core.Hardware;
 using Tosco.Core.Models;
+using Tosco.Core.Nvidia;
 using Tosco.Core.Profiles;
 
 namespace Tosco.Core.Engine;
@@ -12,6 +13,13 @@ namespace Tosco.Core.Engine;
 /// Fachada usada pela UI: monta o estado real (Verify-on-Load), aplica filtros de hardware/anti-cheat
 /// também no momento de aplicar (defesa no backend, não só na UI) e expõe backup, diff, booster e diagnósticos.
 /// </summary>
+/// <summary>Resumo da seção Driver NVIDIA para a UI.</summary>
+public sealed record NvidiaInfo(
+    [property: System.Text.Json.Serialization.JsonPropertyName("disponivel")] bool Disponivel,
+    [property: System.Text.Json.Serialization.JsonPropertyName("motivo")] string? Motivo,
+    [property: System.Text.Json.Serialization.JsonPropertyName("gpu")] string Gpu,
+    [property: System.Text.Json.Serialization.JsonPropertyName("driver")] string Driver);
+
 public sealed class ToscoService
 {
     private readonly RegistryAccessor _reg;
@@ -19,21 +27,23 @@ public sealed class ToscoService
     private readonly TweakEngine _engine;
     private readonly ActionExecutor _exec;
     private readonly GameBoosterService _booster;
+    private readonly INvApiDrs _nv;
 
     public IReadOnlyList<TweakDefinition> Catalogo { get; }
     public HardwareProfile Hardware { get; }
     public BackupStore Backup { get; }
 
     public ToscoService(IReadOnlyList<TweakDefinition> catalogo, HardwareProfile hardware, RegistryAccessor reg,
-                        ICommandRunner runner, BackupStore backup, GameBoosterService? booster = null)
+                        ICommandRunner runner, BackupStore backup, GameBoosterService? booster = null, INvApiDrs? nv = null)
     {
+        _nv = nv ?? new NvApiIndisponivel();
         Catalogo = catalogo;
         Hardware = hardware;
         _reg = reg;
         _runner = runner;
         Backup = backup;
-        _engine = new TweakEngine(reg, runner, backup);
-        _exec = new ActionExecutor(reg, runner);
+        _engine = new TweakEngine(reg, runner, backup, _nv);
+        _exec = new ActionExecutor(reg, runner, _nv);
         _booster = booster ?? new GameBoosterService(jogosPath: GameBoosterService.JogosPathPadrao);
     }
 
@@ -57,6 +67,7 @@ public sealed class ToscoService
         {
             anticheats_detectados = antiCheats,
             hardware = Hardware,
+            nvidia = EstadoNvidia(),
             tweaks = visiveis,
             ocultos_hardware = ocultosHardware,
             ocultos_anticheat = ocultosAntiCheat,
@@ -64,6 +75,19 @@ public sealed class ToscoService
             backup_entradas = Backup.Count,
             backup_caminho = Backup.FilePath
         };
+    }
+
+    /// <summary>
+    /// Seção "Driver NVIDIA": GPU e driver detectados + se a NvAPI está disponível. Quando não está, o motivo honesto
+    /// (sem GPU NVIDIA, sem nvapi64.dll ou falha ao iniciar) e a seção fica desativada, sem erro.
+    /// </summary>
+    public NvidiaInfo EstadoNvidia()
+    {
+        bool temGpu = Hardware.BuildTags().Contains("gpu_nvidia");
+        if (!temGpu)
+            return new NvidiaInfo(false, Loc.T("Nenhuma GPU NVIDIA foi detectada neste PC."), "", "");
+        var disp = _nv.Disponibilidade == NvApiDisponibilidade.Disponivel;
+        return new NvidiaInfo(disp, disp ? null : _nv.MotivoIndisponivel, Hardware.NvidiaGpu, Hardware.NvidiaDriver);
     }
 
     private (TweakDefinition? tweak, string? erro) Resolver(string id, bool modoSeguro)
@@ -74,6 +98,8 @@ public sealed class ToscoService
             return (null, Loc.T("'{0}' está bloqueado pelo Modo Seguro Anti-Cheat (altera HVCI/VBS/TPM/DEP/CFG/testsigning). Desative o modo para aplicar.", CatalogI18n.Titulo(t)));
         if (!TweakFilter.MatchesHardware(t, Hardware))
             return (null, Loc.T("'{0}' não é compatível com o hardware/versão do Windows detectado.", CatalogI18n.Titulo(t)));
+        if (t.Aplicar.Any(a => a.Tipo == "nvapi_drs") && EstadoNvidia() is { Disponivel: false } nvi)
+            return (null, Loc.T("'{0}' está indisponível: {1}", CatalogI18n.Titulo(t), nvi.Motivo));
         return (t, null);
     }
 
@@ -216,7 +242,11 @@ public sealed class ToscoService
     public object BoosterAdicionarJogo(string exe) { _booster.AdicionarJogo(exe); return _booster.Jogos; }
     public object BoosterRemoverJogo(string exe) { _booster.RemoverJogo(exe); return _booster.Jogos; }
     /// <summary>No Modo Seguro Anti-Cheat o processo do jogo não é tocado (só apps de fundo e Standby).</summary>
-    public object BoosterSessaoIniciar(bool modoSeguro) => _booster.IniciarSessao(tocarProcessoDoJogo: !modoSeguro);
+    public object BoosterSessaoIniciar(bool modoSeguro, bool resolucaoTimer = false) => _booster.IniciarSessao(tocarProcessoDoJogo: !modoSeguro, resolucaoTimer: resolucaoTimer);
+    /// <summary>Pré-checagem antes de jogar: hoje, só o aviso de uptime longo (reiniciar é uma das causas reais de melhora percebida).</summary>
+    public object BoosterPreChecagem() => new { uptime = UptimeService.Atual() };
+    /// <summary>Chamado ao fechar o app: devolve prioridades, afinidades e o timer pedidos pela sessão do Game Booster.</summary>
+    public void EncerrarTudo() { try { _booster.EncerrarSessao(); } catch { /* o processo vai terminar de qualquer forma */ } }
     public object BoosterSessaoEncerrar() => _booster.EncerrarSessao();
     public object BoosterSessaoStatus() => _booster.Tick();
 

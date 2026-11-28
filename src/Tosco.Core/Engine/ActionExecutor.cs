@@ -1,6 +1,7 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Tosco.Core.Models;
+using Tosco.Core.Nvidia;
 
 namespace Tosco.Core.Engine;
 
@@ -17,11 +18,13 @@ public sealed class ActionExecutor
 
     private readonly RegistryAccessor _reg;
     private readonly ICommandRunner _runner;
+    private readonly INvApiDrs _nv;
 
-    public ActionExecutor(RegistryAccessor reg, ICommandRunner runner)
+    public ActionExecutor(RegistryAccessor reg, ICommandRunner runner, INvApiDrs? nv = null)
     {
         _reg = reg;
         _runner = runner;
+        _nv = nv ?? new NvApiIndisponivel();
     }
 
     public const string TcpInterfacesPath = @"SYSTEM\CurrentControlSet\Services\Tcpip\Parameters\Interfaces";
@@ -121,6 +124,11 @@ public sealed class ActionExecutor
 
             case "device_property":
                 return ExpandDeviceProperty(a);
+            case "nvapi_drs":
+                // Só existe alvo se a NvAPI está disponível e o setting é um dos suportados (ids desconhecidos nunca são tocados).
+                if (_nv.Disponibilidade != NvApiDisponibilidade.Disponivel) return new List<TweakAction>();
+                return NvDrsSettings.TentaParseId(a.Nome, out var nvId) && NvDrsSettings.Buscar(nvId) is not null
+                    ? new List<TweakAction> { a } : new List<TweakAction>();
 
             case "schtask":
             {
@@ -160,8 +168,12 @@ public sealed class ActionExecutor
         "bcdedit" => $"bcdedit|{c.Configuracao}".ToLowerInvariant(),
         "powercfg" => $"powercfg|{c.Subgrupo}|{c.Configuracao}".ToLowerInvariant(),
         "schtask" => $"schtask|{c.Nome}".ToLowerInvariant(),
+        "nvapi_drs" => $"nvapi_drs|{NvDrsSettings.Chave(NvId(c))}",
         _ => throw new NotSupportedException(c.Tipo)
     };
+
+    private static uint NvId(TweakAction c)
+        => NvDrsSettings.TentaParseId(c.Nome, out var id) ? id : throw new ArgumentException(Loc.T("Id de setting NVIDIA inválido: {0}", c.Nome));
 
     public static string Describe(TweakAction c) => c.Tipo switch
     {
@@ -169,6 +181,7 @@ public sealed class ActionExecutor
         "bcdedit" => $"bcdedit {c.Configuracao}",
         "powercfg" => $"powercfg {c.Subgrupo}/{c.Configuracao} (AC)",
         "schtask" => Loc.T("tarefa agendada {0}", c.Nome),
+        "nvapi_drs" => Loc.T("Driver NVIDIA (Base Profile) :: {0}", NvDrsSettings.Buscar(NvId(c))?.Nome ?? c.Nome),
         _ => c.Tipo
     };
 
@@ -179,6 +192,7 @@ public sealed class ActionExecutor
         "bcdedit" => ("string", c.Valor ?? ""),
         "powercfg" => ("dword", c.Valor ?? "0"),
         "schtask" => ("string", c.Valor ?? "disabled"),
+        "nvapi_drs" => ("dword", c.Valor ?? "0"),
         _ => throw new NotSupportedException(c.Tipo)
     };
 
@@ -221,9 +235,26 @@ public sealed class ActionExecutor
                 if (!r.Ok) return null;
                 return new ActionValue("string", TaskEnabledState(r.StdOut));
             }
+            case "nvapi_drs":
+            {
+                // Para o backup: só há "valor original" se o usuário tinha um override; no padrão do driver devolve null (volta a "sem override").
+                var e = _nv.Ler(NvId(c));
+                return e.Encontrado && !e.EhPadraoDriver ? new ActionValue("dword", e.Valor.ToString(CultureInfo.InvariantCulture)) : null;
+            }
             default:
                 throw new NotSupportedException(c.Tipo);
         }
+    }
+
+    /// <summary>
+    /// Valor efetivo para verificação de estado. Igual a <see cref="Read"/>, exceto na NvAPI: ali inclui o padrão do driver,
+    /// para reconhecer como "já aplicado" um setting que já vale o alvo mesmo sem override do usuário.
+    /// </summary>
+    public ActionValue? ReadEffective(TweakAction c)
+    {
+        if (c.Tipo != "nvapi_drs") return Read(c);
+        var e = _nv.Ler(NvId(c));
+        return e.Encontrado ? new ActionValue("dword", e.Valor.ToString(CultureInfo.InvariantCulture)) : null;
     }
 
     // ---------- Escrita ----------
@@ -240,6 +271,11 @@ public sealed class ActionExecutor
             case "powercfg":
                 Check(_runner.Run("powercfg", $"/setacvalueindex SCHEME_CURRENT {c.Subgrupo} {c.Configuracao} {data}"), "powercfg /setacvalueindex");
                 Check(_runner.Run("powercfg", "/setactive SCHEME_CURRENT"), "powercfg /setactive");
+                break;
+            case "nvapi_drs":
+                if (!uint.TryParse(data, NumberStyles.Integer, CultureInfo.InvariantCulture, out var valor))
+                    throw new ArgumentException(Loc.T("Valor de setting NVIDIA inválido: {0}", data));
+                _nv.Gravar(NvId(c), valor);
                 break;
             case "schtask":
                 Check(_runner.Run("schtasks", $"/Change /TN \"{c.Nome}\" /{(data.Equals("disabled", StringComparison.OrdinalIgnoreCase) ? "DISABLE" : "ENABLE")}"),
@@ -261,6 +297,9 @@ public sealed class ActionExecutor
             case "bcdedit":
                 // falha aqui é aceitável quando o valor já não existe
                 _runner.Run("bcdedit", $"/deletevalue {c.Configuracao}");
+                break;
+            case "nvapi_drs":
+                _nv.RestaurarPadrao(NvId(c));
                 break;
             case "powercfg":
             case "schtask":

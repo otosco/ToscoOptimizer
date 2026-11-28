@@ -24,12 +24,15 @@ Cada ajuste diz o que faz, o que NÃO faz e quanto ganho real você deve esperar
 A maioria dos "otimizadores" vende quantidade: centenas de ajustes, sem dizer quais fazem diferença. O Tosco faz o contrário: **transparência total por ajuste**.
 
 - **O que faz / o que NÃO faz / ganho real / quando usar / métricas**: todo card responde isso em texto específico (o validador recusa texto genérico).
-- **Classificação honesta do ganho**: `ganho_comprovado`, `marginal`, `placebo` ou `risco_seguranca`, com justificativa. No catálogo de 92 ajustes: **3 ganho_comprovado, 48 marginal, 38 placebo, 3 risco_seguranca**. Dizemos isso na cara do usuário, e a interface filtra por classificação.
+- **Classificação honesta do ganho**: `ganho_comprovado`, `marginal`, `placebo` ou `risco_seguranca`, com justificativa. No catálogo de 119 ajustes: **3 ganho_comprovado, 62 marginal, 51 placebo, 3 risco_seguranca**. Dizemos isso na cara do usuário, e a interface filtra por classificação.
 - **Backup atômico e reversão de tudo**: o valor original de cada alvo (inclusive "não existia") é capturado antes da primeira alteração e restaurado na reversão. Há "Restaurar padrão de fábrica" no Dashboard.
 - **Modo Seguro Anti-Cheat** (Vanguard, FACEIT, Easy Anti-Cheat, BattlEye): esconde e bloqueia ajustes que mexem em HVCI, VBS, mitigações de CPU, TPM, DEP, CFG ou test-signing, e pede confirmação extra nos demais quando um anti-cheat é detectado.
 - **Extrator de Snapshot**: capture o estado do Windows, rode outra ferramenta, compare. O Tosco mostra o que ela realmente mudou, filtra ruído, sinaliza placebos conhecidos e exporta as chaves válidas como novos ajustes.
-- **Game Booster**: ao detectar o jogo, sobe a prioridade, ajusta afinidade, limpa a Standby List e reverte tudo ao fechar. Nunca toca em processos de anti-cheat.
+- **Game Booster**: ao detectar o jogo, sobe a prioridade, ajusta afinidade, limpa a Standby List e reverte tudo ao fechar. Nunca toca em processos de anti-cheat. Opcional: mantém o timer do Windows em 0,5 ms só enquanto o jogo está aberto (sem tarefa agendada e sem instalar nada; o ganho real varia por versão do Windows e CPU, e no Windows 11 recente costuma ser pequeno).
+- **Lembrete de reinício**: no Dashboard e antes de ativar o Game Booster, o Tosco avisa quando o PC está ligado há mais de 7 dias. Reiniciar é uma das causas reais de melhora percebida depois de "otimizar".
+- **Limpeza de caches**: temporários, caches de shaders de NVIDIA, AMD e Intel (marcados por padrão) e, opcional e desmarcado, o cache de fontes do Windows (o Tosco para o serviço FontCache, limpa e o reinicia; se ele não parar, o item é pulado). Apagar shaders pode causar um stutter único no primeiro launch dos jogos.
 - **Perfis**: Competitivo Máximo, Equilibrado (Anti-Cheat Safe) e Padrão Windows (reverter tudo); os perfis de desempenho não aplicam placebos.
+- **Driver NVIDIA (perfil global)**: 5 ajustes lidos e gravados pela API do próprio driver instalado (`nvapi64.dll`, o mesmo perfil global do Painel de Controle NVIDIA): energia em desempenho máximo, VSync desligado, quadros pré-renderizados = 1, taxa de atualização máxima e cache de shaders sem limite. Nada é baixado nem embutido; o valor original (ou "sem override") vai para o backup antes de gravar e a reversão devolve exatamente isso. O ganho é de consistência e latência, não de FPS médio. Sem GPU NVIDIA ou sem `nvapi64.dll`, a seção fica desativada com o motivo. Detalhes e IDs em [docs/NVIDIA_DRS.md](docs/NVIDIA_DRS.md).
 - **Linha de comando** para automação (`--apply`, `--revert-all`, `--list-profiles`).
 - **Multilíngue**: português (Brasil), inglês e espanhol, com troca imediata.
 - **Nada é aplicado sem o seu clique.** Ao fechar a janela o processo encerra por completo; não há serviço residente.
@@ -51,7 +54,7 @@ Em inglês: [dashboard](docs/screenshots/dashboard.en.png), [card de ajuste](doc
    ```
    certutil -hashfile Tosco.exe SHA256
    ```
-   SHA256 da v1.0.0: `dd82f8c0985fc509c19e939e1a1b28c3b5f2e97aacdcd1527dba3c641cfaf290`
+   SHA256 da v1.0.0: `ab21d2549c3762ba37df653cebbb854f854b741f7df43a0ce576fb0eb51a78f0`
 3. Clique com o botão direito em `Tosco.exe` e escolha **Executar como administrador**. O manifesto já pede privilégios de administrador.
 4. O Windows pode mostrar o aviso do **SmartScreen** ("O Windows protegeu o computador"): o executável **não é assinado digitalmente** (certificado de assinatura é pago) e é um arquivo novo, sem reputação. Se você confia na origem e conferiu o hash, use "Mais informações" e "Executar assim mesmo". Se preferir não confiar, compile você mesmo (abaixo).
 
@@ -63,7 +66,7 @@ Isto não é sobre nenhum produto em particular e não faz julgamento de seguran
 
 1. **Contagem inflada.** Cada valor de Registro ou variação conta como um "ajuste", então "+1000 ajustes" vira poucas dezenas de mudanças distintas com efeito mensurável. Na nossa análise, o manifesto do EXM Tweaks lista 695 itens, dos quais cerca de 215 a 230 são ajustes distintos depois de remover duplicatas e aliases; o resto são itens de BIOS, correções, limpezas e links.
 2. **Placebos herdados do Windows XP/7 ainda vendidos.** Nagle/`TcpNoDelay`, `NetworkThrottlingIndex`, `IRQ8Priority`, `IoPageLockLimit` e similares não têm ganho medido em jogos atuais (jogos online usam UDP; o Windows moderno gerencia essas coisas sozinho). O Atlas atual, por exemplo, já não aplica vários deles.
-3. **O ganho real está concentrado em poucos itens.** No nosso catálogo de 92 ajustes: 3 `ganho_comprovado`, 48 `marginal`, 38 `placebo`, 3 `risco_seguranca`. Uma ferramenta honesta diria isso; a nossa diz.
+3. **O ganho real está concentrado em poucos itens.** No nosso catálogo de 119 ajustes: 3 `ganho_comprovado`, 62 `marginal`, 51 `placebo`, 3 `risco_seguranca`. Uma ferramenta honesta diria isso; a nossa diz.
 4. **Opacidade.** Em algumas ferramentas do gênero, os scripts são baixados de um servidor, sem diff do que será aplicado, sem reversão confiável e, às vezes, com telemetria ou anúncios. No Tosco tudo é local, visível no card ("Detalhe técnico") e reversível.
 5. **Ajustes que derrubam anti-cheat vendidos como "boost".** Desligar VBS/HVCI e mitigações do kernel pode conflitar com anti-cheats que exigem esses recursos ligados (o jogo pode se recusar a abrir), em troca de ganho duvidoso. Aqui eles ficam marcados como `risco_seguranca` e escondidos pelo Modo Seguro Anti-Cheat.
 

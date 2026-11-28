@@ -1205,7 +1205,7 @@
         "rede_ping": "Nenhum",
         "ram_cpu": "Redistribui tempo de CPU entre primeiro plano e fundo; uso total inalterado"
       },
-      "o_que_faz": "Grava Win32PrioritySeparation=0x02 (2) em PriorityControl: quantum curto e variável para desktop, com boost moderado para a janela em primeiro plano.",
+      "o_que_faz": "Grava Win32PrioritySeparation=0x02 (2) em PriorityControl. Decodificado: boost 3:1 para o aplicativo em primeiro plano (bits 1-0), com os campos de intervalo e tipo em 'padrão', que no Windows cliente resultam em quantum curto e variável.",
       "o_que_nao_faz": "Não aumenta clock nem FPS; é o valor de fábrica do Windows cliente. Existe para voltar ao padrão depois de testar os presets 0x26 ou 0x28.",
       "ganho_real": "Nenhum por si só: serve como ponto de comparação e para desfazer experimentos de quantum.",
       "quando_usar": "Use para restaurar o comportamento padrão do escalonador depois de experimentar 0x26 ou 0x28.",
@@ -1233,11 +1233,11 @@
     {
       "id": "cpu_prio_sep_competitivo",
       "categoria": "cpu",
-      "titulo": "Win32PrioritySeparation: preset Competitivo Curto/Fixo (0x26)",
+      "titulo": "Win32PrioritySeparation: preset Competitivo Curto/Variável (0x26)",
       "risco": "seguro",
       "anticheat_safe": true,
       "classificacao": "placebo",
-      "justificativa_classificacao": "O valor 0x26 produz o mesmo comportamento de quantum curto e variável do padrão do Windows cliente; a diferença prática é nula.",
+      "justificativa_classificacao": "O valor 0x26 decodifica como quantum curto e de tamanho variável, com boost 3:1 para o primeiro plano; é na prática o mesmo comportamento do padrão 0x02 do Windows cliente, então a diferença é nula.",
       "hardware": [
         "all"
       ],
@@ -1250,7 +1250,7 @@
         "rede_ping": "Nenhum",
         "ram_cpu": "Redistribui tempo de CPU entre primeiro plano e fundo; uso total inalterado"
       },
-      "o_que_faz": "Grava Win32PrioritySeparation=0x26 (38): quantum curto e de tamanho fixo, com maior separação de prioridade para o processo em primeiro plano. Ajusta apenas o quantum (fatia de tempo) das threads.",
+      "o_que_faz": "Grava Win32PrioritySeparation=0x26 (38). Decodificado: quantum curto (bits 5-4), de tamanho variável (bits 3-2) e boost 3:1 para o processo em primeiro plano (bits 1-0). Ajusta apenas o quantum (fatia de tempo) das threads.",
       "o_que_nao_faz": "Não é overclock, não aumenta FPS médio e não muda a prioridade de classe do jogo. Não ajuda se o gargalo for GPU ou rede.",
       "ganho_real": "Muito pequeno. Em PCs com muitos processos em segundo plano pode reduzir levemente o atraso até o jogo ser escalonado; em PC limpo a diferença costuma ficar dentro da margem de erro das medições.",
       "quando_usar": "Use em PC de jogos competitivos com apps em segundo plano (Discord, navegador, stream). Compare com o padrão; se não notar diferença, volte ao 0x02.",
@@ -1278,27 +1278,27 @@
     {
       "id": "cpu_prio_sep_foreground",
       "categoria": "cpu",
-      "titulo": "Win32PrioritySeparation: preset Foco Foreground (0x28)",
+      "titulo": "Win32PrioritySeparation: preset Curto/Fixo Uniforme (0x28)",
       "risco": "seguro",
       "anticheat_safe": true,
-      "classificacao": "marginal",
-      "justificativa_classificacao": "Favorece o aplicativo em primeiro plano em detrimento de tarefas de fundo; só vale quando há renderização ou downloads competindo com o jogo.",
+      "classificacao": "placebo",
+      "justificativa_classificacao": "O valor 0x28 decodifica como quantum curto e de tamanho fixo com boost 1:1: todas as threads recebem a mesma fatia, sem favorecer o primeiro plano. Não há medição que mostre ganho em jogos; placebo.",
       "hardware": [
         "all"
       ],
       "requer_reinicio": false,
-      "impacto_badge": "Baixo: favorece o primeiro plano, prejudica tarefas de fundo",
+      "impacto_badge": "Baixo: fatias iguais para todas as threads, sem ganho medido",
       "metricas": {
-        "fps_medio": "0% a +1%",
-        "fps_1_low": "0% a +2% com muitos apps em segundo plano",
-        "input_lag": "Pode reduzir levemente o atraso de escalonamento do jogo",
+        "fps_medio": "0%",
+        "fps_1_low": "Sem mudança medida",
+        "input_lag": "Sem mudança medida",
         "rede_ping": "Nenhum",
-        "ram_cpu": "Redistribui tempo de CPU entre primeiro plano e fundo; uso total inalterado"
+        "ram_cpu": "Fatias de CPU iguais entre primeiro plano e fundo; uso total inalterado"
       },
-      "o_que_faz": "Grava Win32PrioritySeparation=0x28 (40): quantum curto e fixo com a separação máxima de boost para o aplicativo em primeiro plano, favorecendo a janela ativa sobre tarefas de fundo.",
-      "o_que_nao_faz": "Não aumenta clock, não libera núcleos e não acelera tarefas de fundo (que podem demorar mais). Não muda GPU nem rede.",
-      "ganho_real": "Pequeno e dependente do cenário: relevante quando há renderização, downloads ou streaming competindo com o jogo pela CPU.",
-      "quando_usar": "Use se você joga com vários programas pesados abertos em segundo plano. Evite em PC usado como servidor ou com compilações longas em paralelo.",
+      "o_que_faz": "Grava Win32PrioritySeparation=0x28 (40). Decodificado: quantum curto (bits 5-4), de tamanho fixo (bits 3-2) e boost 1:1 (bits 1-0), isto é, sem fatia extra para o aplicativo em primeiro plano.",
+      "o_que_nao_faz": "Não aumenta clock, não libera núcleos e não dá prioridade extra ao jogo. Não muda GPU nem rede.",
+      "ganho_real": "Placebo para desempenho: o efeito é só uniformizar a fatia de tempo das threads, sem favorecer o jogo. Em testes de jogo a diferença fica dentro do erro de medição.",
+      "quando_usar": "Só para comparar por conta própria. O padrão (0x02) já dá ao primeiro plano um boost 3:1; este preset retira esse favorecimento. Para restaurar, use o preset Padrão Windows.",
       "aplicar": [
         {
           "tipo": "registry",
@@ -4579,6 +4579,1543 @@
           "nome": "HideFileExt",
           "valor_tipo": "dword",
           "valor": 1
+        }
+      ]
+    },
+    {
+      "id": "sys_disable_audio_ducking",
+      "categoria": "debloat",
+      "titulo": "Impedir o Windows de abaixar o volume do jogo durante chamadas de voz",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "O efeito é real, mas fica restrito ao áudio: o Windows para de reduzir o volume dos outros programas quando detecta uma chamada. Não muda FPS, latência nem ping, então o rótulo honesto é marginal.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Baixo: só evita o som do jogo cair durante chamadas",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava UserDuckingPreference=3 ('não fazer nada') nas preferências de som do usuário. Com isso o Windows deixa de reduzir o volume dos outros programas quando o Discord, o Teams ou outro app abre um fluxo de comunicação.",
+      "o_que_nao_faz": "Não melhora FPS, ping nem qualidade de áudio, e não altera o volume do próprio app de voz.",
+      "ganho_real": "O volume do jogo para de abaixar sozinho quando alguém fala no chat de voz ou quando uma chamada começa. Resolve um incômodo; o desempenho não muda.",
+      "quando_usar": "Use se joga com Discord, Teams ou similar e percebe o som do jogo caindo durante as conversas.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Multimedia\\Audio",
+          "nome": "UserDuckingPreference",
+          "valor_tipo": "dword",
+          "valor": 3
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Multimedia\\Audio",
+          "nome": "UserDuckingPreference",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "input_disable_mousekeys_hotkey",
+      "categoria": "input",
+      "titulo": "Desativar o atalho das Teclas do Mouse (Alt esquerdo + Shift esquerdo + Num Lock)",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Elimina um pop-up de acessibilidade que pode interromper o jogo quando o atalho é acionado sem querer. É conveniência de entrada, sem efeito em FPS; por isso marginal.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Baixo: evita o aviso de acessibilidade no meio da partida",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Evita interrupções acidentais",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava Flags=58 em Control Panel\\Accessibility\\MouseKeys, o que desliga somente o atalho de teclado que ativa as Teclas do Mouse. O recurso continua disponível pelas Configurações de acessibilidade.",
+      "o_que_nao_faz": "Não altera a velocidade, a aceleração nem a taxa de leitura do mouse, e não mexe em Teclas de Aderência nem de Filtro.",
+      "ganho_real": "Acabam os pop-ups inesperados por pressionar Alt + Shift + Num Lock durante a partida. Não há ganho de desempenho.",
+      "quando_usar": "Use se você já teve o jogo interrompido pelo aviso de Teclas do Mouse. Se nunca viu o aviso, não há motivo para aplicar.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Control Panel\\Accessibility\\MouseKeys",
+          "nome": "Flags",
+          "valor_tipo": "string",
+          "valor": "58"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Control Panel\\Accessibility\\MouseKeys",
+          "nome": "Flags",
+          "valor_tipo": "string",
+          "valor": "62"
+        }
+      ]
+    },
+    {
+      "id": "net_nic_disable_rsc",
+      "categoria": "network",
+      "titulo": "Desativar o RSC (Receive Segment Coalescing) da placa de rede",
+      "risco": "moderado",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "O RSC junta pacotes TCP recebidos para poupar CPU, o que pode adicionar microssegundos de espera. Jogos usam principalmente UDP, então o efeito direto é pequeno e condicional; marginal.",
+      "hardware": [
+        "nic_ethernet"
+      ],
+      "build_minimo": 17134,
+      "requer_reinicio": true,
+      "impacto_badge": "Baixo: só afeta tráfego TCP (launchers, voz, downloads)",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Leve redução da latência TCP; UDP sem mudança",
+        "ram_cpu": "Um pouco mais de CPU em downloads grandes"
+      },
+      "o_que_faz": "Define *RscIPv4=0 e *RscIPv6=0 nas propriedades avançadas dos adaptadores Ethernet que oferecem a opção. A placa passa a entregar cada segmento TCP ao Windows sem agrupar.",
+      "o_que_nao_faz": "Não reduz o ping do jogo em UDP, não aumenta a banda e não corrige perda de pacotes ou Wi-Fi ruim. Aumenta um pouco o uso de CPU em downloads grandes.",
+      "ganho_real": "Pode reduzir de leve a latência de conexões TCP; em jogos que usam UDP a diferença normalmente não é mensurável.",
+      "quando_usar": "Use em PC com cabo Ethernet se você mede latência TCP (voz, launchers) e quer abrir mão de um pouco de CPU em transferências grandes.",
+      "aplicar": [
+        {
+          "tipo": "nic_property",
+          "palavra_chave": "*RscIPv4",
+          "valor": "0"
+        },
+        {
+          "tipo": "nic_property",
+          "palavra_chave": "*RscIPv6",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "nic_property",
+          "palavra_chave": "*RscIPv4",
+          "valor": "1"
+        },
+        {
+          "tipo": "nic_property",
+          "palavra_chave": "*RscIPv6",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "debloat_browsers_no_background",
+      "categoria": "debloat",
+      "titulo": "Impedir Chrome e Edge de ficar em segundo plano e de pré-carregar na inicialização",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Navegadores residentes consomem RAM e CPU mesmo fechados, o que é uma causa real de PC pesado. O ganho depende de quantos processos eles mantêm vivos e é pequeno em PCs com bastante memória; marginal.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Baixo a moderado: libera RAM e processos que ficariam vivos após fechar o navegador",
+      "metricas": {
+        "fps_medio": "0% a +1%",
+        "fps_1_low": "Pequena melhora se a RAM estiver apertada",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Menos processos e RAM em segundo plano"
+      },
+      "o_que_faz": "Grava as políticas BackgroundModeEnabled=0 e StartupBoostEnabled=0 para o Google Chrome e o Microsoft Edge. Ao fechar a última janela o navegador encerra de verdade e não pré-carrega processos quando o Windows inicia.",
+      "o_que_nao_faz": "Não limpa cache, não desinstala nada e não afeta o desempenho do navegador enquanto aberto. Notificações de sites e extensões só chegam com o navegador aberto. O navegador pode exibir 'gerenciado pela sua organização', pois usa políticas.",
+      "ganho_real": "Menos processos e RAM ocupados em segundo plano ao jogar. O efeito em FPS é pequeno; em PCs com pouca RAM pode ajudar o 1% Low.",
+      "quando_usar": "Use se o Chrome ou o Edge ficam nos processos mesmo depois de fechados, principalmente em PCs com 8 GB de RAM ou menos.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Google\\Chrome",
+          "nome": "BackgroundModeEnabled",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Google\\Chrome",
+          "nome": "StartupBoostEnabled",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "BackgroundModeEnabled",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "StartupBoostEnabled",
+          "valor_tipo": "dword",
+          "valor": 0
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Google\\Chrome",
+          "nome": "BackgroundModeEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Google\\Chrome",
+          "nome": "StartupBoostEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "BackgroundModeEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "StartupBoostEnabled",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "debloat_disable_spooler",
+      "categoria": "debloat",
+      "titulo": "Desativar o serviço de spooler de impressão",
+      "risco": "moderado",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "O serviço ocupa pouca memória e quase nenhuma CPU; o ganho é pequeno. Em troca, desativá-lo impede imprimir, incluindo PDF, então o rótulo é marginal e o risco moderado.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": true,
+      "impacto_badge": "Baixo: menos um serviço em segundo plano, ao custo de perder a impressão",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Alguns MB de RAM a menos"
+      },
+      "o_que_faz": "Define o serviço Spooler como desativado. Ele deixa de iniciar com o Windows e nenhum documento pode ser impresso (inclusive 'Imprimir em PDF').",
+      "o_que_nao_faz": "Não aumenta FPS e não afeta o jogo. Não é indicado em PC que imprime. Reverter restaura a inicialização automática.",
+      "ganho_real": "Economiza alguns MB de RAM e remove uma superfície de ataque conhecida do Windows quando não há impressora. Sem efeito perceptível em jogos.",
+      "quando_usar": "Use apenas em PC dedicado a jogos que nunca imprime. Se você imprime ou salva PDF pelo Windows, deixe como está.",
+      "aplicar": [
+        {
+          "tipo": "service",
+          "nome": "Spooler",
+          "inicio": "disabled"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "service",
+          "nome": "Spooler",
+          "inicio": "auto"
+        }
+      ]
+    },
+    {
+      "id": "gpu_nvidia_telemetry_tasks_optout",
+      "categoria": "gpu",
+      "titulo": "Desativar as tarefas de telemetria e de verificação diária de driver da NVIDIA",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Serve a privacidade e a limpeza de tarefas agendadas. Essas tarefas rodam rápido e raramente, então não há ganho mensurável de desempenho em jogo; placebo para FPS.",
+      "hardware": [
+        "gpu_nvidia"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: privacidade e menos tarefas agendadas",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Menos tarefas agendadas"
+      },
+      "o_que_faz": "Marca a recusa do programa de telemetria da NVIDIA (OptInOrOutPreference=0) e desativa as tarefas agendadas de monitoramento, de relatório de falhas e de verificação diária de atualização de driver, quando existirem.",
+      "o_que_nao_faz": "Não altera o driver, o desempenho da placa nem o painel de controle. Com a verificação diária desativada, o aviso automático de novo driver deixa de aparecer; atualize pelo site da NVIDIA ou pelo app.",
+      "ganho_real": "Placebo para desempenho: essas tarefas não pesam durante o jogo. O benefício é privacidade e menos itens no Agendador de Tarefas.",
+      "quando_usar": "Use se quer reduzir telemetria e avisos automáticos da NVIDIA. Se espera ganho de FPS, ele não vem daqui.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\NVIDIA Corporation\\NvControlPanel2\\Client",
+          "nome": "OptInOrOutPreference",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvTmMon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "disabled"
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvTmRep_CrashReport1_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "disabled"
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvTmRep_CrashReport2_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "disabled"
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvTmRep_CrashReport3_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "disabled"
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvTmRep_CrashReport4_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "disabled"
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvDriverUpdateCheckDaily_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "disabled"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\NVIDIA Corporation\\NvControlPanel2\\Client",
+          "nome": "OptInOrOutPreference",
+          "ausente": true
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvTmMon_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "enabled"
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvTmRep_CrashReport1_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "enabled"
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvTmRep_CrashReport2_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "enabled"
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvTmRep_CrashReport3_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "enabled"
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvTmRep_CrashReport4_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "enabled"
+        },
+        {
+          "tipo": "schtask",
+          "nome": "NvDriverUpdateCheckDaily_{B2FE1952-0186-46C3-BAEC-A80AA35AC5B8}",
+          "valor": "enabled"
+        }
+      ]
+    },
+    {
+      "id": "gpu_intel_dedicated_segment_size",
+      "categoria": "gpu",
+      "titulo": "Informar 512 MB de memória de vídeo dedicada na GPU integrada Intel",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Altera apenas o valor que o driver informa aos jogos; a memória continua sendo a RAM compartilhada, sem aumento de velocidade. Serve para jogos que se recusam a abrir por detectar pouca VRAM; placebo para FPS.",
+      "hardware": [
+        "gpu_intel"
+      ],
+      "requer_reinicio": true,
+      "impacto_badge": "Nenhum em FPS: só muda o valor de VRAM informado",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum (a memória continua sendo a RAM)"
+      },
+      "o_que_faz": "Grava DedicatedSegmentSize=512 (MB) em HKLM\\SOFTWARE\\Intel\\GMM. O driver passa a relatar 512 MB de memória de vídeo dedicada aos programas que consultam esse número.",
+      "o_que_nao_faz": "Não cria memória nova, não aumenta a largura de banda e não acelera a GPU integrada. A memória usada continua vindo da RAM do sistema.",
+      "ganho_real": "Placebo para desempenho. Pode destravar jogos antigos que checam a VRAM na abertura e recusam iniciar; fora disso a diferença é nula.",
+      "quando_usar": "Use só se um jogo se recusa a abrir ou reclama de pouca memória de vídeo numa GPU integrada Intel. Caso contrário, deixe como está.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Intel\\GMM",
+          "nome": "DedicatedSegmentSize",
+          "valor_tipo": "dword",
+          "valor": 512
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Intel\\GMM",
+          "nome": "DedicatedSegmentSize",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "gpu_disable_d3cold",
+      "categoria": "gpu",
+      "titulo": "Impedir a GPU de entrar em D3Cold (desligamento profundo em ociosidade)",
+      "risco": "moderado",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Ajuda só quem tem GPU que demora a acordar ou perde sinal depois de ociosa; para o restante é neutro, e o custo é energia ociosa. Estabilidade e latência de despertar, não FPS; marginal.",
+      "hardware": [
+        "desktop"
+      ],
+      "build_minimo": 19041,
+      "requer_reinicio": true,
+      "impacto_badge": "Baixo: afeta o despertar da GPU, não o desempenho dentro do jogo",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Despertar da GPU mais previsível",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Mais consumo em repouso"
+      },
+      "o_que_faz": "Grava AllowIdleIrpInD3=0, D3ColdSupported=0 e EnhancedPowerManagementEnabled=0 nos parâmetros de cada placa de vídeo PCI. O Windows deixa de cortar totalmente a energia da GPU quando ela está ociosa.",
+      "o_que_nao_faz": "Não aumenta FPS nem clock. Não altera os estados de energia durante o jogo. Aumenta o consumo em repouso, por isso fica restrito a desktops.",
+      "ganho_real": "Em alguns PCs elimina tela preta, atraso ou falha de vídeo ao acordar a GPU depois de ociosidade ou suspensão. Sem esse sintoma, o efeito é nulo.",
+      "quando_usar": "Use em desktop se a GPU demora a responder ou a imagem falha depois de ficar ociosa. Se não tem esse problema, não aplique.",
+      "aplicar": [
+        {
+          "tipo": "device_property",
+          "palavra_chave": "PCI:Display",
+          "caminho": "Device Parameters",
+          "nome": "AllowIdleIrpInD3",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "device_property",
+          "palavra_chave": "PCI:Display",
+          "caminho": "Device Parameters",
+          "nome": "D3ColdSupported",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "device_property",
+          "palavra_chave": "PCI:Display",
+          "caminho": "Device Parameters",
+          "nome": "EnhancedPowerManagementEnabled",
+          "valor_tipo": "dword",
+          "valor": 0
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "device_property",
+          "palavra_chave": "PCI:Display",
+          "caminho": "Device Parameters",
+          "nome": "AllowIdleIrpInD3",
+          "ausente": true
+        },
+        {
+          "tipo": "device_property",
+          "palavra_chave": "PCI:Display",
+          "caminho": "Device Parameters",
+          "nome": "D3ColdSupported",
+          "ausente": true
+        },
+        {
+          "tipo": "device_property",
+          "palavra_chave": "PCI:Display",
+          "caminho": "Device Parameters",
+          "nome": "EnhancedPowerManagementEnabled",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "sys_windows_update_no_auto_reboot",
+      "categoria": "debloat",
+      "titulo": "Impedir reinício automático do Windows Update com você logado",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Evita um reinício no meio de uma partida, mas não altera o desempenho. As atualizações continuam sendo baixadas e instaladas normalmente; placebo para FPS.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: só evita reinício surpresa",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava a política NoAutoRebootWithLoggedOnUsers=1. Quando há um usuário logado, o Windows Update não reinicia sozinho após instalar atualizações; ele espera você reiniciar.",
+      "o_que_nao_faz": "Não bloqueia nem adia o download ou a instalação das atualizações, e não desativa o Windows Update. Você precisa reiniciar manualmente para concluir as atualizações pendentes.",
+      "ganho_real": "Placebo para desempenho. A vantagem é não perder a partida ou o trabalho por um reinício automático.",
+      "quando_usar": "Use se já teve o PC reiniciando sozinho no meio do jogo. Lembre de reiniciar por conta própria para concluir as atualizações.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "nome": "NoAutoRebootWithLoggedOnUsers",
+          "valor_tipo": "dword",
+          "valor": 1
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsUpdate\\AU",
+          "nome": "NoAutoRebootWithLoggedOnUsers",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "debloat_disable_contentdelivery_extras",
+      "categoria": "debloat",
+      "titulo": "Desativar instalações sugeridas, Spotlight e sugestões de terceiros do Windows",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "É limpeza e privacidade: impede o Windows de sugerir e instalar apps patrocinados. Não influencia o desempenho em jogo; placebo para FPS.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: menos propaganda e instalações automáticas de apps",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava zero nos valores PreInstalledAppsEnabled, OemPreInstalledAppsEnabled, ContentDeliveryAllowed, SubscribedContentEnabled, FeatureManagementEnabled e RotatingLockScreenEnabled do Content Delivery Manager e ativa as políticas que desligam o Windows Spotlight e as sugestões de terceiros para o usuário atual.",
+      "o_que_nao_faz": "Não remove apps já instalados, não desativa a Microsoft Store e não altera o desempenho. A tela de bloqueio deixa de trocar de imagem automaticamente. Complementa o ajuste de dicas do Windows, que usa outros valores.",
+      "ganho_real": "Placebo para desempenho. O benefício é um menu Iniciar e uma tela de bloqueio sem propaganda e sem apps reinstalados sozinhos.",
+      "quando_usar": "Use se o Windows continua sugerindo ou reinstalando apps patrocinados. Se não incomoda, não há motivo para aplicar.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "PreInstalledAppsEnabled",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "OemPreInstalledAppsEnabled",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "ContentDeliveryAllowed",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContentEnabled",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "FeatureManagementEnabled",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "RotatingLockScreenEnabled",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "nome": "DisableWindowsSpotlightFeatures",
+          "valor_tipo": "dword",
+          "valor": 1
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "nome": "DisableThirdPartySuggestions",
+          "valor_tipo": "dword",
+          "valor": 1
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "PreInstalledAppsEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "OemPreInstalledAppsEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "ContentDeliveryAllowed",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContentEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "FeatureManagementEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "RotatingLockScreenEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "nome": "DisableWindowsSpotlightFeatures",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "nome": "DisableThirdPartySuggestions",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "debloat_disable_feedback_prompts",
+      "categoria": "debloat",
+      "titulo": "Desativar pedidos de feedback do Windows",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Remove notificações pedindo avaliação do Windows. É incômodo a menos, sem relação com desempenho; placebo para FPS.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: menos notificações de feedback",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava NumberOfSIUFInPeriod=0 para o usuário e a política DoNotShowFeedbackNotifications=1, que impedem o Windows de exibir pedidos de feedback e pesquisas de satisfação.",
+      "o_que_nao_faz": "Não desativa a telemetria, não remove o Hub de Feedback e não altera o desempenho. Para reduzir a coleta de dados use os ajustes de telemetria.",
+      "ganho_real": "Placebo para desempenho. O ganho é um Windows sem pop-ups pedindo sua opinião.",
+      "quando_usar": "Use se os pedidos de feedback do Windows te incomodam. Fora isso, não precisa.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Siuf\\Rules",
+          "nome": "NumberOfSIUFInPeriod",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "nome": "DoNotShowFeedbackNotifications",
+          "valor_tipo": "dword",
+          "valor": 1
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "SOFTWARE\\Microsoft\\Siuf\\Rules",
+          "nome": "NumberOfSIUFInPeriod",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\DataCollection",
+          "nome": "DoNotShowFeedbackNotifications",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "debloat_disable_appcompat_inventory",
+      "categoria": "debloat",
+      "titulo": "Desativar o inventário de compatibilidade de aplicativos e o gravador de passos",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Reduz uma coleta de dados em segundo plano, mas o impacto em CPU e disco é desprezível; placebo para FPS. O benefício é privacidade.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: privacidade, sem efeito em jogo",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Aplica as políticas DisableInventory=1, AITEnable=0 e DisableUAR=1. O Windows deixa de inventariar os programas instalados para a telemetria de compatibilidade e de manter o Gravador de Passos.",
+      "o_que_nao_faz": "Não desativa a telemetria inteira, não afeta o Modo de Compatibilidade de programas antigos e não altera o desempenho. O Gravador de Passos (usado para registrar passos de um problema) deixa de funcionar.",
+      "ganho_real": "Placebo para desempenho. O ganho é menos coleta de dados sobre os programas instalados.",
+      "quando_usar": "Use se quer reduzir a coleta de dados de compatibilidade. Se você usa o Gravador de Passos, não aplique.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+          "nome": "DisableInventory",
+          "valor_tipo": "dword",
+          "valor": 1
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+          "nome": "AITEnable",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+          "nome": "DisableUAR",
+          "valor_tipo": "dword",
+          "valor": 1
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+          "nome": "DisableInventory",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+          "nome": "AITEnable",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\AppCompat",
+          "nome": "DisableUAR",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "debloat_disable_diagtrack_autologgers",
+      "categoria": "debloat",
+      "titulo": "Desativar as sessões de rastreamento de telemetria iniciadas no boot",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Desliga três sessões de rastreamento da telemetria que começam com o Windows. O custo delas é muito pequeno; placebo para FPS, com benefício de privacidade.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": true,
+      "impacto_badge": "Nenhum em FPS: privacidade e boot um pouco mais limpo",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Define Start=0 nas sessões de rastreamento (autologgers) AutoLogger-Diagtrack-Listener, DiagLog e Diagtrack-Listener. Elas deixam de ser criadas no próximo boot.",
+      "o_que_nao_faz": "Não altera as demais sessões de rastreamento do Windows, não apaga logs e não desativa serviços. Não substitui o ajuste do serviço DiagTrack e não muda o FPS.",
+      "ganho_real": "Placebo para desempenho. O ganho é um boot um pouco menos ocupado e menos telemetria sendo registrada.",
+      "quando_usar": "Use junto com o ajuste do serviço DiagTrack se quer reduzir a telemetria. Reinicie para valer.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\AutoLogger-Diagtrack-Listener",
+          "nome": "Start",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\DiagLog",
+          "nome": "Start",
+          "valor_tipo": "dword",
+          "valor": 0
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\Diagtrack-Listener",
+          "nome": "Start",
+          "valor_tipo": "dword",
+          "valor": 0
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\AutoLogger-Diagtrack-Listener",
+          "nome": "Start",
+          "valor_tipo": "dword",
+          "valor": 1
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\DiagLog",
+          "nome": "Start",
+          "valor_tipo": "dword",
+          "valor": 1
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SYSTEM\\CurrentControlSet\\Control\\WMI\\Autologger\\Diagtrack-Listener",
+          "nome": "Start",
+          "valor_tipo": "dword",
+          "valor": 1
+        }
+      ]
+    },
+    {
+      "id": "kernel_hpet_clock_padrao",
+      "categoria": "kernel",
+      "titulo": "Reparar o relógio do sistema: não forçar o HPET (useplatformclock)",
+      "risco": "moderado",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Só tem efeito real em quem forçou o HPET seguindo guias antigos, caso em que é um reparo de latência e estabilidade. No Windows limpo o valor já é o padrão e nada muda; marginal e condicional.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 19041,
+      "requer_reinicio": true,
+      "impacto_badge": "Baixo: reparo para quem forçou o HPET; neutro no Windows limpo",
+      "metricas": {
+        "fps_medio": "0% a +1%",
+        "fps_1_low": "Pequena melhora se o HPET estava forçado",
+        "input_lag": "Pode reduzir a latência de leitura de tempo",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Define useplatformclock=no no BCD, usando o contador de tempo padrão (TSC) em vez do timer HPET. Tira do caminho uma configuração forçada por guias antigos, que deixava a leitura de tempo mais lenta.",
+      "o_que_nao_faz": "Não ativa nem desativa o HPET na BIOS e não aumenta o FPS num Windows que já está no padrão. Combina com o ajuste de tick dinâmico, mas cada um deve ser medido separadamente.",
+      "ganho_real": "Em PCs que forçaram o HPET pode reduzir a latência e o stutter. Em um Windows sem essa alteração, o efeito é nulo.",
+      "quando_usar": "Use se você (ou um guia antigo) aplicou 'useplatformclock yes'. Se nunca mexeu nisso, não há o que reparar.",
+      "aplicar": [
+        {
+          "tipo": "bcdedit",
+          "configuracao": "useplatformclock",
+          "valor": "no"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "bcdedit",
+          "configuracao": "useplatformclock",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "kernel_ahci_link_power_active",
+      "categoria": "kernel",
+      "titulo": "Manter o link SATA/AHCI sempre ativo (sem economia de energia do link)",
+      "risco": "moderado",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Evita o pequeno atraso para acordar o link de um SSD SATA depois de ocioso. O ganho aparece na primeira leitura após pausa, não no FPS; marginal e dependente do equipamento.",
+      "hardware": [
+        "sem_hdd"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Baixo: reduz o atraso do primeiro acesso após ociosidade do SSD SATA",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Mais consumo do disco em ociosidade"
+      },
+      "o_que_faz": "Define a configuração 'Gerenciamento de energia do link AHCI' do plano ativo como Ativo (0). O controlador SATA deixa de desligar o link em ociosidade (HIPM/DIPM).",
+      "o_que_nao_faz": "Não acelera o SSD, não muda o desempenho sustentado e não afeta NVMe. Em notebook aumenta o consumo. A reversão devolve o valor que o plano tinha antes.",
+      "ganho_real": "Pode reduzir o atraso na primeira leitura depois de uma pausa; durante o jogo, com o disco em uso, a diferença é nula.",
+      "quando_usar": "Use em desktop com SSD SATA se notar atraso ao abrir jogos depois de o disco ficar parado. Em NVMe e notebook, deixe como está.",
+      "aplicar": [
+        {
+          "tipo": "powercfg",
+          "subgrupo": "0012ee47-9041-4b5d-9b77-535fba8b1442",
+          "configuracao": "0b2d69d7-a2a1-449c-9680-f91c70521c60",
+          "valor": 0
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "powercfg",
+          "subgrupo": "0012ee47-9041-4b5d-9b77-535fba8b1442",
+          "configuracao": "0b2d69d7-a2a1-449c-9680-f91c70521c60",
+          "valor": 3
+        }
+      ]
+    },
+    {
+      "id": "kernel_fast_shutdown_timeouts",
+      "categoria": "kernel",
+      "titulo": "Encurtar a espera por aplicativos travados ao desligar (5 segundos)",
+      "risco": "moderado",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Acelera só o desligamento, nunca o jogo. Pode cortar um programa que ainda salvava dados, por isso o risco é moderado; marginal.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Baixo: desligar mais rápido; sem efeito durante o jogo",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava WaitToKillAppTimeout=5000 para o usuário: o Windows espera 5 segundos (em vez de 20) por um aplicativo que não responde antes de encerrá-lo ao desligar ou sair da conta.",
+      "o_que_nao_faz": "Não acelera o boot, não melhora o FPS e não mexe em serviços. Programas lentos para salvar podem perder dados se demorarem mais de 5 segundos.",
+      "ganho_real": "Desligamentos e reinícios mais curtos quando há um programa travado. Em jogo, nada muda.",
+      "quando_usar": "Use se o desligamento costuma ficar preso esperando algum programa. Salve seu trabalho antes de desligar.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Control Panel\\Desktop",
+          "nome": "WaitToKillAppTimeout",
+          "valor_tipo": "string",
+          "valor": "5000"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Control Panel\\Desktop",
+          "nome": "WaitToKillAppTimeout",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "kernel_ntfs_memory_usage_high",
+      "categoria": "kernel",
+      "titulo": "Aumentar o uso de memória pelo cache de metadados do NTFS (memoryusage 2)",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Dá mais memória ao cache de metadados de arquivos, útil em servidores com muitos arquivos. Em um PC de jogos o efeito em FPS e em carregamento não é mensurável; placebo.",
+      "hardware": [
+        "ram_acima_16gb"
+      ],
+      "requer_reinicio": true,
+      "impacto_badge": "Nenhum em FPS: efeito só em cargas com milhões de arquivos",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Um pouco mais de RAM usada pelo cache do NTFS"
+      },
+      "o_que_faz": "Grava NtfsMemoryUsage=2, equivalente a 'fsutil behavior set memoryusage 2', que permite ao NTFS usar mais memória do pool para o cache de metadados.",
+      "o_que_nao_faz": "Não acelera jogos, não aumenta a velocidade do SSD e consome um pouco mais de RAM do sistema. Só vale a pena em PCs com muita RAM e muitos arquivos pequenos.",
+      "ganho_real": "Placebo para desempenho em jogos. Em estações com milhões de arquivos pode acelerar buscas e listagens.",
+      "quando_usar": "Só para quem tem mais de 16 GB de RAM e trabalha com muitos arquivos. Para jogar, o efeito é nulo.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "nome": "NtfsMemoryUsage",
+          "valor_tipo": "dword",
+          "valor": 2
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SYSTEM\\CurrentControlSet\\Control\\FileSystem",
+          "nome": "NtfsMemoryUsage",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "cpu_cooling_policy_active",
+      "categoria": "cpu",
+      "titulo": "Política de resfriamento do sistema: Ativa",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "No plano Equilibrado a política já é Ativa na tomada, então o ajuste não muda nada. Só faria diferença em um plano personalizado em modo Passivo; placebo.",
+      "hardware": [
+        "desktop"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: normalmente já é o padrão do plano",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Ventoinha pode subir antes sob carga"
+      },
+      "o_que_faz": "Define a 'Política de resfriamento do sistema' do plano ativo como Ativa (1): o Windows aumenta a ventoinha antes de reduzir o clock da CPU para controlar a temperatura.",
+      "o_que_nao_faz": "Não faz overclock, não aumenta o clock máximo e não substitui uma boa refrigeração. Se o plano já está em Ativa, nada muda.",
+      "ganho_real": "Placebo para desempenho na maioria dos PCs. Com um plano personalizado em Passivo, o clock pode cair antes da ventoinha subir; aí o ajuste ajuda.",
+      "quando_usar": "Só se você usa um plano de energia personalizado em modo Passivo no resfriamento. Na maioria dos casos já está no valor certo.",
+      "aplicar": [
+        {
+          "tipo": "powercfg",
+          "subgrupo": "54533251-82be-4824-96c1-47b60b740d00",
+          "configuracao": "94d3a615-a899-4ac5-ae2b-e4d8f634367f",
+          "valor": 1
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "powercfg",
+          "subgrupo": "54533251-82be-4824-96c1-47b60b740d00",
+          "configuracao": "94d3a615-a899-4ac5-ae2b-e4d8f634367f",
+          "valor": 1
+        }
+      ]
+    },
+    {
+      "id": "net_nic_enable_msi_mode",
+      "categoria": "network",
+      "titulo": "Forçar interrupções MSI na placa de rede",
+      "risco": "moderado",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Placas de rede modernas já usam MSI/MSI-X por padrão no driver, então forçar a chave raramente muda algo. Sem ganho medido em ping ou FPS; placebo, com pequeno risco de instabilidade em drivers antigos.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": true,
+      "impacto_badge": "Nenhum em FPS: a maioria das placas já usa MSI",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava MSISupported=1 nas propriedades de interrupção de cada placa de rede PCI. Pede ao Windows que entregue as interrupções da placa por mensagem (MSI) em vez de linha compartilhada.",
+      "o_que_nao_faz": "Não reduz o ping, não aumenta a banda e não conserta Wi-Fi ruim. Em alguns drivers antigos pode causar queda de conexão; nesse caso reverta.",
+      "ganho_real": "Placebo para desempenho. Placas novas já usam MSI/MSI-X por padrão; o ajuste só vale em casos raros de driver antigo.",
+      "quando_usar": "Só se seu driver de rede é antigo e usa interrupção por linha. Se a conexão ficar instável depois, reverta.",
+      "aplicar": [
+        {
+          "tipo": "device_property",
+          "palavra_chave": "PCI:Net",
+          "caminho": "Device Parameters\\Interrupt Management\\MessageSignaledInterruptProperties",
+          "nome": "MSISupported",
+          "valor_tipo": "dword",
+          "valor": 1
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "device_property",
+          "palavra_chave": "PCI:Net",
+          "caminho": "Device Parameters\\Interrupt Management\\MessageSignaledInterruptProperties",
+          "nome": "MSISupported",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "gpu_tdr_delay_estendido",
+      "categoria": "gpu",
+      "titulo": "Dar mais tempo à GPU antes de o Windows reiniciar o driver (TdrDelay 6 s)",
+      "risco": "moderado",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Não acelera nada: evita que o Windows derrube o driver de vídeo em travadas longas e legítimas (compilação de shaders, cargas pesadas). Estabilidade, não FPS; marginal.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 19041,
+      "requer_reinicio": true,
+      "impacto_badge": "Baixo: só estabilidade em GPUs com travadas longas",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava TdrDelay=6 (o padrão é 2 segundos) em GraphicsDrivers. O Windows espera até 6 segundos por uma resposta da GPU antes de tentar reiniciar o driver.",
+      "o_que_nao_faz": "Não aumenta FPS nem clock e não corrige travamentos reais do driver ou da GPU. Se a GPU realmente travou, a tela demora mais para se recuperar.",
+      "ganho_real": "Pode evitar o 'driver parou de responder' em cargas longas de GPU (shader, renderização) em máquinas limitadas. Sem esse sintoma, nada muda.",
+      "quando_usar": "Use se vê o driver de vídeo reiniciar durante compilação de shaders ou cargas pesadas. Sem o problema, deixe no padrão.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "nome": "TdrDelay",
+          "valor_tipo": "dword",
+          "valor": 6
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers",
+          "nome": "TdrDelay",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "gpu_d3d_max_prerendered_frames_legado",
+      "categoria": "gpu",
+      "titulo": "MaxPreRenderedFrames=1 na chave legada do Direct3D (32 bits)",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "É uma chave antiga do Direct3D que os drivers e jogos atuais não leem. A fila de quadros é controlada pelo painel do driver ou pelo próprio jogo; sem efeito medido, placebo.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 19041,
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: chave legada ignorada pelos jogos atuais",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Sem mudança medida",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava MaxPreRenderedFrames=1 em HKLM\\SOFTWARE\\WOW6432Node\\Microsoft\\Direct3D, valor que guias antigos citavam para reduzir a fila de quadros pré-renderizados.",
+      "o_que_nao_faz": "Não altera a fila real de quadros de jogos atuais, que depende do driver (modo de baixa latência) ou do jogo. Não reduz o input lag por si só.",
+      "ganho_real": "Placebo para desempenho. Para reduzir a fila use o modo de baixa latência do painel do driver ou o Reflex do jogo, quando existir.",
+      "quando_usar": "Só serve para estudo e comparação. Para ganho real de latência, ajuste o painel da NVIDIA/AMD ou o Reflex/Anti-Lag do jogo.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\WOW6432Node\\Microsoft\\Direct3D",
+          "nome": "MaxPreRenderedFrames",
+          "valor_tipo": "dword",
+          "valor": 1
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\WOW6432Node\\Microsoft\\Direct3D",
+          "nome": "MaxPreRenderedFrames",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "sys_mmcss_games_latency_sensitive",
+      "categoria": "cpu",
+      "titulo": "MMCSS (tarefa Games): marcar como sensível à latência",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Os valores Latency Sensitive e NoLazyMode não têm documentação pública e nenhuma medição independente mostra efeito; placebo, no mesmo grupo dos demais ajustes de MMCSS.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 19041,
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: valores não documentados, sem efeito medido",
+      "metricas": {
+        "fps_medio": "0%",
+        "fps_1_low": "Neutro",
+        "input_lag": "Sem mudança medida",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava Latency Sensitive='True' e NoLazyMode=1 na tarefa Games do perfil de sistema do MMCSS, um conjunto de valores citado em guias de otimização.",
+      "o_que_nao_faz": "Não muda a prioridade do jogo nem a prioridade de GPU e não substitui o ajuste de prioridade da tarefa Games. Não há medição que comprove efeito.",
+      "ganho_real": "Placebo para desempenho: sem efeito mensurável conhecido. Fica visível por transparência, desmarcado e fora dos perfis.",
+      "quando_usar": "Não é recomendado. Só aplique se quiser testar por conta própria e comparar com medições antes e depois.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "nome": "Latency Sensitive",
+          "valor_tipo": "string",
+          "valor": "True"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "nome": "NoLazyMode",
+          "valor_tipo": "dword",
+          "valor": 1
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "nome": "Latency Sensitive",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games",
+          "nome": "NoLazyMode",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia_drs_power_max_performance",
+      "categoria": "gpu",
+      "titulo": "Driver NVIDIA: energia em Desempenho Máximo",
+      "risco": "moderado",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Documentado pela NVIDIA como o modo que impede a GPU de baixar o clock e o estado de energia durante o jogo. O efeito é consistência de frametime em cargas leves ou variáveis, não FPS médio; o custo (consumo e calor) é real.",
+      "hardware": [
+        "gpu_nvidia"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Baixo (consistência de frametime; mais consumo e calor)",
+      "metricas": {
+        "fps_medio": "0% a +2% (só em cargas leves em que a GPU rebaixaria o clock)",
+        "fps_1_low": "0% a +5% em jogos de carga variável; 0% quando a GPU já fica a 100%",
+        "input_lag": "Sem mudança direta; reduz picos de frametime ao sair do estado de baixo consumo",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum de RAM/CPU; a GPU consome mais energia e esquenta mais, inclusive parada"
+      },
+      "o_que_faz": "Grava no perfil global do driver (Base Profile, o mesmo do Painel de Controle NVIDIA > Gerenciar configurações 3D > Configurações globais) o setting \"Modo de gerenciamento de energia\" = \"Preferir desempenho máximo\". A GPU mantém clocks altos em vez de oscilar entre estados de energia.",
+      "o_que_nao_faz": "Não aumenta o clock máximo, não faz overclock e não libera mais FPS em jogos que já saturam a GPU. Não altera o Windows nem o Registro. Em notebook, aumenta consumo, calor e ruído, e reduz a autonomia na bateria.",
+      "ganho_real": "Mais consistência: menos quedas de frametime quando a carga da GPU oscila (menus, cenas leves, esports com FPS limitado). Em jogos que já mantêm a GPU no limite, a diferença é praticamente zero. Custo: mais calor e consumo, inclusive no desktop.",
+      "quando_usar": "Use se você joga esports com FPS limitado ou carga variável e percebe oscilação de frametime. Evite em notebook na bateria ou se calor e ruído importam. Fica fora dos perfis prontos: só entra se você ligar.",
+      "verificar": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x1057EB71",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "aplicar": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x1057EB71",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x1057EB71",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia_drs_vsync_off",
+      "categoria": "gpu",
+      "titulo": "Driver NVIDIA: VSync desligado (forçado)",
+      "risco": "moderado",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Desligar o VSync remove a espera pelo refresh do monitor, o que reduz a latência de entrada em até cerca de um quadro (documentado pela NVIDIA e pela física do scanout). Só ajuda quem jogava com VSync ligado; o preço é tearing.",
+      "hardware": [
+        "gpu_nvidia"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Médio em Input lag, só se o VSync estava ligado; causa tearing",
+      "metricas": {
+        "fps_medio": "0% (não aumenta o poder da GPU; apenas remove o teto do refresh)",
+        "fps_1_low": "0% (sem efeito direto)",
+        "input_lag": "Até cerca de 1 quadro a menos quando o jogo usava VSync (cerca de 7 ms a 144 Hz); 0 ms se o jogo já roda sem VSync",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava no perfil global do driver (Base Profile, o mesmo do Painel de Controle NVIDIA) o setting \"Sincronização vertical\" = \"Desligada\", sobrepondo a escolha dos jogos que pedem VSync.",
+      "o_que_nao_faz": "Não aumenta o FPS máximo da GPU nem elimina o tearing (ele passa a aparecer). Não substitui G-SYNC/FreeSync com limite de FPS, que continua a opção melhor para quem tem monitor compatível. Não altera o Windows.",
+      "ganho_real": "Menos latência de entrada quando o jogo estava com VSync ligado e menos engasgo causado pela fila do VSync. Se você já joga com VSync desligado no próprio jogo, o ganho é zero. Efeito colateral: rasgos de imagem (tearing), mais visíveis com FPS baixo.",
+      "quando_usar": "Use em jogos competitivos se você prefere menor latência ao custo de tearing e o monitor não tem G-SYNC/FreeSync. Evite se tearing incomoda ou se você já usa G-SYNC com limite de FPS. Reversível a qualquer momento.",
+      "verificar": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x00A879CF",
+          "valor_tipo": "dword",
+          "valor": "138504007"
+        }
+      ],
+      "aplicar": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x00A879CF",
+          "valor_tipo": "dword",
+          "valor": "138504007"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x00A879CF",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia_drs_prerender_limit_1",
+      "categoria": "gpu",
+      "titulo": "Driver NVIDIA: máximo de quadros pré-renderizados = 1",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "A NVIDIA documenta que reduzir a fila de quadros pré-renderizados diminui a latência quando o sistema é limitado pela GPU (base do Modo de Baixa Latência). Só atua em jogos DirectX 9/11; em DX12 e Vulkan o próprio jogo controla a fila.",
+      "hardware": [
+        "gpu_nvidia"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Baixo a médio em Input lag, só em DX9/DX11 limitado pela GPU",
+      "metricas": {
+        "fps_medio": "0% a -2% se o jogo for limitado pela CPU; 0% nos demais",
+        "fps_1_low": "0% (sem efeito direto)",
+        "input_lag": "Reduz a fila de quadros: de 0 a cerca de 1 quadro a menos em DX9/DX11 com GPU a 100%; sem efeito em DX12/Vulkan",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum; a CPU pode ficar um pouco mais exposta se já era o gargalo"
+      },
+      "o_que_faz": "Grava no perfil global do driver (Base Profile) o setting \"Máximo de quadros pré-renderizados\" = 1: a CPU deixa preparar só um quadro à frente da GPU, o que encurta a fila entre o clique e a imagem.",
+      "o_que_nao_faz": "Não aumenta o FPS e não afeta jogos DX12/Vulkan, que gerenciam a própria fila. Não equivale ao modo \"Ultra\" de baixa latência. Em jogos limitados pela CPU pode custar um pouco de FPS e deixar o frametime menos estável.",
+      "ganho_real": "Menos latência de entrada em jogos DX9/DX11 quando a GPU está no limite. Em jogos DX12/Vulkan ou limitados pela CPU o efeito é nulo ou ligeiramente negativo. É ganho de latência, não de FPS.",
+      "quando_usar": "Use se joga títulos DX9/DX11 competitivos com a GPU no limite e quer a menor fila de quadros. Dispensável se o jogo já tem modo de baixa latência próprio (ex.: NVIDIA Reflex).",
+      "verificar": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x007BA09E",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "aplicar": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x007BA09E",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x007BA09E",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia_drs_refresh_rate_max",
+      "categoria": "gpu",
+      "titulo": "Driver NVIDIA: taxa de atualização preferida = máxima disponível",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Corrige um problema de configuração, não acelera nada: evita que jogos em tela cheia exclusiva abram em 60 Hz num monitor de taxa maior. Quem já escolhe a taxa no jogo ou no Windows não percebe diferença.",
+      "hardware": [
+        "gpu_nvidia"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Baixo (só corrige jogos que abrem em taxa menor que a do monitor)",
+      "metricas": {
+        "fps_medio": "0% (não altera o desempenho da GPU)",
+        "fps_1_low": "0% (sem efeito direto)",
+        "input_lag": "Menor latência apenas se o jogo abria em taxa menor que a do monitor; 0 ms nos demais",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum"
+      },
+      "o_que_faz": "Grava no perfil global do driver (Base Profile) o setting \"Taxa de atualização preferida\" = \"Mais alta disponível\": quando o jogo deixa o driver escolher, ele usa a maior taxa que o monitor suporta.",
+      "o_que_nao_faz": "Não faz overclock do monitor, não aumenta o FPS e não muda a taxa da área de trabalho do Windows. Se o jogo ou o Windows já definem a taxa correta, nada muda.",
+      "ganho_real": "Evita jogar sem perceber a 60 Hz num monitor de 144 Hz ou mais. É correção de configuração: sem esse problema, o ganho é zero.",
+      "quando_usar": "Use se seu monitor tem taxa acima de 60 Hz e algum jogo em tela cheia exclusiva abre em 60 Hz. Se você sempre confere a taxa no jogo, pode ignorar.",
+      "verificar": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x0064B541",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "aplicar": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x0064B541",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x0064B541",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "nvidia_drs_shader_cache_unlimited",
+      "categoria": "gpu",
+      "titulo": "Driver NVIDIA: cache de shaders sem limite",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "marginal",
+      "justificativa_classificacao": "Com limite de tamanho, o driver descarta shaders antigos e precisa recompilá-los depois, o que causa engasgos pontuais. Sem limite, nada é descartado; o efeito é só nesse cenário e o preço é espaço em disco.",
+      "hardware": [
+        "gpu_nvidia"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Baixo (menos recompilação de shaders; ocupa disco)",
+      "metricas": {
+        "fps_medio": "0% (não altera o FPS)",
+        "fps_1_low": "0% a +3% só em jogos cujos shaders eram descartados e recompilados; 0% nos demais",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Mais espaço em disco ocupado pelo cache de shaders (pode chegar a vários GB); sem impacto em RAM/CPU"
+      },
+      "o_que_faz": "Grava no perfil global do driver (Base Profile) o setting \"Tamanho máximo do cache de shaders em disco\" no valor máximo do campo (0xFFFFFFFF), que o Painel de Controle NVIDIA e o NVIDIA Profile Inspector tratam como ilimitado.",
+      "o_que_nao_faz": "Não aumenta o FPS, não acelera a primeira execução de um jogo (os shaders ainda precisam ser compilados uma vez) e não limpa o cache existente. O cache pode crescer vários GB e só é limpo manualmente.",
+      "ganho_real": "Menos engasgo de recompilação de shaders em jogos que o driver descartaria do cache por limite de tamanho. Se o cache padrão já comporta seus jogos, a diferença é nula.",
+      "quando_usar": "Use se você tem muitos jogos e nota engasgos ao reabrir jogos antigos, e tem espaço livre em disco. Fica fora dos perfis prontos por causa do uso de disco.",
+      "verificar": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x00AC8497",
+          "valor_tipo": "dword",
+          "valor": "4294967295"
+        }
+      ],
+      "aplicar": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x00AC8497",
+          "valor_tipo": "dword",
+          "valor": "4294967295"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "nvapi_drs",
+          "nome": "0x00AC8497",
+          "ausente": true
         }
       ]
     }

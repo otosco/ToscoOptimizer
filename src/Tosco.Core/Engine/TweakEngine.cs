@@ -1,5 +1,6 @@
 using Tosco.Core.Backup;
 using Tosco.Core.Models;
+using Tosco.Core.Nvidia;
 
 namespace Tosco.Core.Engine;
 
@@ -22,10 +23,12 @@ public sealed class TweakEngine
 {
     private readonly ActionExecutor _exec;
     private readonly BackupStore _backup;
+    private readonly INvApiDrs _nv;
 
-    public TweakEngine(RegistryAccessor reg, ICommandRunner runner, BackupStore backup)
+    public TweakEngine(RegistryAccessor reg, ICommandRunner runner, BackupStore backup, INvApiDrs? nv = null)
     {
-        _exec = new ActionExecutor(reg, runner);
+        _nv = nv ?? new NvApiIndisponivel();
+        _exec = new ActionExecutor(reg, runner, _nv);
         _backup = backup;
     }
 
@@ -41,7 +44,7 @@ public sealed class TweakEngine
             foreach (var c in _exec.Expand(a))
             {
                 ActionValue? atual;
-                try { atual = _exec.Read(c); }
+                try { atual = _exec.ReadEffective(c); }
                 catch (Exception ex) { condicoes.Add(new(ActionExecutor.Describe(c), "?", Loc.T("erro: {0}", ex.Message), false)); continue; }
 
                 var (kind, data) = ActionExecutor.Target(c);
@@ -158,6 +161,12 @@ public sealed class TweakEngine
         var res = new OperationResult();
         foreach (var e in _backup.All().Reverse())
         {
+            // GPU/driver NVIDIA ausente: não há o que restaurar nem como; descarta a entrada para não travar o backup para sempre.
+            if (e.Acao.Tipo == "nvapi_drs" && _nv.Disponibilidade != NvApiDisponibilidade.Disponivel)
+            {
+                res.Detalhes.Add(Loc.T("Ignorado (driver NVIDIA indisponível): {0}", e.Descricao));
+                continue;
+            }
             try
             {
                 RestoreEntry(e);

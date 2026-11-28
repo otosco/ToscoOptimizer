@@ -13,7 +13,7 @@ public sealed class TweakMetricas
 }
 
 /// <summary>
-/// Ação declarativa. Tipos suportados: registry, service, bcdedit, powercfg, nic_property.
+/// Ação declarativa. Tipos suportados: registry, service, bcdedit, powercfg, nic_property, nvapi_drs (setting DRS do driver NVIDIA).
 /// Também usada em "verificar" (condição esperada) e "reverter" (valor padrão de fallback).
 /// </summary>
 public sealed class TweakAction

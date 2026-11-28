@@ -178,8 +178,8 @@
  "factory.toastOk": "Restaurado ({n} itens). Reinicie o Windows.",
  "factory.toastErr": "Restauração com erros: veja o log.",
  "booster.transparency": "Transparência: o que a sessão faz",
- "booster.does": "Quando um jogo da lista abre: prioridade High no processo do jogo (fora do Modo Seguro), afinidade do jogo nos P-Cores / CCD0, apps pesados de fundo isolados nos E-Cores / CCD1 e limpeza da Standby List.",
- "booster.doesNot": "Não altera Registro, não fecha programas, não persiste nada. Não cria FPS do nada: em CPUs sem P/E-Cores ou múltiplos CCDs o efeito principal é só a prioridade.",
+ "booster.does": "Quando um jogo da lista abre: prioridade High no processo do jogo (fora do Modo Seguro), afinidade do jogo nos P-Cores / CCD0, apps pesados de fundo isolados nos E-Cores / CCD1 e limpeza da Standby List. Opcionalmente, mantém o timer em 0,5 ms só durante o jogo.",
+ "booster.doesNot": "Não altera Registro, não fecha programas, não persiste nada e não instala nem agenda nada. Não cria FPS do nada: em CPUs sem P/E-Cores ou múltiplos CCDs o efeito principal é só a prioridade.",
  "booster.when": "Com muitos apps abertos em segundo plano (navegador, Discord, launcher). Reverte tudo automaticamente ao fechar o jogo ou encerrar a sessão.",
  "booster.readingStatus": "Lendo status",
  "booster.loadingList": "Carregando lista",
@@ -301,5 +301,14 @@
  "init.needHost": "Esta interface precisa do host Tosco.exe (WebView2). Abra o aplicativo pelo executável.",
  "init.noBridge": "window.chrome.webview ausente: ponte IPC indisponível.",
  "init.stateLoaded": "Estado carregado: {n} ajuste(s) compatíveis, {hw} oculto(s) por hardware, {ac} pelo Modo Seguro.",
- "init.loadFail": "Falha ao carregar o estado: {msg}"
+ "init.loadFail": "Falha ao carregar o estado: {msg}",
+ "booster.uptimeTitle": "Reinicie antes de jogar?",
+ "booster.timerLabel": "Timer de 0,5 ms durante o jogo (opcional)",
+ "booster.timerHint": "O Tosco pede resolução de timer de 0,5 ms só enquanto um jogo da lista estiver aberto e a devolve ao Windows quando ele fecha ou a sessão termina; se o app fechar, o Windows desfaz o pedido sozinho. Nada é instalado nem fica agendado. O ganho real varia por versão do Windows e CPU: no Windows 11 recente o pedido vale por processo e costuma afetar pouco o jogo. Meça antes e depois.",
+ "booster.timerActive": "Timer pedido: {ms} ms em vigor",
+ "booster.timerWaiting": "Timer aguardando um jogo abrir",
+ "nv.title": "Driver NVIDIA (perfil global)",
+ "nv.gpuDriver": "GPU: {gpu} | Driver: {driver}",
+ "nv.info": "Os ajustes \"Driver NVIDIA\" usam a própria API do driver instalado (o mesmo perfil global do Painel de Controle NVIDIA). O valor original de cada um é salvo no backup antes de alterar, e \"Reverter\" devolve exatamente o que havia, ou remove o override. Nada é baixado nem instalado.",
+ "nv.unavailable": "Seção do driver NVIDIA desativada: {motivo}"
 }

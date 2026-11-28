@@ -7,12 +7,15 @@ namespace Tosco.Core.Booster;
 public sealed record JogoAtivo(string Processo, int Pid, string PrioridadeOriginal, bool PrioridadeAplicada);
 
 public sealed record SessaoStatus(bool Ativa, bool TocaProcessoDoJogo, IReadOnlyList<JogoAtivo> Jogos, int AppsIsoladosNoFundo,
-                                  string TopologiaDescricao, IReadOnlyList<string> Eventos);
+                                  string TopologiaDescricao, IReadOnlyList<string> Eventos,
+                                  bool TimerPedido = false, bool TimerAtivo = false, double TimerAtualMs = 0);
 
 /// <summary>
 /// Game Booster em tempo real (sessão). Ao detectar um executável da lista: prioridade High no jogo, afinidade nos
 /// P-Cores/CCD0 para o jogo e nos E-Cores/demais CCDs para apps pesados de fundo e limpeza da Standby List.
 /// Tudo é revertido quando o jogo fecha ou a sessão é encerrada. Nada é persistente no sistema.
+/// Opcionalmente (toggle), pede resolução de timer de 0,5 ms enquanto houver jogo ativo; o pedido é do processo do Tosco,
+/// é devolvido ao fim do jogo/sessão e o Windows o desfaz sozinho se o app fechar.
 /// </summary>
 public sealed partial class GameBoosterService
 {
@@ -22,6 +25,12 @@ public sealed partial class GameBoosterService
     private readonly string? _jogosPath;
     private readonly List<string> _jogos;
     private readonly object _sessLock = new();
+    private readonly ITimerResolution _timerRes;
+    /// <summary>0,5 ms em unidades de 100 ns (valor aceito por NtSetTimerResolution).</summary>
+    public const uint TimerAlvo100ns = 5000;
+    private bool _timerQuer;
+    private bool _timerAtivo;
+    private double _timerAtualMs;
 
     private bool _ativa;
     private bool _tocarJogo = true;
@@ -99,13 +108,16 @@ public sealed partial class GameBoosterService
     // ---------- Sessão ----------
     /// <param name="tocarProcessoDoJogo">false (Modo Seguro Anti-Cheat): não abre handle no processo do jogo; só isola apps de fundo e limpa Standby.</param>
     /// <param name="intervaloMs">Intervalo do monitor automático; 0 desativa o timer (use <see cref="Tick"/> manualmente).</param>
-    public SessaoStatus IniciarSessao(bool tocarProcessoDoJogo = true, int intervaloMs = 2000)
+    /// <param name="resolucaoTimer">true: mantém o timer em 0,5 ms só enquanto um jogo da lista estiver aberto (opcional; ganho real varia por versão do Windows/CPU).</param>
+    public SessaoStatus IniciarSessao(bool tocarProcessoDoJogo = true, int intervaloMs = 2000, bool resolucaoTimer = false)
     {
         lock (_sessLock)
         {
             if (_ativa) return StatusLocked();
             _ativa = true;
             _tocarJogo = tocarProcessoDoJogo;
+            _timerQuer = resolucaoTimer;
+            if (resolucaoTimer) Log(Loc.T("Timer de 0,5 ms ativado para esta sessão: será pedido só enquanto um jogo estiver aberto e devolvido ao Windows quando ele fechar."));
             _topo = _topoProvider.Detectar();
             Log(Loc.T("Sessão iniciada. Monitorando: {0}.", string.Join(", ", _jogos)));
             Log(_topo is null
@@ -136,6 +148,8 @@ public sealed partial class GameBoosterService
                 if (g.Aplicado && g.Original != null) Restaurar(pid, g.Nome, g.Original, Loc.T("jogo"));
             _jogosAtivos.Clear();
             RestaurarIsolados(Loc.T("sessão encerrada"));
+            LiberarTimer();
+            _timerQuer = false;
             _ativa = false;
             Log(Loc.T("Sessão encerrada: prioridades e afinidades restauradas."));
             return StatusLocked();
@@ -203,8 +217,10 @@ public sealed partial class GameBoosterService
             }
         }
 
-        // 4) Jogo(s) acabaram: devolve os apps de fundo.
+        // 4) Jogo(s) acabaram: devolve os apps de fundo e o timer.
         if (_jogosAtivos.Count == 0 && _isolados.Count > 0) RestaurarIsolados(Loc.T("jogo fechado"));
+        if (_jogosAtivos.Count == 0) LiberarTimer();
+        else if (_timerQuer && !_timerAtivo) AplicarTimer();
 
         // 5) Standby List: uma vez por jogo novo.
         if (novoJogo)
@@ -214,6 +230,29 @@ public sealed partial class GameBoosterService
             var depois = ok ? _memoria.Ler() : antes;
             Log(ok ? Loc.T("Standby List limpa (~{0:0} MB liberados).", Math.Max(0, (antes?.StandbyMb ?? 0) - (depois?.StandbyMb ?? 0))) : Loc.T("Standby List não limpa: {0}", msg));
         }
+    }
+
+    private void AplicarTimer()
+    {
+        var atual = _timerRes.Solicitar(TimerAlvo100ns);
+        if (atual is null)
+        {
+            _timerQuer = false; // não insiste a cada ciclo
+            Log(Loc.T("Timer: o Windows recusou o pedido de 0,5 ms; nada foi alterado."));
+            return;
+        }
+        _timerAtivo = true;
+        _timerAtualMs = Math.Round(atual.Value / 10000.0, 3);
+        Log(Loc.T("Timer de 0,5 ms pedido (resolução em vigor agora: {0:0.###} ms). No Windows 10 2004+ e no 11 o pedido vale por processo, então o efeito no jogo é limitado e varia por versão do Windows e CPU.", _timerAtualMs));
+    }
+
+    private void LiberarTimer()
+    {
+        if (!_timerAtivo) return;
+        _timerRes.Liberar();
+        _timerAtivo = false;
+        _timerAtualMs = 0;
+        Log(Loc.T("Timer devolvido ao padrão do Windows."));
     }
 
     private void RestaurarIsolados(string motivo)
@@ -238,7 +277,7 @@ public sealed partial class GameBoosterService
         _jogosAtivos.Select(kv => new JogoAtivo(kv.Value.Nome, kv.Key, kv.Value.Original?.Prioridade.ToString() ?? Loc.T("desconhecida"), kv.Value.Aplicado)).ToList(),
         _isolados.Count,
         _topo?.Descricao ?? Loc.T("CPU homogênea ou não detectada (afinidade não alterada)"),
-        _eventos.ToList());
+        _eventos.ToList(), _timerQuer, _timerAtivo, _timerAtualMs);
 
     private void Log(string msg)
     {

@@ -178,8 +178,8 @@
  "factory.toastOk": "Restaurado ({n} elementos). Reinicia Windows.",
  "factory.toastErr": "Restauración con errores: consulta el registro.",
  "booster.transparency": "Transparencia: qué hace la sesión",
- "booster.does": "Cuando se abre un juego de la lista: prioridad High en el proceso del juego (fuera del Modo Seguro), afinidad del juego en los P-Cores / CCD0, apps pesadas en segundo plano aisladas en los E-Cores / CCD1 y limpieza de la Standby List.",
- "booster.doesNot": "No modifica el Registro, no cierra programas y no persiste nada. No crea FPS de la nada: en CPU sin P/E-Cores o varios CCD el efecto principal es solo la prioridad.",
+ "booster.does": "Cuando se abre un juego de la lista: prioridad High en el proceso del juego (fuera del Modo Seguro), afinidad del juego en los P-Cores / CCD0, apps pesadas en segundo plano aisladas en los E-Cores / CCD1 y limpieza de la Standby List. Opcionalmente, mantiene el timer en 0,5 ms solo mientras dura el juego.",
+ "booster.doesNot": "No modifica el Registro, no cierra programas y no persiste, instala ni programa nada. No crea FPS de la nada: en CPU sin P/E-Cores o varios CCD el efecto principal es solo la prioridad.",
  "booster.when": "Con muchas apps abiertas en segundo plano (navegador, Discord, launcher). Revierte todo automáticamente al cerrar el juego o terminar la sesión.",
  "booster.readingStatus": "Leyendo el estado",
  "booster.loadingList": "Cargando la lista",
@@ -301,5 +301,14 @@
  "init.needHost": "Esta interfaz necesita el host Tosco.exe (WebView2). Abre la aplicación desde el ejecutable.",
  "init.noBridge": "window.chrome.webview ausente: puente IPC no disponible.",
  "init.stateLoaded": "Estado cargado: {n} ajuste(s) compatibles, {hw} oculto(s) por hardware, {ac} por el Modo Seguro.",
- "init.loadFail": "Error al cargar el estado: {msg}"
+ "init.loadFail": "Error al cargar el estado: {msg}",
+ "booster.uptimeTitle": "¿Reiniciar antes de jugar?",
+ "booster.timerLabel": "Timer de 0,5 ms durante el juego (opcional)",
+ "booster.timerHint": "Tosco pide una resolución de timer de 0,5 ms solo mientras un juego de la lista esté abierto y la devuelve a Windows cuando el juego se cierra o termina la sesión; si la app se cierra, Windows deshace la solicitud por sí solo. No se instala ni se programa nada. La ganancia real varía según la versión de Windows y la CPU: en Windows 11 reciente la solicitud es por proceso y suele afectar poco al juego. Mide antes y después.",
+ "booster.timerActive": "Timer solicitado: {ms} ms vigentes",
+ "booster.timerWaiting": "Timer a la espera de que se abra un juego",
+ "nv.title": "Driver NVIDIA (perfil global)",
+ "nv.gpuDriver": "GPU: {gpu} | Driver: {driver}",
+ "nv.info": "Los ajustes \"Driver NVIDIA\" usan la propia API del driver instalado (el mismo perfil global del Panel de control de NVIDIA). El valor original de cada uno se guarda en la copia de seguridad antes de cambiarlo, y \"Revertir\" devuelve exactamente lo que había, o elimina el override. No se descarga ni se instala nada.",
+ "nv.unavailable": "Sección del driver NVIDIA desactivada: {motivo}"
 }

@@ -20,7 +20,7 @@ A Fase 1 (solução `Tosco.sln`, `Tosco.Core`, `Tosco.App`, `Tosco.Tests`, detec
 Expandir `src/Tosco.App/Data/tweaks.json` para conter pelo menos **55 tweaks reais e verificados para Windows 10/11**, cobrindo as 6 categorias abaixo:
 
 1. **CPU & Escalonamento (`cpu`):**
-   - Presets de `Win32PrioritySeparation` (`0x02` Padrão Windows, `0x26` Competitivo Curto/Fixo, `0x28` Foco Foreground) — explicar que ajusta apenas o quantum de threads em primeiro plano, sem overclock.
+   - Presets de `Win32PrioritySeparation` (`0x02` Padrão Windows, `0x26` Competitivo Curto/Variável, `0x28` Curto/Fixo Uniforme) — explicar que ajusta apenas o quantum de threads em primeiro plano, sem overclock.
    - Desativar Core Parking (`0cc5b647-c1df-4637-891a-dec35c318583` -> `ValueMax = 100`, `ValueMin = 100`) — evita latência ao despertar núcleos ociosos; não aumenta FPS sustentado sob carga máxima.
    - Desativar Power Throttling (`PowerThrottlingOff = 1`).
    - Plano de Energia **Tosco Competitive** (PCIe Link State Power Management = Off, Processor Boost otimizado).

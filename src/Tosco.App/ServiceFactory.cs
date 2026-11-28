@@ -14,6 +14,6 @@ internal static class ServiceFactory
         CatalogI18n.Registrar("en", Bridge.ReadEmbedded("Data/i18n/tweaks.en.json"));
         CatalogI18n.Registrar("es", Bridge.ReadEmbedded("Data/i18n/tweaks.es.json"));
         var catalogo = TweakCatalog.LoadMerged(json, ToscoService.CustomTweaksPath);
-        return new ToscoService(catalogo, HardwareDetector.Detect(), new RegistryAccessor(), new ProcessCommandRunner(), new BackupStore());
+        return new ToscoService(catalogo, HardwareDetector.Detect(), new RegistryAccessor(), new ProcessCommandRunner(), new BackupStore(), nv: new Tosco.Core.Nvidia.NvApiDrs());
     }
 }

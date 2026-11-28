@@ -72,6 +72,9 @@ public sealed class Bridge
         }
     }
 
+    /// <summary>Ao fechar o app: encerra a sessão do Game Booster (restaura prioridades e devolve o timer).</summary>
+    public void EncerrarSessao() { lock (_lock) _service?.EncerrarTudo(); }
+
     private object? Dispatch(string cmd, JsonElement args)
     {
         string Str(string prop) => args.ValueKind == JsonValueKind.Object && args.TryGetProperty(prop, out var v) ? v.GetString() ?? "" : "";
@@ -103,7 +106,9 @@ public sealed class Bridge
             case "boosterJogos": return Service.BoosterJogos();
             case "boosterAdicionarJogo": return Service.BoosterAdicionarJogo(Str("exe"));
             case "boosterRemoverJogo": return Service.BoosterRemoverJogo(Str("exe"));
-            case "boosterSessaoIniciar": return Service.BoosterSessaoIniciar(_modoSeguro);
+            case "boosterSessaoIniciar":
+                return Service.BoosterSessaoIniciar(_modoSeguro, args.ValueKind == JsonValueKind.Object && args.TryGetProperty("timer", out var tm) && tm.ValueKind == JsonValueKind.True);
+            case "boosterPreChecagem": return Service.BoosterPreChecagem();
             case "boosterSessaoEncerrar": return Service.BoosterSessaoEncerrar();
             case "boosterSessaoStatus": return Service.BoosterSessaoStatus();
             case "diagTimer": return Service.DiagTimer();

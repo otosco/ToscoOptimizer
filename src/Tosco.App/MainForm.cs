@@ -30,6 +30,7 @@ public sealed class MainForm : Form
         // Zero consumo em segundo plano: fechar a janela encerra o processo por completo.
         FormClosed += (_, _) =>
         {
+            try { _bridge.EncerrarSessao(); } catch { /* ignorar */ }
             try { _web.Dispose(); } catch { /* ignorar */ }
             Environment.Exit(0);
         };

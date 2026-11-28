@@ -21,8 +21,16 @@ public static class HardwareDetector
 
         Try(() =>
         {
-            foreach (var o in Query(@"root\cimv2", "SELECT Name FROM Win32_VideoController"))
-                if (o["Name"]?.ToString() is { Length: > 0 } n && !n.Contains("Basic", StringComparison.OrdinalIgnoreCase)) p.Gpus.Add(n);
+            foreach (var o in Query(@"root\cimv2", "SELECT Name, DriverVersion FROM Win32_VideoController"))
+            {
+                if (o["Name"]?.ToString() is not { Length: > 0 } n || n.Contains("Basic", StringComparison.OrdinalIgnoreCase)) continue;
+                p.Gpus.Add(n);
+                if (p.NvidiaGpu.Length == 0 && n.Contains("nvidia", StringComparison.OrdinalIgnoreCase))
+                {
+                    p.NvidiaGpu = n;
+                    p.NvidiaDriver = VersaoDriverNvidia(o["DriverVersion"]?.ToString());
+                }
+            }
         });
 
         Try(() =>
@@ -82,6 +90,20 @@ public static class HardwareDetector
         });
 
         return p;
+    }
+
+    /// <summary>
+    /// Converte a versão do WMI (ex.: 31.0.15.5123) para a numeração do Painel de Controle NVIDIA (551.23):
+    /// os 5 últimos dígitos de "terceiro + quarto" componentes. Formato inesperado devolve "".
+    /// </summary>
+    public static string VersaoDriverNvidia(string? wmi)
+    {
+        var partes = (wmi ?? "").Split('.');
+        if (partes.Length != 4 || partes.Any(x => x.Length == 0 || !x.All(char.IsDigit))) return "";
+        var digitos = (partes[2] + partes[3].PadLeft(4, '0'));
+        if (digitos.Length < 5) return "";
+        digitos = digitos[^5..];
+        return digitos[..3].TrimStart('0') + "." + digitos[3..];
     }
 
     private static IEnumerable<ManagementBaseObject> Query(string scope, string wql)

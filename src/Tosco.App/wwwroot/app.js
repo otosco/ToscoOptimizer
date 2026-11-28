@@ -371,6 +371,17 @@
     if (len(S.state.anticheats_detectados))
       c.appendChild(h("div", { class: "banner info", text: t("cat.acDetected", { lista: S.state.anticheats_detectados.join(", ") }) }));
 
+    if (viewKey === "gpu" && S.state.nvidia) {
+      const nv = S.state.nvidia;
+      const box = h("div", { class: "banner " + (nv.disponivel ? "info" : "warn") }, h("b", { text: t("nv.title") }));
+      if (nv.disponivel) {
+        box.appendChild(h("div", { text: t("nv.gpuDriver", { gpu: nv.gpu || t("common.na"), driver: nv.driver || t("common.na") }) }));
+        box.appendChild(h("div", { class: "muted", text: t("nv.info") }));
+      } else {
+        box.appendChild(h("div", { text: t("nv.unavailable", { motivo: nv.motivo || t("common.na") }) }));
+      }
+      c.appendChild(box);
+    }
     const lista = tweaks().filter((i) => i.tweak.categoria === VIEWS[viewKey].cat);
     const filtros = h("div", { class: "filters" });
     [["todos", "filter.all"], ["seguro", "risk.seguro"], ["moderado", "risk.moderado"], ["avancado", "risk.avancado"]].forEach(([k, rot]) =>
@@ -507,9 +518,24 @@
         h("div", { class: "row-t nao" }, h("b", { text: t("card.whatItDoesNot") }), t("booster.doesNot")),
         h("div", { class: "row-t quando" }, h("b", { text: t("card.whenToUse") }), t("booster.when")))));
 
+    // Pré-checagem: PC ligado há muitos dias. Reiniciar é uma das causas reais de melhora percebida.
+    const pre = h("div");
+    c.appendChild(pre);
+    call("boosterPreChecagem").then((r) => {
+      if (S.view === "booster" && r && r.uptime && r.uptime.longo)
+        pre.replaceChildren(h("div", { class: "banner warn", style: "margin-top:14px" }, h("b", { text: t("booster.uptimeTitle") + " " }), r.uptime.mensagem));
+    }).catch(() => {});
+
+    const timerChk = h("input", { type: "checkbox", id: "booster-timer", "aria-label": t("booster.timerLabel") });
+    try { timerChk.checked = localStorage.getItem("tosco.boosterTimer") === "1"; } catch { /* sem armazenamento */ }
+    timerChk.addEventListener("change", () => { try { localStorage.setItem("tosco.boosterTimer", timerChk.checked ? "1" : "0"); } catch { /* ignorar */ } });
+    const timerBox = h("div", { class: "panel", style: "margin-top:14px" },
+      h("label", { class: "list-row", for: "booster-timer" }, timerChk, h("b", { text: t("booster.timerLabel") })),
+      h("p", { class: "muted", text: t("booster.timerHint") }));
+
     const status = h("div", { class: "panel", style: "margin-top:14px" }, h("div", { class: "loading", text: t("booster.readingStatus") }));
     const jogos = h("div", { class: "panel", style: "margin-top:14px" }, h("div", { class: "loading", text: t("booster.loadingList") }));
-    c.appendChild(status); c.appendChild(jogos);
+    c.appendChild(timerBox); c.appendChild(status); c.appendChild(jogos);
 
     const pintarJogos = (lista) => {
       const inp = h("input", { type: "text", placeholder: t("booster.exePlaceholder"), "aria-label": t("booster.exeAria"), spellcheck: "false" });
@@ -531,7 +557,8 @@
         h("h3", { text: t("booster.session") }),
         h("div", { class: "badges" },
           h("span", { class: "badge " + (st.ativa ? "b-seguro" : "b-info"), text: st.ativa ? t("booster.sessionActive") : t("booster.sessionEnded") }),
-          st.ativa ? h("span", { class: "badge " + (st.tocaProcessoDoJogo ? "b-moderado" : "b-ac-ok"), text: st.tocaProcessoDoJogo ? t("booster.touchesGame") : t("booster.acSafeNoTouch") }) : null),
+          st.ativa ? h("span", { class: "badge " + (st.tocaProcessoDoJogo ? "b-moderado" : "b-ac-ok"), text: st.tocaProcessoDoJogo ? t("booster.touchesGame") : t("booster.acSafeNoTouch") }) : null,
+          st.ativa && st.timerPedido ? h("span", { class: "badge " + (st.timerAtivo ? "b-seguro" : "b-info"), text: st.timerAtivo ? t("booster.timerActive", { ms: st.timerAtualMs }) : t("booster.timerWaiting") }) : null),
         h("div", { class: "toolbar" },
           st.ativa
             ? h("button", { class: "btn danger", type: "button", onclick: encerrar }, t("booster.endBtn"))
@@ -548,7 +575,7 @@
     };
     const iniciar = async () => {
       try {
-        const st = await call("boosterSessaoIniciar");
+        const st = await call("boosterSessaoIniciar", { timer: timerChk.checked });
         log("ok", t("booster.logStarted") + (st.tocaProcessoDoJogo ? "" : t("booster.logSafeSuffix")));
         toast(t("booster.toastActive"), "ok"); pintarStatus(st); poll();
       } catch (e) { toast(e.message, "err"); log("err", t("booster.logErr", { msg: e.message })); }

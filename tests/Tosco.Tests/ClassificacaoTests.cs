@@ -121,7 +121,7 @@ public class ClassificacaoTests
             Assert.NotEmpty(p.Aplicar);
             foreach (var id in p.Aplicar)
                 Assert.NotEqual("placebo", cat.Single(x => x.Id == id).Classificacao);
-            foreach (var id in new[] { "debloat_disable_wsearch", "net_disable_teredo_policy", "debloat_svchost_no_split", "kernel_ntfs_disable_8dot3_creation" })
+            foreach (var id in new[] { "debloat_disable_wsearch", "net_disable_teredo_policy", "debloat_svchost_no_split", "kernel_ntfs_disable_8dot3_creation", "debloat_disable_spooler", "kernel_fast_shutdown_timeouts", "gpu_disable_d3cold" })
                 Assert.DoesNotContain(id, p.Aplicar);
         }
     }

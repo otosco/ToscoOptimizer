@@ -9,6 +9,10 @@ public sealed class HardwareProfile
     [JsonPropertyName("cpu_fabricante")] public string CpuFabricante { get; set; } = "";
     [JsonPropertyName("cpu_nucleos")] public int CpuNucleos { get; set; }
     [JsonPropertyName("gpus")] public List<string> Gpus { get; set; } = new();
+    /// <summary>Nome da primeira GPU NVIDIA detectada ("" se não houver).</summary>
+    [JsonPropertyName("nvidia_gpu")] public string NvidiaGpu { get; set; } = "";
+    /// <summary>Versão do driver NVIDIA no formato do Painel de Controle (ex.: 551.23); "" se desconhecida.</summary>
+    [JsonPropertyName("nvidia_driver")] public string NvidiaDriver { get; set; } = "";
     [JsonPropertyName("redes")] public List<string> Redes { get; set; } = new();
     [JsonPropertyName("ram_gb")] public double RamGb { get; set; }
     /// <summary>Clock informado pelo SPD/módulo (MHz). 0 se desconhecido.</summary>

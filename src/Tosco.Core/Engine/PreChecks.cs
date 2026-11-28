@@ -45,6 +45,7 @@ public static class PreChecks
     /// <summary>True se o ajuste aumenta consumo de energia/calor (útil para avisar quem usa notebook na bateria).</summary>
     public static bool AfetaEnergia(TweakDefinition t)
         => t.Aplicar.Any(a => a.Tipo == "powercfg"
+            || (a.Tipo == "nvapi_drs" && Nvidia.NvDrsSettings.TentaParseId(a.Nome, out var nvId) && Nvidia.NvDrsSettings.AfetaEnergia(nvId))
             || NomeDeEnergia.IsMatch(a.Nome ?? "") || NomeDeEnergia.IsMatch(a.PalavraChave ?? "") || NomeDeEnergia.IsMatch(a.Configuracao ?? ""));
 
     public static List<string> Avisos(TweakDefinition t, HardwareProfile hw, IReadOnlyList<string> antiCheatsDetectados)

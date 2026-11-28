@@ -81,8 +81,9 @@ public sealed partial class GameBoosterService : IDisposable
     };
 
     public GameBoosterService(IProcessSource? source = null, IProcessControl? control = null, ITopologyProvider? topologia = null,
-                              Diagnostics.IMemoryTools? memoria = null, string? jogosPath = null)
+                              Diagnostics.IMemoryTools? memoria = null, string? jogosPath = null, ITimerResolution? timer = null)
     {
+        _timerRes = timer ?? new SystemTimerResolution();
         _source = source ?? new SystemProcessSource();
         _control = control ?? new SystemProcessControl();
         _topoProvider = topologia ?? new SystemTopologyProvider();

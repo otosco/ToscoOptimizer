@@ -24,12 +24,15 @@ Cada ajuste dice qué hace, qué NO hace y cuánta ganancia real esperar. Códig
 La mayoría de los "optimizadores" vende cantidad: cientos de ajustes, sin decir cuáles importan. Tosco hace lo contrario: **transparencia total por ajuste**.
 
 - **Qué hace / qué NO hace / ganancia real / cuándo usarlo / métricas**: cada tarjeta responde esto con texto específico (el validador rechaza texto genérico).
-- **Clasificación honesta de la ganancia**: `ganho_comprovado` (ganancia comprobada), `marginal`, `placebo` o `risco_seguranca` (riesgo de seguridad), con justificación. En el catálogo de 92 ajustes: **3 ganancia comprobada, 48 marginal, 38 placebo, 3 riesgo de seguridad**. Se lo decimos al usuario sin rodeos, y la interfaz filtra por clasificación.
+- **Clasificación honesta de la ganancia**: `ganho_comprovado` (ganancia comprobada), `marginal`, `placebo` o `risco_seguranca` (riesgo de seguridad), con justificación. En el catálogo de 119 ajustes: **3 ganancia comprobada, 62 marginal, 51 placebo, 3 riesgo de seguridad**. Se lo decimos al usuario sin rodeos, y la interfaz filtra por clasificación.
 - **Copia de seguridad atómica y reversión total**: el valor original de cada objetivo (incluso "no existía") se captura antes del primer cambio y se restaura al revertir. Hay un botón "Restaurar valores de fábrica" en el Panel.
 - **Modo Seguro Anti-Cheat** (Vanguard, FACEIT, Easy Anti-Cheat, BattlEye): oculta y bloquea ajustes que tocan HVCI, VBS, mitigaciones de CPU, TPM, DEP, CFG o test-signing, y pide confirmación extra en los demás cuando se detecta un anti-cheat.
 - **Extractor de Snapshot**: captura el estado de Windows, ejecuta otra herramienta y compara. Tosco muestra lo que realmente cambió, filtra el ruido, señala placebos conocidos y exporta las claves válidas como nuevos ajustes.
-- **Game Booster**: al detectar el juego, sube la prioridad, ajusta la afinidad, limpia la Standby List y revierte todo al cerrar el juego. Nunca toca procesos de anti-cheat.
+- **Game Booster**: al detectar el juego, sube la prioridad, ajusta la afinidad, limpia la Standby List y revierte todo al cerrar el juego. Nunca toca procesos de anti-cheat. Opcional: mantiene el timer de Windows en 0,5 ms solo mientras el juego está abierto (sin tarea programada y sin instalar nada; la ganancia real varía según la versión de Windows y la CPU, y en Windows 11 reciente suele ser pequeña).
+- **Recordatorio de reinicio**: en el Dashboard y antes de activar el Game Booster, Tosco avisa cuando el PC lleva más de 7 días encendido. Reiniciar es una de las causas reales de la mejora percibida tras "optimizar".
+- **Limpieza de cachés**: temporales, cachés de shaders de NVIDIA, AMD e Intel (marcadas por defecto) y, opcional y desmarcada, la caché de fuentes de Windows (Tosco detiene el servicio FontCache, limpia y lo reinicia; si no se detiene, el elemento se omite). Borrar shaders puede causar un stutter único en el primer inicio de los juegos.
 - **Perfiles**: Competitivo Máximo, Equilibrado (Anti-Cheat Safe) y Estándar de Windows (revertir todo); los perfiles de rendimiento no aplican placebos.
+- **Driver NVIDIA (perfil global)**: 5 ajustes leídos y escritos mediante la API del propio driver instalado (`nvapi64.dll`, el mismo perfil global del Panel de control de NVIDIA): energía en máximo rendimiento, VSync desactivado, cuadros prerenderizados = 1, frecuencia de actualización máxima y caché de shaders sin límite. No se descarga ni se incluye nada; el valor original (o "sin override") va a la copia de seguridad antes de escribir y la reversión devuelve exactamente eso. La ganancia es de consistencia y latencia, no de FPS medio. Sin GPU NVIDIA o sin `nvapi64.dll`, la sección queda desactivada con el motivo. Detalles e IDs en [docs/NVIDIA_DRS.md](docs/NVIDIA_DRS.md).
 - **Línea de comandos** para automatización (`--apply`, `--revert-all`, `--list-profiles`).
 - **Multilingüe**: portugués (Brasil), inglés y español, con cambio inmediato.
 - **Nada se aplica sin tu clic.** Al cerrar la ventana el proceso termina por completo; no hay servicio residente.
@@ -49,7 +52,7 @@ La mayoría de los "optimizadores" vende cantidad: cientos de ajustes, sin decir
    ```
    certutil -hashfile Tosco.exe SHA256
    ```
-   SHA256 de v1.0.0: `dd82f8c0985fc509c19e939e1a1b28c3b5f2e97aacdcd1527dba3c641cfaf290`
+   SHA256 de v1.0.0: `ab21d2549c3762ba37df653cebbb854f854b741f7df43a0ce576fb0eb51a78f0`
 3. Haz clic derecho en `Tosco.exe` y elige **Ejecutar como administrador**. El manifiesto ya solicita privilegios de administrador.
 4. Windows puede mostrar el aviso de **SmartScreen** ("Windows protegió su PC"): el ejecutable **no está firmado digitalmente** (un certificado de firma es de pago) y es un archivo nuevo, sin reputación. Si confías en el origen y comprobaste el hash, usa "Más información" y "Ejecutar de todas formas". Si prefieres no hacerlo, compílalo tú mismo (abajo).
 
@@ -61,7 +64,7 @@ No se trata de ningún producto en particular ni se hace un juicio de seguridad 
 
 1. **Conteo inflado.** Cada valor del Registro o variación cuenta como un "ajuste", así que "+1000 ajustes" se convierte en unas pocas decenas de cambios distintos con efecto medible. En nuestro análisis, el manifiesto de EXM Tweaks lista 695 elementos, de los cuales unos 215 a 230 son ajustes distintos tras quitar duplicados y alias; el resto son elementos de BIOS, correcciones, limpiezas y enlaces.
 2. **Placebos heredados de Windows XP/7 que aún se venden.** Nagle/`TcpNoDelay`, `NetworkThrottlingIndex`, `IRQ8Priority`, `IoPageLockLimit` y similares no tienen ganancia medida en juegos actuales (los juegos en línea usan UDP; el Windows moderno gestiona esto solo). El Atlas actual, por ejemplo, ya no aplica varios de ellos.
-3. **La ganancia real se concentra en pocos elementos.** En nuestro catálogo de 92 ajustes: 3 `ganho_comprovado`, 48 `marginal`, 38 `placebo`, 3 `risco_seguranca`. Una herramienta honesta lo diría; la nuestra lo dice.
+3. **La ganancia real se concentra en pocos elementos.** En nuestro catálogo de 119 ajustes: 3 `ganho_comprovado`, 62 `marginal`, 51 `placebo`, 3 `risco_seguranca`. Una herramienta honesta lo diría; la nuestra lo dice.
 4. **Opacidad.** En algunas herramientas del género, los scripts se descargan de un servidor, sin diff de lo que se aplicará, sin reversión fiable y, a veces, con telemetría o anuncios. En Tosco todo es local, visible en la tarjeta ("Detalle técnico") y reversible.
 5. **Ajustes que rompen el anti-cheat vendidos como "boost".** Desactivar VBS/HVCI y las mitigaciones del kernel puede entrar en conflicto con anti-cheats que las exigen activadas (el juego puede negarse a abrir), a cambio de una ganancia dudosa. Aquí se marcan como `risco_seguranca` y el Modo Seguro Anti-Cheat los oculta.
 
