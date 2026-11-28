@@ -1,0 +1,1476 @@
+{
+ "tweaks": {
+  "gpu_disable_mpo": {
+   "titulo": "Disable MPO (Multi-Plane Overlay)",
+   "justificativa_classificacao": "NVIDIA and AMD themselves documented Multiplane Overlay failures (flicker, stutter, black screens) and published the OverlayTestMode key as a workaround. The effect is real, but only for people who have the symptom.",
+   "impacto_badge": "High on Stability (1% Low) only if you have the problem",
+   "o_que_faz": "Sets OverlayTestMode=5 on the DWM (Desktop Window Manager) key, which turns off hardware layer composition (MPO) and forces Windows to compose the game window without multiple overlay planes.",
+   "o_que_nao_faz": "It does not raise the GPU's maximum frame rate, does not lower temperature and does not improve network latency. If you have no flicker, black screens or stutter, the expected gain is practically zero.",
+   "ganho_real": "Eliminates micro-stuttering, flicker and brief black screens when you Alt+Tab, mainly on setups with multiple monitors or different refresh rates. On setups without those symptoms there is no noticeable difference.",
+   "quando_usar": "Recommended on Windows 11 22H2/23H2/24H2 if you feel stutter even at high FPS or flicker on multi-monitor. Unnecessary if the system is already stable.",
+   "metricas": {
+    "fps_medio": "0% (no change)",
+    "fps_1_low": "+5% to +15% only on setups that suffer stutter/flicker; 0% on the rest",
+    "input_lag": "No measurable change; reduces hitching when you Alt+Tab",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "gpu_enable_hags": {
+   "titulo": "Enable Hardware-Accelerated GPU Scheduling (HAGS)",
+   "justificativa_classificacao": "The effect ranges from negative to positive depending on GPU and driver; the only clear benefit is unlocking features that require HAGS, such as Frame Generation on RTX 40 cards.",
+   "impacto_badge": "Variable: may help, change nothing or make things worse depending on GPU/driver",
+   "o_que_faz": "Sets HwSchMode=2 under GraphicsDrivers, delegating GPU command queue scheduling to the card's own processor instead of the CPU/kernel-mode driver.",
+   "o_que_nao_faz": "It is not a guaranteed 'FPS boost'. On many GPUs/drivers the average result is the same as disabled, and some games regress. It does not reduce ping.",
+   "ganho_real": "The only clear gain is enabling features that require HAGS (e.g. DLSS Frame Generation on RTX 40). Beyond that, treat it as an experiment and compare with and without.",
+   "quando_usar": "Use it if your GPU is a GeForce GTX 1000+/Radeon RX 5000+ with a recent driver and you need Frame Generation, or if you want to test it. If you notice new stutter, revert.",
+   "metricas": {
+    "fps_medio": "-2% to +3% (varies by game and driver)",
+    "fps_1_low": "Variable; may slightly improve or worsen",
+    "input_lag": "Small, inconsistent gain; required for DLSS Frame Generation",
+    "rede_ping": "None",
+    "ram_cpu": "May slightly reduce CPU load in CPU-bound games"
+   }
+  },
+  "gpu_disable_fso": {
+   "titulo": "Disable Fullscreen Optimizations (FSO) globally",
+   "justificativa_classificacao": "Small difference, limited to old DX9/DX11 games in exclusive fullscreen; in modern games the gain is zero.",
+   "impacto_badge": "Low: relevant only in old DX9/DX11 games in exclusive fullscreen",
+   "o_que_faz": "Writes the traditional exclusive fullscreen behavior to GameConfigStore (HKCU) (GameDVR_FSEBehaviorMode=2 and related keys), preventing Windows from converting fullscreen games into optimized borderless windows.",
+   "o_que_nao_faz": "It does not affect modern DX12/Vulkan games that already use the flip model, does not raise maximum FPS and does not change the network. It may disable Windows features such as Auto HDR in some titles.",
+   "ganho_real": "Small difference specific to older games. In modern games the gain is zero, since Windows already presents frames directly.",
+   "quando_usar": "Useful if you play old DX9/DX11 titles in exclusive fullscreen and notice input lag or stutter. Unnecessary for recent games.",
+   "metricas": {
+    "fps_medio": "0% on most; +1% to +3% in some old DX11 games",
+    "fps_1_low": "May reduce stutter in old games that suffer from the hybrid mode",
+    "input_lag": "Small reduction in DX9/DX11 games in exclusive fullscreen",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "sys_disable_gamedvr": {
+   "titulo": "Disable background recording (Xbox Game Bar / Game DVR)",
+   "justificativa_classificacao": "Background recording uses GPU/CPU while active; on powerful hardware, or with the feature already off, the difference disappears.",
+   "impacto_badge": "Low to Medium on modest GPUs/CPUs",
+   "o_que_faz": "Sets GameDVR_Enabled=0 and AppCaptureEnabled=0, turning off Game DVR's continuous background capture (retroactive clips 'Record the last X minutes').",
+   "o_que_nao_faz": "It does not disable Game Mode, does not remove the Game Bar from the system and does not affect third-party recorders (OBS, ShadowPlay). If you never used background recording, the gain is zero.",
+   "ganho_real": "Small. On entry-level GPUs or weak CPUs, background capture can cost a few FPS; on powerful hardware it is undetectable.",
+   "quando_usar": "Recommended if you do not use Game Bar clips. Unnecessary if it is already disabled (Tosco shows the real state).",
+   "metricas": {
+    "fps_medio": "+0% to +3% if background recording was active",
+    "fps_1_low": "+0% to +5% on modest machines",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Frees a small CPU/GPU/encoder load and a few tens of MB"
+   }
+  },
+  "sys_game_mode_on": {
+   "titulo": "Make sure Windows Game Mode is enabled",
+   "justificativa_classificacao": "It is already on by default in Windows 10/11; the gain exists only if it was off, and even then it is small.",
+   "impacto_badge": "Low: already enabled by default",
+   "o_que_faz": "Sets AutoGameModeEnabled=1 and AllowAutoGameMode=1, making sure Windows detects games and prioritizes CPU/GPU for them, postponing driver installs and Windows Update restarts.",
+   "o_que_nao_faz": "It is not an overclock and does not raise FPS significantly. It is already the Windows 10/11 default; it only has an effect if someone (or another 'optimizer') turned it off.",
+   "ganho_real": "Practically zero if it was already on. If it was off, a small gain limited to stability during Windows maintenance.",
+   "quando_usar": "Use it to fix systems where Game Mode was turned off. If the diagnostics already show 'Enabled', there is nothing to gain.",
+   "metricas": {
+    "fps_medio": "0% to +2%",
+    "fps_1_low": "Slight improvement by avoiding Windows Update/drivers in the background during the game",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Prioritizes the game and postpones maintenance tasks"
+   }
+  },
+  "sys_disable_background_apps": {
+   "titulo": "Block Microsoft Store apps in the background",
+   "justificativa_classificacao": "Frees a bit of RAM and CPU only when several UWP apps were running in the background; on PCs with 16 GB or more it is imperceptible.",
+   "impacto_badge": "Low: reduces idle RAM/CPU",
+   "o_que_faz": "Sets GlobalUserDisabled=1 (user) and the LetAppsRunInBackground=2 policy (force deny), preventing UWP apps from running in the background (Weather, News, Mail, etc.).",
+   "o_que_nao_faz": "It does not stop regular Win32 programs (Discord, Steam, antivirus) from running and does not disable Windows services. UWP app notifications may stop arriving while the app is closed.",
+   "ganho_real": "Small. It is only worth something if several UWP apps were active in the background; on 16 GB+ PCs it is imperceptible.",
+   "quando_usar": "Recommended on machines with 8 GB or less. Unnecessary with 16 GB+ and few UWP apps installed.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "Slight improvement on low-RAM PCs (8 GB or less)",
+    "input_lag": "None",
+    "rede_ping": "Reduces Store apps' background traffic",
+    "ram_cpu": "Frees tens to a few hundred MB and idle CPU cycles"
+   }
+  },
+  "sys_mmcss_system_responsiveness": {
+   "titulo": "Reduce MMCSS CPU reservation (SystemResponsiveness)",
+   "justificativa_classificacao": "Within the benchmark margin of error; the value 10 is the lowest Windows honors. Included for transparency because popular guides cite it.",
+   "impacto_badge": "Very low: scheduler tweak with an effect that is hard to measure",
+   "o_que_faz": "Changes SystemResponsiveness from 20 (default) to 10 in the MMCSS profile, reducing the CPU share reserved for low-priority multimedia tasks when a game process competes for CPU.",
+   "o_que_nao_faz": "It is not magic: values like 0 are often treated by Windows as 20 anyway. It does not raise FPS or reduce ping and is rarely noticeable.",
+   "ganho_real": "Within the benchmark margin of error. Included for transparency, since guides cite it a lot; we expect an impact close to zero.",
+   "quando_usar": "Optional. It only makes sense if you run a game alongside streaming/recording/heavy audio and have already measured the effect.",
+   "metricas": {
+    "fps_medio": "0% (within the margin of error)",
+    "fps_1_low": "0% to +2% with many simultaneous multimedia tasks",
+    "input_lag": "No measurable difference",
+    "rede_ping": "None",
+    "ram_cpu": "Reserves less CPU for low-priority multimedia tasks"
+   }
+  },
+  "sys_mmcss_games_priority": {
+   "titulo": "MMCSS priority for game tasks",
+   "justificativa_classificacao": "It only affects processes that register with MMCSS as Games and only in heavy CPU contention scenarios; small and hard-to-reproduce gain.",
+   "impacto_badge": "Low: only affects processes that register with MMCSS as 'Games'",
+   "o_que_faz": "Under Multimedia\\SystemProfile\\Tasks\\Games it sets GPU Priority=8, Priority=6 and Scheduling Category=High. These values are read by MMCSS (Multimedia Class Scheduler) to schedule threads of processes registered as 'Games'.",
+   "o_que_nao_faz": "Many games do not use MMCSS's 'Games' profile, and for them nothing changes. It does not raise clocks, maximum FPS or alter the network. GPU Priority=8 is already the Windows default; it is only written to guarantee the full set. The GPU changes neither clock nor queue: only the priority of the game's CPU threads.",
+   "ganho_real": "Usually imperceptible. It may give a small margin in heavy CPU contention scenarios.",
+   "quando_usar": "Optional for people who keep many programs open while gaming. Unnecessary on PCs with spare CPU headroom.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "0% to +3% in games that use MMCSS and compete with other processes",
+    "input_lag": "No measurable difference",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "net_disable_network_throttling": {
+   "titulo": "Disable MMCSS Network Throttling",
+   "justificativa_classificacao": "None of the current reference projects apply this tweak and it does not change game ping; it only interferes with heavy network transfers during media streaming.",
+   "impacto_badge": "Very low for online games",
+   "o_que_faz": "Sets NetworkThrottlingIndex=0xFFFFFFFF, removing the ~10 packets/ms limit that MMCSS applies to network processing of multimedia applications.",
+   "o_que_nao_faz": "It does not reduce ping, does not improve the internet route and does not affect the traffic of most games (which do not use MMCSS for networking). It does not raise FPS.",
+   "ganho_real": "Close to zero for gaming. It may help only with high-volume network transfers concurrent with audio/video streaming.",
+   "quando_usar": "Optional. Included for people already using traditional guides; do not expect any difference in ping.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "0%",
+    "input_lag": "None",
+    "rede_ping": "No effect on game ping; it only affects multimedia app (MMCSS) packets",
+    "ram_cpu": "May slightly increase CPU usage during network transfers"
+   }
+  },
+  "net_nic_disable_interrupt_moderation": {
+   "titulo": "Disable the network card's Interrupt Moderation",
+   "justificativa_classificacao": "Reduces local jitter in the microsecond range at the cost of more CPU interrupts; only noticeable in very sensitive games.",
+   "impacto_badge": "Medium on local network latency (microseconds), CPU cost",
+   "o_que_faz": "Sets the advanced property *InterruptModeration=0 on each physical adapter that supports it, so the card raises one interrupt per packet instead of batching them before handing them to the CPU.",
+   "o_que_nao_faz": "It does not raise maximum FPS or improve the route/ISP; it only acts on the network card's local response time. It does not fix packet loss or high ping coming from the ISP.",
+   "ganho_real": "Small (sub-millisecond) reduction in local jitter. Noticeable only in very network-sensitive competitive games with a stable wired connection. On heavy transfers it may increase CPU usage.",
+   "quando_usar": "Recommended for competitive games on wired Ethernet with a modern CPU. Avoid it on laptops with limited battery or low-performance CPUs.",
+   "metricas": {
+    "fps_medio": "0% to -1% (more CPU interrupts)",
+    "fps_1_low": "Neutral; may slightly worsen on weak CPUs under high traffic",
+    "input_lag": "None",
+    "rede_ping": "Reduces local packet processing delay by ~0.1 to 0.5 ms; does not change the route",
+    "ram_cpu": "Increases interrupts and CPU usage on large transfers"
+   }
+  },
+  "net_nic_disable_eee": {
+   "titulo": "Disable Energy-Efficient Ethernet (EEE)",
+   "justificativa_classificacao": "It only helps those who suffer link drops caused by EEE incompatibility between the card and the switch; for everyone else it is neutral.",
+   "impacto_badge": "Low: avoids micro link drops on some cables/switches",
+   "o_que_faz": "Sets *EEE=0 on the Ethernet adapters that expose the property, preventing the link from entering power-saving mode (LPI) during traffic pauses.",
+   "o_que_nao_faz": "It does not reduce average ping, does not improve the route and makes no difference on Wi-Fi. If you have no link spikes or drops, nothing changes.",
+   "ganho_real": "It only helps those who observe sporadic latency spikes or link 'flaps' caused by EEE incompatibility between the card and the switch/router. For most people it is imperceptible.",
+   "quando_usar": "Use it if you notice random ping spikes on a wired connection. Unnecessary if the network is already stable.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "0%",
+    "input_lag": "None",
+    "rede_ping": "Eliminates rare latency spikes when the link leaves low-power mode; average unchanged",
+    "ram_cpu": "None"
+   }
+  },
+  "net_nic_disable_lso": {
+   "titulo": "Disable Large Send Offload (LSO v2)",
+   "justificativa_classificacao": "It only benefits those with a driver with faulty offload causing spikes during simultaneous downloads; it costs a bit of CPU.",
+   "impacto_badge": "Low: may reduce jitter on NICs with problematic offload",
+   "o_que_faz": "Sets *LsoV2IPv4=0 and *LsoV2IPv6=0, making the CPU segment large TCP packets instead of delegating that task to the network card's chip.",
+   "o_que_nao_faz": "It does not improve average ping, route or FPS. Games mainly use UDP/small packets, which barely go through LSO.",
+   "ganho_real": "Rare. It benefits people with network drivers/chips whose faulty offload causes spikes during downloads concurrent with the game. For everyone else it is neutral to slightly negative.",
+   "quando_usar": "Only if you get latency spikes when downloading/uploading files while playing. Unnecessary on a stable network.",
+   "metricas": {
+    "fps_medio": "0% to -1% (more CPU work)",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "May reduce jitter on cards with an offload bug; no effect on the average with good cards",
+    "ram_cpu": "Slightly increases CPU usage on large uploads"
+   }
+  },
+  "cpu_min_processor_state_100": {
+   "titulo": "Minimum processor state at 100% (plugged in)",
+   "justificativa_classificacao": "Reduces clock oscillation in light or medium load games, at the cost of idle power and temperature; small, CPU-dependent gain.",
+   "impacto_badge": "Medium on clock stability; cost in idle power/temperature",
+   "o_que_faz": "Via powercfg, sets the Minimum Processor State (PROCTHROTTLEMIN) to 100% on the active plan when plugged in, keeping the CPU at a high clock instead of dropping it between load spikes.",
+   "o_que_nao_faz": "It does not overclock, does not raise the maximum clock, and does not help in games that already saturate the CPU. It does not affect the GPU or the network. On desktops with aggressive boost the gain is already small.",
+   "ganho_real": "More frametime consistency in light/medium load games (esports) with CPUs that oscillate their clock. In heavy GPU-bound games the effect is close to zero.",
+   "quando_usar": "Recommended on desktops for competitive high-frame-rate games. Avoid it on laptops (heat/battery) and if the PC stays on idle all day.",
+   "metricas": {
+    "fps_medio": "0% to +2% in games where the CPU clock oscillates",
+    "fps_1_low": "+0% to +8% in light/intermittent loads where the CPU drops its clock between frames",
+    "input_lag": "Reduces response latency when the clock 'wakes up' under intermittent loads",
+    "rede_ping": "None",
+    "ram_cpu": "Increases idle power consumption and temperature"
+   }
+  },
+  "cpu_disable_core_parking": {
+   "titulo": "Disable Core Parking (minimum cores 100%)",
+   "justificativa_classificacao": "Small, variable effect, more relevant on CPUs with many cores; modern Windows already parks less.",
+   "impacto_badge": "Low: small effect on current CPUs and Windows",
+   "o_que_faz": "Via powercfg, sets the minimum unparked cores (CPMINCORES) to 100% on the active plan (plugged in), preventing Windows from 'parking' cores under low load.",
+   "o_que_nao_faz": "It does not raise clocks, does not create cores and does not fix a GPU bottleneck. On modern Windows 10/11 with recent CPUs the scheduler already handles this well.",
+   "ganho_real": "Small and variable; more relevant on CPUs with many cores where waking cores causes micro-stutter. Many users will not notice a difference.",
+   "quando_usar": "Use it if Resource Monitor shows cores parking during the game and you have stutter. Avoid it on laptops.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "0% to +3% on CPUs that park cores aggressively",
+    "input_lag": "Reduces the delay when waking parked cores",
+    "rede_ping": "None",
+    "ram_cpu": "Increases idle consumption"
+   }
+  },
+  "cpu_pcie_aspm_off": {
+   "titulo": "Disable PCI Express link power saving (ASPM)",
+   "justificativa_classificacao": "Avoids latency when waking the PCIe link, noticeable only for people with rare stutter attributed to it; it costs power.",
+   "impacto_badge": "Low: avoids latency when waking the PCIe link",
+   "o_que_faz": "Via powercfg, sets 'Link State Power Management' (ASPM) to 'Off' on the active plan (plugged in), preventing GPU/NVMe/PCIe cards from entering low-power link states.",
+   "o_que_nao_faz": "It does not raise GPU performance, does not change clocks and does not affect NVMe/cards on hardware without active ASPM. On many PCs the effect is zero.",
+   "ganho_real": "Benefits people with rare stutter attributed to PCIe link reactivation. Otherwise it is imperceptible, with a small power cost.",
+   "quando_usar": "Safe on desktops, but only worth it if you have already investigated micro-stutter. On laptops it reduces battery life.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "0% to +2% in rare cases of stutter from link reactivation",
+    "input_lag": "None noticeable",
+    "rede_ping": "None",
+    "ram_cpu": "Slightly increases idle consumption"
+   }
+  },
+  "boot_disable_dynamic_tick": {
+   "titulo": "Disable Dynamic Tick (bcdedit disabledynamictick)",
+   "justificativa_classificacao": "Mixed results across systems and no reproducible gain; rigorous reference projects removed this tweak.",
+   "impacto_badge": "Uncertain: mixed results across systems; measure before keeping it",
+   "o_que_faz": "Runs 'bcdedit /set disabledynamictick yes', turning off 'tickless idle': the system timer stops pausing during idle and fires at a fixed interval.",
+   "o_que_nao_faz": "It is not an FPS gain, does not fix GPU stutter and does not improve the network. There are no consistent benchmarks of improvement on modern Windows 11; it may worsen power consumption.",
+   "ganho_real": "Controversial: some users measure lower timer jitter with LatencyMon; many notice nothing. Treat it as an experiment and revert if you see no gain.",
+   "quando_usar": "Only for enthusiasts who measure latency (LatencyMon/frametime) and run A/B tests. Unnecessary for most people.",
+   "metricas": {
+    "fps_medio": "0% (no proven gain)",
+    "fps_1_low": "-2% to +3% (varies by system; may worsen)",
+    "input_lag": "May reduce timer jitter on some systems; on others nothing changes",
+    "rede_ping": "None",
+    "ram_cpu": "Increases power consumption and interrupts at idle"
+   }
+  },
+  "svc_disable_diagtrack": {
+   "titulo": "Disable the Telemetry service (DiagTrack)",
+   "justificativa_classificacao": "Less I/O and background traffic, but on PCs with an NVMe SSD and plenty of RAM the difference is practically invisible.",
+   "impacto_badge": "Low: reduces background I/O and network",
+   "o_que_faz": "Sets Start=4 (Disabled) on the 'Connected User Experiences and Telemetry' service (DiagTrack). Full effect after a restart.",
+   "o_que_nao_faz": "It does not disable all Windows telemetry (other collection and the privacy policy remain), does not raise FPS meaningfully and does not affect Windows updates.",
+   "ganho_real": "Small: fewer background I/O and CPU spikes. On PCs with an NVMe SSD and 16 GB+ it is practically imperceptible.",
+   "quando_usar": "Recommended for privacy and on more modest PCs. Unnecessary if the goal is only FPS on powerful hardware.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "Small improvement on HDDs/low-RAM PCs",
+    "input_lag": "None",
+    "rede_ping": "Removes periodic telemetry uploads (a few KB)",
+    "ram_cpu": "Frees tens of MB and short CPU/disk spikes"
+   }
+  },
+  "svc_disable_sysmain": {
+   "titulo": "Disable SysMain (Superfetch)",
+   "justificativa_classificacao": "Eliminates occasional disk and CPU spikes from the service on SSD/NVMe; on HDD it is harmful.",
+   "impacto_badge": "Low on SSD/NVMe; not recommended on HDD",
+   "o_que_faz": "Sets Start=4 (Disabled) on the SysMain service, which preloads frequently used applications into RAM. Available only when the PC has no HDD.",
+   "o_que_nao_faz": "It does not raise FPS and does not 'free' RAM that is useful for games in any significant way (the cache is disposable). It may make opening programs slightly slower.",
+   "ganho_real": "Almost none on NVMe SSD machines; it eliminates occasional disk/CPU spikes from the service. On HDD it is harmful, so Tosco hides it if there is an HDD.",
+   "quando_usar": "Only if you have just SSD/NVMe and see the service using disk/CPU. Unnecessary if you already have 32 GB of RAM and NVMe without spikes.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "0% (SSD/NVMe); may worsen on HDD",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Frees some RAM/CPU from preloading; apps may open slightly slower"
+   }
+  },
+  "input_disable_mouse_acceleration": {
+   "titulo": "Disable mouse acceleration (Enhance pointer precision)",
+   "justificativa_classificacao": "Deterministic, verifiable effect: the same physical movement always produces the same displacement. It is an aiming-consistency gain, not an FPS gain.",
+   "impacto_badge": "High on aiming consistency (not on latency)",
+   "o_que_faz": "Sets MouseSpeed=0, MouseThreshold1=0 and MouseThreshold2=0 under HKCU\\Control Panel\\Mouse, turning off 'Enhance pointer precision' on the desktop. Requires logging off/on to apply.",
+   "o_que_nao_faz": "It does not reduce latency, does not raise FPS and does not affect games that already ignore Windows acceleration (they use raw input). It does not change DPI or polling rate.",
+   "ganho_real": "Consistency gain: the same physical movement produces the same displacement. In games with raw input it was already like this; the effect is mainly on the desktop and in games without raw input.",
+   "quando_usar": "Recommended for competitive FPS games and for anyone who prefers a predictable pointer. Unnecessary if the game already uses raw input and you do not use the mouse on the desktop with acceleration.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "0%",
+    "input_lag": "Does not reduce latency; makes movement 1:1 and predictable (muscle memory)",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "input_disable_sticky_keys_prompt": {
+   "titulo": "Disable Sticky Keys/Filter Keys shortcuts",
+   "justificativa_classificacao": "Prevents the accessibility pop-up from taking the game out of focus; it is a usage stability fix, with no performance effect.",
+   "impacto_badge": "Convenience: avoids pop-ups that minimize the game",
+   "o_que_faz": "Zeroes the shortcut flags of StickyKeys (Shift 5x), ToggleKeys and FilterKeys (Shift 8s), so Windows does not show the accessibility dialog when you press keys repeatedly.",
+   "o_que_nao_faz": "It does not improve FPS or latency. It does not disable the accessibility features themselves (only the shortcut trigger).",
+   "ganho_real": "Prevents the game from losing focus/minimizing because of the pop-up at critical moments. Otherwise, none.",
+   "quando_usar": "Recommended if you have ever been interrupted by the Sticky Keys pop-up. Unnecessary if you use those accessibility features.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "0% (avoids hitching caused by the pop-up)",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "sec_disable_hvci": {
+   "titulo": "Disable Memory Integrity (HVCI)",
+   "justificativa_classificacao": "Turns off Memory Integrity, a kernel protection; the gain shows up mainly on CPUs without HVCI acceleration, and Vanguard/FACEIT may refuse to start the game.",
+   "impacto_badge": "Medium on older CPUs; reduces kernel protection",
+   "o_que_faz": "Sets Enabled=0 under HypervisorEnforcedCodeIntegrity, turning off the hypervisor-isolated kernel code integrity check (Core Isolation / Memory Integrity).",
+   "o_que_nao_faz": "It does not raise clocks and does not help on recent CPUs (where the cost is already small). It reduces protection against malicious kernel drivers. It may violate anti-cheat (Vanguard/FACEIT) and Windows 11 requirements in some scenarios.",
+   "ganho_real": "Measurable mainly on CPUs without HVCI acceleration. On modern CPUs the difference usually stays within 0 to 2%.",
+   "quando_usar": "Only if you accept the security risk, use an old CPU and do NOT play titles with Vanguard/FACEIT/EAC that require the current state. Blocked in Anti-Cheat Safe Mode.",
+   "metricas": {
+    "fps_medio": "+0% to +5% (higher on CPUs without MBEC/GMET, e.g. older generations)",
+    "fps_1_low": "+0% to +5%",
+    "input_lag": "No measurable difference",
+    "rede_ping": "None",
+    "ram_cpu": "Reduces hypervisor overhead"
+   }
+  },
+  "sec_disable_vbs": {
+   "titulo": "Disable Virtualization-Based Security (VBS)",
+   "justificativa_classificacao": "Turns off Virtualization-Based Security, which protects credentials and the kernel; the gain is unpredictable and kernel-level anti-cheats may require VBS on.",
+   "impacto_badge": "Medium on hardware not optimized for VBS; reduces protection",
+   "o_que_faz": "Sets EnableVirtualizationBasedSecurity=0 in the DeviceGuard policy, disabling the virtualization-based isolation used by HVCI and Credential Guard.",
+   "o_que_nao_faz": "It is not a universal 'turbo': many systems notice no difference. It reduces defenses against kernel malware and credential theft and may break anti-cheat requirements.",
+   "ganho_real": "Real difference on some systems (mainly Windows 11 with VBS on by default), but unpredictable; compare before/after.",
+   "quando_usar": "Only for people who accept the security trade-off and do not play titles with anti-cheat that requires VBS/HVCI. Blocked in Anti-Cheat Safe Mode.",
+   "metricas": {
+    "fps_medio": "+0% to +10% on some systems (varies a lot); 0% on many",
+    "fps_1_low": "+0% to +10%",
+    "input_lag": "No measurable difference",
+    "rede_ping": "None",
+    "ram_cpu": "Reduces the hypervisor's RAM/CPU usage"
+   }
+  },
+  "cpu_prio_sep_padrao": {
+   "titulo": "Win32PrioritySeparation: Windows Default preset (0x02)",
+   "justificativa_classificacao": "It is the Windows default value: it serves as a comparison point and to undo experiments, and brings no gain by itself.",
+   "impacto_badge": "Neutral: Windows default value",
+   "o_que_faz": "Writes Win32PrioritySeparation=0x02 (2) under PriorityControl: short, variable quantum for desktop, with a moderate boost for the foreground window.",
+   "o_que_nao_faz": "It does not raise clocks or FPS; it is the factory value of client Windows. It exists to go back to the default after testing the 0x26 or 0x28 presets.",
+   "ganho_real": "None by itself: it serves as a comparison point and to undo quantum experiments.",
+   "quando_usar": "Use it to restore the scheduler's default behavior after experimenting with 0x26 or 0x28.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "0% to +2% with many background apps",
+    "input_lag": "May slightly reduce the game's scheduling delay",
+    "rede_ping": "None",
+    "ram_cpu": "Redistributes CPU time between foreground and background; total usage unchanged"
+   }
+  },
+  "cpu_prio_sep_competitivo": {
+   "titulo": "Win32PrioritySeparation: Competitive Short/Fixed preset (0x26)",
+   "justificativa_classificacao": "The value 0x26 produces the same short, variable quantum behavior as the client Windows default; the practical difference is zero.",
+   "impacto_badge": "Low: fine scheduling tweak, difference hard to measure",
+   "o_que_faz": "Writes Win32PrioritySeparation=0x26 (38): short, fixed-size quantum, with greater priority separation for the foreground process. It only adjusts the threads' quantum (time slice).",
+   "o_que_nao_faz": "It is not an overclock, does not raise average FPS and does not change the game's class priority. It does not help if the bottleneck is GPU or network.",
+   "ganho_real": "Very small. On PCs with many background processes it may slightly reduce the delay until the game is scheduled; on a clean PC the difference usually stays within the measurement margin of error.",
+   "quando_usar": "Use it on a competitive gaming PC with background apps (Discord, browser, stream). Compare with the default; if you notice no difference, go back to 0x02.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "0% to +2% with many background apps",
+    "input_lag": "May slightly reduce the game's scheduling delay",
+    "rede_ping": "None",
+    "ram_cpu": "Redistributes CPU time between foreground and background; total usage unchanged"
+   }
+  },
+  "cpu_prio_sep_foreground": {
+   "titulo": "Win32PrioritySeparation: Foreground Focus preset (0x28)",
+   "justificativa_classificacao": "Favors the foreground application over background tasks; only worthwhile when rendering or downloads compete with the game.",
+   "impacto_badge": "Low: favors the foreground, hurts background tasks",
+   "o_que_faz": "Writes Win32PrioritySeparation=0x28 (40): short, fixed quantum with maximum boost separation for the foreground application, favoring the active window over background tasks.",
+   "o_que_nao_faz": "It does not raise clocks, does not free cores and does not speed up background tasks (which may take longer). It does not change the GPU or the network.",
+   "ganho_real": "Small and scenario-dependent: relevant when rendering, downloads or streaming compete with the game for the CPU.",
+   "quando_usar": "Use it if you play with several heavy programs open in the background. Avoid it on a PC used as a server or running long parallel builds.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "0% to +2% with many background apps",
+    "input_lag": "May slightly reduce the game's scheduling delay",
+    "rede_ping": "None",
+    "ram_cpu": "Redistributes CPU time between foreground and background; total usage unchanged"
+   }
+  },
+  "cpu_disable_power_throttling": {
+   "titulo": "Disable Power Throttling",
+   "justificativa_classificacao": "Relevant on laptops and hybrid CPUs when the game, Discord or OBS run unfocused and get power-limited; small on desktop.",
+   "impacto_badge": "Low on desktop; relevant on laptops and hybrid CPUs (Intel 12th gen+)",
+   "o_que_faz": "Creates PowerThrottlingOff=1 under Control\\Power\\PowerThrottling. Windows stops applying EcoQoS (lowering frequency/moving to efficiency cores) to processes it considers low priority, such as minimized or unfocused games.",
+   "o_que_nao_faz": "It does not raise the maximum clock, does not disable thermal limits and does not change the game's priority. On desktops without hybrid cores the effect is usually zero.",
+   "ganho_real": "Relevant mainly when the game or Discord/OBS run unfocused and get throttled (e.g. capturing or streaming with the game in the background). In normal use with the window active, almost no gain.",
+   "quando_usar": "Use it if you stream/record with the game in the background or noticed a performance drop when switching windows. Avoid it on a laptop running on battery.",
+   "metricas": {
+    "fps_medio": "0% to +2% when the game is limited to E-cores",
+    "fps_1_low": "May reduce isolated performance drops in the background",
+    "input_lag": "None to small",
+    "rede_ping": "None",
+    "ram_cpu": "May increase power use/heat on laptops"
+   }
+  },
+  "cpu_power_plan_tosco_competitive": {
+   "titulo": "Tosco Competitive power plan (ASPM Off + aggressive Boost)",
+   "justificativa_classificacao": "Reduces clock ramp-up latency on CPUs that are slow to accelerate, at the cost of idle consumption; on PCs already on the High Performance plan the difference disappears.",
+   "impacto_badge": "Medium on response latency; increases idle consumption",
+   "o_que_faz": "On the active power plan (plugged in) it applies three values via powercfg: PCIe Link State Power Management = Off (ASPM off), Processor Performance Boost Mode = Aggressive (2) and Performance Boost Policy = 100. Tosco does not create a new plan: it adjusts the plan in use, and the backup keeps the previous values.",
+   "o_que_nao_faz": "It does not unlock clocks above the manufacturer's limit, does not overclock and does not replace good cooling. It does not raise FPS when the bottleneck is the GPU.",
+   "ganho_real": "Small and noticeable mainly on CPUs that are slow to ramp up frequency. On PCs already on the High Performance plan the difference is minimal.",
+   "quando_usar": "Use it on a desktop dedicated to competitive games, plugged in. Do not use it on a laptop or if the PC stays on idle for long periods (higher consumption).",
+   "metricas": {
+    "fps_medio": "0% to +2% on CPUs that do not ramp the clock up fast enough",
+    "fps_1_low": "0% to +3% in games with short load spikes",
+    "input_lag": "Reduces the delay for the CPU/PCIe to leave power-saving states",
+    "rede_ping": "None",
+    "ram_cpu": "More power use and heat at idle"
+   }
+  },
+  "gpu_enable_msi_mode": {
+   "titulo": "Enable MSI Mode on the GPU",
+   "justificativa_classificacao": "It only helps those whose GPU is on a legacy or shared IRQ and who see high DPC in the driver; modern GPUs already use MSI.",
+   "impacto_badge": "Low to medium: reduces interrupt cost on GPUs that use legacy IRQ",
+   "o_que_faz": "Sets MSISupported=1 under Enum\\PCI\\<device>\\Device Parameters\\Interrupt Management\\MessageSignaledInterruptProperties of each PCI device of the Display class (GPU). The device starts signaling interrupts via messages (MSI) instead of shared IRQ lines.",
+   "o_que_nao_faz": "It does not change clocks, VRAM or the GPU's raw performance. Most modern NVIDIA and AMD GPUs already use MSI by default: in those cases the tweak just confirms the value and changes nothing.",
+   "ganho_real": "Relevant only if the GPU still uses legacy/shared IRQ and LatencyMon points to high DPC in the GPU driver. On recent hardware the gain is zero.",
+   "quando_usar": "Use it if LatencyMon shows high DPC/ISR in the graphics driver and the GPU is not on MSI. Restart the PC and revert if you get a black screen or instability.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "May reduce DPC spikes in 1% low",
+    "input_lag": "Reduces interrupt latency (microseconds)",
+    "rede_ping": "None",
+    "ram_cpu": "Less shared IRQ contention"
+   }
+  },
+  "gpu_interrupt_priority_high": {
+   "titulo": "GPU interrupt priority: High",
+   "justificativa_classificacao": "Very small interrupt latency effect that is hard to measure without LatencyMon/xperf; no FPS gain.",
+   "impacto_badge": "Low: interrupt latency effect, no FPS gain",
+   "o_que_faz": "Sets DevicePriority=3 (High) under Interrupt Management\\Affinity Policy of PCI devices of the Display class, asking Windows to service GPU interrupts before lower-priority ones.",
+   "o_que_nao_faz": "It does not change clocks, VRAM or the number of cores used. It does not work as an 'FPS boost' and may be ignored by the driver.",
+   "ganho_real": "Very small and hard to measure without latency tools (LatencyMon/xperf). Makes sense together with MSI Mode on systems with high DPC.",
+   "quando_usar": "Use it only if you measure high DPC in the GPU driver. On PCs without a latency problem it can be skipped.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "May slightly reduce frametime variation under DPC load",
+    "input_lag": "Small reduction in interrupt latency",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "gpu_disable_background_recording": {
+   "titulo": "Disable Game DVR background recording",
+   "justificativa_classificacao": "It only brings a gain if background recording was active, which is not the default on most PCs.",
+   "impacto_badge": "Low to medium if background recording was active",
+   "o_que_faz": "Sets HistoricalCaptureEnabled=0 and AudioCaptureEnabled=0 under GameDVR (HKCU), turning off the continuous video/audio buffer that the Xbox Game Bar keeps for retroactive clips.",
+   "o_que_nao_faz": "It does not disable the whole Game Bar or Game Mode and does not affect manual recordings made with OBS/ShadowPlay. It does not change network latency.",
+   "ganho_real": "If the feature was off (the default on most PCs), no gain. If it was recording in the background, it removes a continuous encoder and disk load.",
+   "quando_usar": "Use it if Windows showed 'record the last 30 seconds' as active or if you do not use Game Bar clips.",
+   "metricas": {
+    "fps_medio": "0% to +3% if Game DVR was recording in the background",
+    "fps_1_low": "Reduces encoding micro-stutter",
+    "input_lag": "None to small",
+    "rede_ping": "None",
+    "ram_cpu": "Frees video encoder and disk usage"
+   }
+  },
+  "gpu_disable_game_bar_presence": {
+   "titulo": "Disable Game Bar (panel and presence)",
+   "justificativa_classificacao": "Removes the Game Bar overlay and helper process; the gain is small and the main benefit is avoiding shortcut interference.",
+   "impacto_badge": "Low: removes the Game Bar overlay and helper processes",
+   "o_que_faz": "Sets UseNexusForGameBarEnabled=0 and ShowStartupPanel=0 under HKCU\\Software\\Microsoft\\GameBar and AllowGameDVR=0 in the Windows\\GameDVR policy (HKLM). The Game Bar stops opening from the Xbox controller and the presence writer is not triggered.",
+   "o_que_nao_faz": "It does not remove the Xbox app or the Xbox services (see the specific tweak) and does not affect Game Mode. It does not raise FPS measurably on recent PCs.",
+   "ganho_real": "Marginal gain: avoids the overlay and capture process. Most useful for eliminating shortcut (Win+G) interference and the capture window in games.",
+   "quando_usar": "Use it if you do not use the Xbox Game Bar to capture or view performance. Keep it if you use the Windows capture widgets.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "Neutral",
+    "input_lag": "Removes possible capture of the Win+G shortcut",
+    "rede_ping": "None",
+    "ram_cpu": "Frees a little memory (GameBar process)"
+   }
+  },
+  "gpu_disable_nvidia_telemetry": {
+   "titulo": "Disable NVIDIA telemetry (NvTelemetryContainer)",
+   "justificativa_classificacao": "One fewer background telemetry service; the benefit is privacy, with no measurable FPS effect.",
+   "impacto_badge": "Low: one fewer background service",
+   "o_que_faz": "Sets the NvTelemetryContainer service (NVIDIA driver telemetry collection) to Disabled startup in the Registry (Start=4). The service is only affected if it exists on the machine; without it the tweak is 'not applicable'.",
+   "o_que_nao_faz": "It does not affect game performance, the NVIDIA Control Panel, GeForce Experience, Reflex or DLSS. It does not remove other data collection from the driver.",
+   "ganho_real": "Practically zero for FPS. The benefit is privacy and fewer background processes.",
+   "quando_usar": "Use it if you have an NVIDIA driver and want to reduce data collection. Safe on any PC with a GeForce card.",
+   "metricas": {
+    "fps_medio": "0% to +0.5%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Frees a few MB of RAM and minimal CPU usage"
+   }
+  },
+  "gpu_disable_transparency": {
+   "titulo": "Disable Windows transparency effects",
+   "justificativa_classificacao": "Reduces DWM work on integrated graphics or entry-level GPUs; on dedicated GPUs the effect is zero.",
+   "impacto_badge": "Low: less DWM work, useful on iGPU or weak GPU",
+   "o_que_faz": "Sets EnableTransparency=0 under Themes\\Personalize (HKCU), removing the blur/acrylic effect from the Start Menu, taskbar and windows. Fonts and ClearType are not changed.",
+   "o_que_nao_faz": "It does not affect exclusive fullscreen games and does not change font sharpness. On a dedicated GPU the gain is irrelevant.",
+   "ganho_real": "Relevant only on integrated graphics or entry-level GPUs, where the DWM competes for resources with a borderless-window game.",
+   "quando_usar": "Use it on a laptop/iGPU or if you play in a borderless window with a weak GPU. Dispensable on PCs with a dedicated GPU.",
+   "metricas": {
+    "fps_medio": "0% to +1% on iGPU (window with glass behind)",
+    "fps_1_low": "Neutral on a dedicated GPU",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Reduces the DWM's GPU usage"
+   }
+  },
+  "gpu_disable_window_animations": {
+   "titulo": "Disable window and taskbar animations",
+   "justificativa_classificacao": "Makes the Windows interface snappier when switching windows; it does not change the performance of exclusive fullscreen games.",
+   "impacto_badge": "Low: more responsive interface, no effect on games",
+   "o_que_faz": "Sets MinAnimate=0 (HKCU\\Control Panel\\Desktop\\WindowMetrics) and TaskbarAnimations=0 (Explorer\\Advanced). Removes the minimize/maximize animation and the taskbar effects. It does not touch font smoothing (FontSmoothing), keeping text sharp.",
+   "o_que_nao_faz": "It does not affect game performance itself. It does not disable the DWM or composition.",
+   "ganho_real": "Only a perception of snappiness in the Windows interface, useful when switching between the game and Alt+Tab.",
+   "quando_usar": "Use it if you prefer an interface without animations or switch windows a lot. It may require signing out and back in.",
+   "metricas": {
+    "fps_medio": "None in fullscreen",
+    "fps_1_low": "Neutral",
+    "input_lag": "Interface responds faster when minimizing/maximizing",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "gpu_enable_windowed_optimizations": {
+   "titulo": "Enable optimizations for windowed games (DirectX flip model)",
+   "justificativa_classificacao": "An optimization documented by Microsoft (DirectX) that reduces presentation latency for windowed or borderless DX10/DX11 games; the gain is limited to that scenario.",
+   "impacto_badge": "Medium in windowed borderless DX10/11 games; neutral in fullscreen",
+   "o_que_faz": "Writes DirectXUserGlobalSettings=\"SwapEffectUpgradeEnable=1;\" under HKCU\\Software\\Microsoft\\DirectX\\UserGpuPreferences. Windows converts the bitblt swap chain of windowed DX10/11 games to the flip model, with independent presentation (as in fullscreen).",
+   "o_que_nao_faz": "It does not affect DX12/Vulkan games (already flip) or exclusive fullscreen games. It does not raise the GPU's maximum FPS.",
+   "ganho_real": "The gain shows up in old DX10/11 games running windowed or borderless, with lower presentation latency. In other scenarios nothing changes.",
+   "quando_usar": "Use it if you play borderless windowed in DX10/11 titles. It is already on by default on Windows 11 22H2+ in many cases.",
+   "metricas": {
+    "fps_medio": "0% to +5% in DX10/11 games in borderless window",
+    "fps_1_low": "Less stutter when using borderless window",
+    "input_lag": "May reduce latency in windowed mode",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "net_nic_disable_eee_advertisement": {
+   "titulo": "Disable EEE advertisement (EEELinkAdvertisement)",
+   "justificativa_classificacao": "Rare: only helps those who suffer disconnections or spikes after idle time on the cable; neutral for everyone else.",
+   "impacto_badge": "Low: avoids micro link drops on cards with problematic EEE",
+   "o_que_faz": "Sets EEELinkAdvertisement=0 under the class key of the physical network card, preventing the card from advertising Energy-Efficient Ethernet support to the switch/router (complements *EEE=0).",
+   "o_que_nao_faz": "It does not reduce average ping or change the route to the server. It only acts on cards that expose the property.",
+   "ganho_real": "Rare: only helps those who suffer disconnections or spikes after idle periods on the cable. For everyone else, neutral.",
+   "quando_usar": "Use it together with 'Disable EEE' if you notice latency spikes after sitting idle and getting back into a game.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "Avoids rare spikes when the link wakes up (microseconds to a few ms)",
+    "ram_cpu": "None"
+   }
+  },
+  "net_nic_disable_green_ethernet": {
+   "titulo": "Disable Green Ethernet",
+   "justificativa_classificacao": "Helps on cards where the PHY lowers power and causes small latency variations; neutral on others.",
+   "impacto_badge": "Low: link stability on Realtek/Atheros cards with aggressive power saving",
+   "o_que_faz": "Sets EnableGreenEthernet=0 under the network card's class key, turning off the PHY's power saving based on cable length/idle link.",
+   "o_que_nao_faz": "It does not raise speed, does not fix packet loss caused by a bad cable or ISP and does not change average ping.",
+   "ganho_real": "Small; shows up on cards where the PHY lowers power and causes small latency variations. On others, no effect.",
+   "quando_usar": "Use it on a desktop PC with an Ethernet cable if you have unexplained jitter. Unnecessary on a laptop on battery.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "Avoids latency variation caused by PHY power saving",
+    "ram_cpu": "None"
+   }
+  },
+  "net_nic_disable_power_management": {
+   "titulo": "Disable network card power saving (PnPCapabilities)",
+   "justificativa_classificacao": "Prevents disconnections and delays after inactivity; no effect during gameplay.",
+   "impacto_badge": "Low: stops Windows from turning off the card to save power",
+   "o_que_faz": "Sets PnPCapabilities=24 (0x18, DWORD) under the class key of each physical adapter, unchecking 'Allow the computer to turn off this device to save power' and 'Allow this device to wake the computer'.",
+   "o_que_nao_faz": "It does not raise speed or stabilize a bad route. On a laptop on battery, consumption rises slightly.",
+   "ganho_real": "Prevents disconnections or delays after inactivity. No effect on performance during gameplay.",
+   "quando_usar": "Use it on a desktop if the connection drops or is slow to come back after idle time. Avoid it on a laptop.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "Avoids latency when waking the card; no effect on average ping",
+    "ram_cpu": "Increases minimal consumption"
+   }
+  },
+  "net_nic_disable_wake_on_lan": {
+   "titulo": "Disable Wake on Pattern and Wake on Magic Packet",
+   "justificativa_classificacao": "It only prevents the PC from waking due to network traffic and reduces power events; there is no effect on performance or ping.",
+   "impacto_badge": "Low: fewer packets waking the PC; no FPS gain",
+   "o_que_faz": "Sets *WakeOnPattern=0 and *WakeOnMagicPacket=0 under the class key of each physical adapter that exposes those properties, preventing the card from waking the PC with network packets.",
+   "o_que_nao_faz": "It does not improve ping, bandwidth or FPS. It disables Wake-on-LAN: you will not be able to turn the PC on remotely.",
+   "ganho_real": "The only practical effect is avoiding accidental PC wake-ups from network traffic and reducing the card's power events.",
+   "quando_usar": "Use it if you do not need Wake-on-LAN. Keep it enabled if you turn the PC on remotely.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None directly; prevents traffic from waking the card out of its power-saving state",
+    "ram_cpu": "None"
+   }
+  },
+  "net_nic_disable_flow_control": {
+   "titulo": "Disable Flow Control (802.3x)",
+   "justificativa_classificacao": "It only makes a difference if the switch or router sends pause frames and the card honors them; on an ordinary home network it is neutral.",
+   "impacto_badge": "Low: avoids transmission pauses imposed by the switch",
+   "o_que_faz": "Sets *FlowControl=0 under the network card's class key, turning off the 802.3x pause frames that the switch/router can send to throttle the PC's transmission.",
+   "o_que_nao_faz": "It does not reduce average ping or fix congestion on the network or at the ISP. On saturated local networks it may increase losses due to the lack of flow control.",
+   "ganho_real": "Small: only makes a difference if your switch/router sends pauses and the card honors them. On a typical home network it is almost invisible.",
+   "quando_usar": "Use it if you have latency spikes on a LAN with a managed switch or when transferring lots of data while gaming. Otherwise, leave it as is.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "May eliminate rare spikes when the switch sends pause frames",
+    "ram_cpu": "None"
+   }
+  },
+  "net_disable_nagle_algorithm": {
+   "titulo": "Disable Nagle's Algorithm (TcpAckFrequency and TCPNoDelay)",
+   "justificativa_classificacao": "Reduces latency in TCP-based games and apps with small packets; no effect on UDP games, which are the majority.",
+   "impacto_badge": "Low to medium in TCP games; none in UDP games",
+   "o_que_faz": "Writes TcpAckFrequency=1 and TCPNoDelay=1 under Tcpip\\Parameters\\Interfaces\\{GUID} of each physical adapter. It turns off the batching of small packets (Nagle) and the ACK delay, sending each TCP segment immediately.",
+   "o_que_nao_faz": "It does not affect games that use UDP (most modern FPS games) and does not improve the route to the server. It does not fix packet loss or high ping from the ISP.",
+   "ganho_real": "Makes a real difference in TCP-based games/apps with small packets (some MMOs, launchers and old games). On UDP, nothing changes.",
+   "quando_usar": "Use it on MMOs/TCP games (e.g. World of Warcraft, Tibia). For competitive UDP FPS games, the gain is zero.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "Reduces up to tens of ms on small TCP packets; no effect on UDP",
+    "ram_cpu": "Small increase in packets"
+   }
+  },
+  "net_disable_delivery_optimization_p2p": {
+   "titulo": "Disable Delivery Optimization P2P (DODownloadMode=0)",
+   "justificativa_classificacao": "Prevents uploading updates to other PCs during gameplay, reducing the risk of bufferbloat on limited-upload connections.",
+   "impacto_badge": "Low: prevents uploading updates to other PCs during gameplay",
+   "o_que_faz": "Sets the DODownloadMode=0 policy under Policies\\Microsoft\\Windows\\DeliveryOptimization, turning off P2P sharing of updates: the PC neither sends nor receives update pieces from other PCs.",
+   "o_que_nao_faz": "It does not stop Windows Update from downloading from Microsoft and does not change ping or FPS by itself. It does not limit normal download bandwidth.",
+   "ganho_real": "Helps if Delivery Optimization was using upload during online games, reducing the risk of upstream bufferbloat.",
+   "quando_usar": "Use it if your connection has limited upload or if you play online while Windows updates. Safe in most cases.",
+   "metricas": {
+    "fps_medio": "Neutral",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "Avoids Windows Update upload usage during online play",
+    "ram_cpu": "Less network traffic"
+   }
+  },
+  "input_disable_usb_selective_suspend": {
+   "titulo": "Disable USB Selective Suspend",
+   "justificativa_classificacao": "Avoids the lost first movement when waking an idle USB device; only noticeable for people who had the problem.",
+   "impacto_badge": "Low: avoids delay when waking idle USB devices",
+   "o_que_faz": "Sets DisableSelectiveSuspend=1 under Services\\USB. The USB host driver stops suspending individual ports that become idle.",
+   "o_que_nao_faz": "It does not raise polling rate, does not change mouse latency in use and does not fix a cable or dongle with interference.",
+   "ganho_real": "Avoids that lost or delayed first movement when a USB device was suspended. During continuous use nothing changes.",
+   "quando_usar": "Use it on a desktop if the mouse/keyboard are sometimes slow to respond after idle time. Avoid it on a laptop on battery.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "Removes the occasional delay when resuming mouse/keyboard after idle time",
+    "rede_ping": "None",
+    "ram_cpu": "Small increase in consumption"
+   }
+  },
+  "input_disable_usb_power_saving": {
+   "titulo": "Disable power saving on USB devices",
+   "justificativa_classificacao": "Prevents drops and reactivation delays on USB peripherals; benefit only for those who had the symptom.",
+   "impacto_badge": "Low: reduces risk of disconnection/delay on USB peripherals",
+   "o_que_faz": "Sets EnhancedPowerManagementEnabled=0 under Device Parameters of each enumerated USB device, disabling Windows' advanced power management for those devices.",
+   "o_que_nao_faz": "It does not raise polling rate or fix defective cables. It does not change mouse latency while in use.",
+   "ganho_real": "Prevents drops and reactivation delays on USB peripherals. Noticeable benefit only for those who had this problem.",
+   "quando_usar": "Use it if USB peripherals disconnect/reconnect or respond late. On a laptop, evaluate the impact on battery.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "Eliminates the reactivation delay of USB devices",
+    "rede_ping": "None",
+    "ram_cpu": "Small increase in consumption"
+   }
+  },
+  "input_mouse_data_queue_size": {
+   "titulo": "Reduce MouseDataQueueSize (0x14)",
+   "justificativa_classificacao": "No measurement shows a latency reduction: the buffer rarely fills in normal use and a smaller value increases sensitivity to interference.",
+   "impacto_badge": "Low and risky: smaller buffer, more sensitive to interference",
+   "o_que_faz": "Sets MouseDataQueueSize=0x14 (20 events) under Services\\mouclass\\Parameters, reducing the input buffer of the mouse class driver (default 0x64 = 100).",
+   "o_que_nao_faz": "It does not raise polling rate or fix a bad sensor or cable. A smaller buffer requires a cable/dongle without interference: on unstable hardware it may cause lost movements.",
+   "ganho_real": "Marginal: the buffer rarely fills in normal use. A real latency gain has not been demonstrated in measurements.",
+   "quando_usar": "Use it only if you have a stable wired mouse/dongle and want to test. Revert if you notice hitching or cursor jumps.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "Reduces the event buffer, with a marginal effect that is hard to measure",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "input_keyboard_data_queue_size": {
+   "titulo": "Reduce KeyboardDataQueueSize (0x14)",
+   "justificativa_classificacao": "No measurement shows a latency reduction: the buffer rarely fills in normal use and a smaller value increases sensitivity to interference.",
+   "impacto_badge": "Low and risky: smaller buffer, more sensitive to interference",
+   "o_que_faz": "Sets KeyboardDataQueueSize=0x14 (20 events) under Services\\kbdclass\\Parameters, reducing the input buffer of the keyboard class driver (default 0x64 = 100).",
+   "o_que_nao_faz": "It does not raise polling rate or improve the keyboard switch. A smaller buffer requires a cable/dongle without interference: on unstable hardware it may drop keys.",
+   "ganho_real": "Marginal: the buffer rarely fills in normal use. There is no solid evidence of a measurable latency reduction.",
+   "quando_usar": "Use it only with a stable wired keyboard. Revert if you miss keys during macros or fast typing.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "Reduces the event buffer, with a marginal effect that is hard to measure",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "input_enable_global_timer_resolution": {
+   "titulo": "Enable GlobalTimerResolutionRequests",
+   "justificativa_classificacao": "It only has an effect on Windows 11 22H2 or later with programs that request a fine timer; it costs power and the gain depends on the game.",
+   "impacto_badge": "Medium for those who use programs that request a 0.5 ms timer; increases consumption",
+   "o_que_faz": "Creates GlobalTimerResolutionRequests=1 under Session Manager\\kernel. On Windows 11 22H2+, the timer resolution requested by a process is again applied globally (the old Windows 10 behavior), instead of being limited to the process.",
+   "o_que_nao_faz": "It does not set the timer resolution by itself: a program still has to request it (e.g. timer tools, some games). It does not raise average FPS.",
+   "ganho_real": "Relevant only on Windows 11 22H2+ with games/tools that request a fine timer; on Windows 10 that is already the behavior.",
+   "quando_usar": "Use it on Windows 11 22H2+ if you use a timer resolution program or games that depend on it. Otherwise, no gain.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "May stabilize 1% low in games that depend on a fine timer",
+    "input_lag": "Improves timer and Sleep(1) precision",
+    "rede_ping": "None",
+    "ram_cpu": "More CPU wake-ups, slightly higher consumption"
+   }
+  },
+  "input_disable_filter_keys_prompt": {
+   "titulo": "Disable the Filter Keys shortcut/prompt",
+   "justificativa_classificacao": "Avoids the Filter Keys window that can take the game out of focus; it is a usage stability fix, with no performance effect.",
+   "impacto_badge": "Low: avoids the Filter Keys window during gameplay",
+   "o_que_faz": "Sets Flags=\"122\" under HKCU\\Control Panel\\Accessibility\\Keyboard Response, disabling the shortcut (holding right Shift for 8 s) that turns on Filter Keys and interrupts input.",
+   "o_que_nao_faz": "It does not change key delay/repeat or keyboard polling.",
+   "ganho_real": "Avoids the Filter Keys window that can take focus away from the game. No measurable performance effect.",
+   "quando_usar": "Use it if you have been interrupted by this prompt. Safe, since it only turns off the activation shortcut.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "Avoids focus loss and delay caused by the hold-Shift shortcut",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "input_keyboard_fast_repeat": {
+   "titulo": "Keyboard: fast repeat (KeyboardDelay=0, KeyboardSpeed=31)",
+   "justificativa_classificacao": "Only affects typing and key repeat in Windows; irrelevant for most games.",
+   "impacto_badge": "Low: only affects typing and key repeat in Windows",
+   "o_que_faz": "Sets KeyboardDelay=0 (shortest initial delay) and KeyboardSpeed=31 (highest repeat rate) under HKCU\\Control Panel\\Keyboard.",
+   "o_que_nao_faz": "It does not affect games that read the keyboard directly (RawInput/DirectInput) and does not change polling rate or hardware latency.",
+   "ganho_real": "Noticeable when typing or holding a key in menus; irrelevant for most games.",
+   "quando_usar": "Use it if you want faster key repeat in apps and menus.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "Reduces the delay until key repeat (only in apps that use Windows' repeat)",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "svc_disable_dmwappushservice": {
+   "titulo": "Disable dmwappushservice (WAP Push)",
+   "justificativa_classificacao": "One fewer background telemetry service; privacy benefit, performance practically unchanged.",
+   "impacto_badge": "Low: one fewer background service",
+   "o_que_faz": "Sets the dmwappushservice service (WAP Push message routing used by telemetry) to Disabled (Start=4).",
+   "o_que_nao_faz": "It does not disable all telemetry (see DiagTrack and the scheduled tasks) and does not raise FPS.",
+   "ganho_real": "Practically zero on performance; privacy benefit and one fewer service.",
+   "quando_usar": "Use it together with disabling telemetry. It may only affect corporate mobile device management (MDM).",
+   "metricas": {
+    "fps_medio": "0% to +0.5%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Frees a few MB of RAM"
+   }
+  },
+  "svc_disable_wersvc": {
+   "titulo": "Disable Windows Error Reporting (WerSvc)",
+   "justificativa_classificacao": "Avoids sending error reports; the performance gain is practically zero and the equivalent policy (debloat_disable_wer_policy) is the recommended way.",
+   "impacto_badge": "Low: one fewer background service",
+   "o_que_faz": "Sets the WerSvc service to Disabled (Start=4), preventing the collection and sending of application crash reports.",
+   "o_que_nao_faz": "It does not prevent crashes or improve FPS. You lose the error report history used for diagnostics.",
+   "ganho_real": "Practically zero on performance; avoids a CPU/disk spike when generating reports after a crash.",
+   "quando_usar": "Use it if you do not need error reports. Keep it if you debug crashes with Event Viewer.",
+   "metricas": {
+    "fps_medio": "0% to +0.5%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Frees a few MB of RAM"
+   }
+  },
+  "svc_disable_mapsbroker": {
+   "titulo": "Disable Downloaded Maps (MapsBroker)",
+   "justificativa_classificacao": "Avoids network and disk activity from the offline maps service; practically zero performance effect.",
+   "impacto_badge": "Low: one fewer background service",
+   "o_que_faz": "Sets the MapsBroker service (offline map updates) to Disabled (Start=4).",
+   "o_que_nao_faz": "It does not affect games, the browser or general Windows location. Only the offline Maps app stops downloading data.",
+   "ganho_real": "Practically zero; avoids background network/disk activity.",
+   "quando_usar": "Use it if you do not use the Windows Maps app.",
+   "metricas": {
+    "fps_medio": "0% to +0.5%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Frees a few MB of RAM"
+   }
+  },
+  "svc_disable_retaildemo": {
+   "titulo": "Disable the retail demo service (RetailDemo)",
+   "justificativa_classificacao": "The service already comes stopped on regular PCs; the tweak only ensures it does not start.",
+   "impacto_badge": "Low: one fewer background service",
+   "o_que_faz": "Sets the RetailDemo service (store demo mode) to Disabled (Start=4).",
+   "o_que_nao_faz": "It does not affect any normal-use feature and does not raise FPS.",
+   "ganho_real": "Zero in practice: the service already comes stopped on regular PCs. Kept only to ensure it does not start.",
+   "quando_usar": "Use it if you want to minimize unnecessary services. Safe on any personal PC.",
+   "metricas": {
+    "fps_medio": "0% to +0.5%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Frees a few MB of RAM"
+   }
+  },
+  "svc_disable_xbox_services": {
+   "titulo": "Disable Xbox services (XblAuthManager, XblGameSave, XboxNetApiSvc)",
+   "justificativa_classificacao": "Reduces background services, but may break Microsoft Store and Xbox app games; performance practically unchanged.",
+   "impacto_badge": "Low on FPS; may break Microsoft Store/Xbox App games",
+   "o_que_faz": "Sets XblAuthManager, XblGameSave and XboxNetApiSvc to Disabled (Start=4) in the Registry, stopping Xbox Live authentication, Xbox game cloud saves and Xbox networking.",
+   "o_que_nao_faz": "It does not improve FPS and BREAKS: Xbox Live sign-in, cloud saves and Game Pass/Microsoft Store games that depend on these services. Steam/Epic games without Xbox Live are not affected.",
+   "ganho_real": "Practically zero for performance; the benefit is only reducing services if you do not use the Xbox ecosystem.",
+   "quando_usar": "Use it only if you do not use the Xbox App, Game Pass or Microsoft Store games. Otherwise, leave it as is.",
+   "metricas": {
+    "fps_medio": "0% to +0.5%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Frees a few MB of RAM"
+   }
+  },
+  "debloat_disable_appexperience_tasks": {
+   "titulo": "Disable telemetry tasks (Compatibility Appraiser and ProgramDataUpdater)",
+   "justificativa_classificacao": "Removes occasional CPU and disk spikes from the Appraiser and compatibility tasks; small, occasional effect.",
+   "impacto_badge": "Low: avoids periodic disk/CPU spikes in the background",
+   "o_que_faz": "Disables via schtasks the scheduled tasks \\Microsoft\\Windows\\Application Experience\\Microsoft Compatibility Appraiser and \\ProgramDataUpdater, which collect compatibility and program usage data.",
+   "o_que_nao_faz": "It does not disable all Windows telemetry and does not improve average FPS. It may delay compatibility warnings on version upgrades.",
+   "ganho_real": "Small: removes occasional CPU/disk spikes (the Appraiser can use CPU for minutes).",
+   "quando_usar": "Use it if you noticed the CompatTelRunner process using CPU/disk during gameplay.",
+   "metricas": {
+    "fps_medio": "0% to +1% if the task fired during gameplay",
+    "fps_1_low": "Avoids rare stutter from disk scanning",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Avoids CPU/disk spikes"
+   }
+  },
+  "debloat_disable_ceip_tasks": {
+   "titulo": "Disable CEIP tasks (Consolidator and UsbCeip)",
+   "justificativa_classificacao": "Mainly a privacy benefit; the performance effect is negligible.",
+   "impacto_badge": "Low: removes Customer Experience Improvement Program collection",
+   "o_que_faz": "Disables via schtasks the tasks \\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator and \\UsbCeip, which consolidate and send usage and USB device data to Microsoft.",
+   "o_que_nao_faz": "It does not disable the DiagTrack service or system-level telemetry, and does not raise FPS measurably.",
+   "ganho_real": "Mainly a privacy benefit; negligible performance effect.",
+   "quando_usar": "Use it if you want to reduce data collection. No impact on games.",
+   "metricas": {
+    "fps_medio": "0% to +0.5%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Avoids periodic collection activity"
+   }
+  },
+  "debloat_disable_bing_search": {
+   "titulo": "Disable Bing search in the Start Menu",
+   "justificativa_classificacao": "Makes Start Menu search more direct and stops sending what you type; no effect on games.",
+   "impacto_badge": "Low: faster Start and no web traffic",
+   "o_que_faz": "Sets DisableSearchBoxSuggestions=1 (Explorer policy, HKCU) and BingSearchEnabled=0 (Search, HKCU), removing suggestions and web results from Start Menu search.",
+   "o_que_nao_faz": "It does not disable local search or Windows Search (indexing). It does not raise FPS.",
+   "ganho_real": "Faster search interface that does not send your keystrokes to Microsoft; no effect on games.",
+   "quando_usar": "Use it if you want Start search to be local only.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "Local search without waiting for the network",
+    "rede_ping": "None",
+    "ram_cpu": "Fewer web queries"
+   }
+  },
+  "debloat_disable_widgets": {
+   "titulo": "Disable Windows 11 Widgets",
+   "justificativa_classificacao": "Frees memory and reduces background activity on PCs with 8 GB of RAM or less; irrelevant on well-equipped machines.",
+   "impacto_badge": "Low: removes the Widgets process (Edge WebView)",
+   "o_que_faz": "Sets AllowNewsAndInterests=0 under the HKLM\\SOFTWARE\\Policies\\Microsoft\\Dsh policy, disabling the Widgets panel and its WebView processes.",
+   "o_que_nao_faz": "It does not remove other taskbar features and does not improve FPS on PCs with plenty of RAM.",
+   "ganho_real": "Small: frees memory and reduces background activity; relevant on PCs with 8 GB or less.",
+   "quando_usar": "Use it if you do not use Widgets, especially on PCs with little RAM.",
+   "metricas": {
+    "fps_medio": "0% to +1% on low-RAM PCs",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Frees 100 to 300 MB of RAM"
+   }
+  },
+  "debloat_disable_copilot": {
+   "titulo": "Disable Windows Copilot",
+   "justificativa_classificacao": "Removes the Copilot button and process; privacy benefit and fewer processes, performance practically unchanged.",
+   "impacto_badge": "Low: removes the Copilot button and process",
+   "o_que_faz": "Sets TurnOffWindowsCopilot=1 under the HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsCopilot policy, disabling the Copilot integrated into Windows.",
+   "o_que_nao_faz": "It does not remove the Copilot app installed separately from the Store and does not improve FPS measurably.",
+   "ganho_real": "Privacy benefit and fewer processes; small performance effect.",
+   "quando_usar": "Use it if you do not use Copilot. On recent builds Copilot became an app and the policy may have no effect.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Frees the component's RAM"
+   }
+  },
+  "debloat_disable_windows_tips": {
+   "titulo": "Disable Windows tips, suggestions and promoted apps",
+   "justificativa_classificacao": "Avoids notifications and suggested installs that could get in the way during gameplay; negligible performance effect.",
+   "impacto_badge": "Low: fewer notifications and automatic app installs",
+   "o_que_faz": "Sets SoftLandingEnabled, SubscribedContent-338389Enabled, SubscribedContent-338388Enabled, SystemPaneSuggestionsEnabled and SilentInstalledAppsEnabled to 0 under ContentDeliveryManager (HKCU), turning off tips, Start suggestions and silent installation of promoted apps.",
+   "o_que_nao_faz": "It does not remove apps that are already installed and does not raise FPS. It does not disable telemetry.",
+   "ganho_real": "Avoids notifications and pop-ups that could get in the way during gameplay; negligible performance effect.",
+   "quando_usar": "Use it to reduce Windows pop-ups and advertising.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Fewer background queries"
+   }
+  },
+  "debloat_disable_advertising_id": {
+   "titulo": "Disable advertising ID",
+   "justificativa_classificacao": "Exclusively a privacy benefit; no performance gain.",
+   "impacto_badge": "Low: privacy, no performance effect",
+   "o_que_faz": "Sets Enabled=0 under HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\AdvertisingInfo, preventing apps from using the advertising ID for tracking.",
+   "o_que_nao_faz": "It does not block ads or improve FPS. Apps may show less personalized ads.",
+   "ganho_real": "No performance gain; exclusively a privacy benefit.",
+   "quando_usar": "Use it if you want to reduce tracking by Store apps.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "debloat_disable_telemetry_policy": {
+   "titulo": "Minimal telemetry policy (AllowTelemetry=0)",
+   "justificativa_classificacao": "On Home and Pro it equals the Basic telemetry level; limited privacy effect and unchanged performance.",
+   "impacto_badge": "Low: privacy; on Pro/Home it equals the Basic level",
+   "o_que_faz": "Sets AllowTelemetry=0 under Policies\\Microsoft\\Windows\\DataCollection. On Enterprise/Education editions it turns telemetry off; on Home/Pro editions Windows treats 0 as the Basic level (1).",
+   "o_que_nao_faz": "It does not remove the mandatory telemetry of Windows Home/Pro and does not improve FPS. It does not disable the DiagTrack service.",
+   "ganho_real": "Limited privacy effect on Home/Pro; performance practically unchanged.",
+   "quando_usar": "Use it together with disabling DiagTrack to reduce data collection.",
+   "metricas": {
+    "fps_medio": "0% to +0.5%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Reduces data collection and sending"
+   }
+  },
+  "debloat_classic_context_menu": {
+   "titulo": "Restore the classic context menu (Windows 11)",
+   "justificativa_classificacao": "Interface convenience only; no performance gain.",
+   "impacto_badge": "None on performance; faster interface to use",
+   "o_que_faz": "Creates the key HKCU\\Software\\Classes\\CLSID\\{86ca1aa0-34aa-4e8b-a509-50c905bae2a2}\\InprocServer32 with an empty default value, making Explorer use the full Windows 10 context menu instead of the simplified one.",
+   "o_que_nao_faz": "It does not affect games or FPS. It requires restarting Explorer (or signing out) to show up.",
+   "ganho_real": "Interface convenience only; no performance gain.",
+   "quando_usar": "Use it if you prefer the full Windows 10 right-click menu.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "debloat_reduce_startup_delay": {
+   "titulo": "Remove the startup program delay (StartupDelayInMSec=0)",
+   "justificativa_classificacao": "It only makes startup apps open earlier; it does not improve in-game performance and increases load right after sign-in.",
+   "impacto_badge": "Low: startup programs open right after the desktop",
+   "o_que_faz": "Creates StartupDelayInMSec=0 under Explorer\\Serialize (HKCU), eliminating the few-second wait Windows applies before launching startup programs.",
+   "o_que_nao_faz": "It does not reduce Windows boot time itself and does not remove programs from startup.",
+   "ganho_real": "Startup apps open earlier, which increases load right after sign-in. No effect on games.",
+   "quando_usar": "Use it if you want your startup programs available immediately after sign-in.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "More load right after sign-in"
+   }
+  },
+  "kernel_tscsyncpolicy_enhanced": {
+   "titulo": "bcdedit tscsyncpolicy Enhanced",
+   "justificativa_classificacao": "No demonstrated benefit on modern PCs; it is an experimental tweak and the result depends on CPU and motherboard.",
+   "impacto_badge": "Low and uncertain: depends on CPU/motherboard; may have no effect",
+   "o_que_faz": "Runs 'bcdedit /set tscsyncpolicy Enhanced', setting the TSC (CPU time counter) synchronization policy to Enhanced in the BCD. The Windows default lets the system choose.",
+   "o_que_nao_faz": "It does not raise clocks or FPS in any proven way and does not fix a bad motherboard timer. On some systems it may worsen clock stability.",
+   "ganho_real": "No demonstrated benefit on modern PCs. It is an experimental tweak.",
+   "quando_usar": "Use it only for controlled tests with frametime measurement. Revert if you notice clock instability or stutter.",
+   "metricas": {
+    "fps_medio": "-1% to +1% (varies by hardware)",
+    "fps_1_low": "Neutral",
+    "input_lag": "May affect timer precision; effect not proven",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "kernel_disable_spectre_meltdown": {
+   "titulo": "Disable Spectre/Meltdown mitigations (FeatureSettingsOverride)",
+   "justificativa_classificacao": "Turns off mitigations against speculative execution attacks; the gain is only relevant on old CPUs and kernel-level anti-cheats may refuse to start the game.",
+   "impacto_badge": "Possible gain on old CPUs; REDUCES security and may block anti-cheats",
+   "o_que_faz": "Sets FeatureSettingsOverride=3 and FeatureSettingsOverrideMask=3 under Session Manager\\Memory Management, disabling the Spectre variant 2 and Meltdown mitigations in the kernel.",
+   "o_que_nao_faz": "It does not raise clocks and brings no gain on recent CPUs that already have hardware mitigation. It EXPOSES the PC to side-channel attacks and may make anti-cheats (Vanguard, FACEIT, EAC) refuse the game.",
+   "ganho_real": "Relevant gain only on old CPUs with software mitigation. On modern CPUs, the difference is negligible given the risk taken.",
+   "quando_usar": "Not recommended. Use only on an offline/old PC without anti-cheat. Incompatible with Tosco's Anti-Cheat Safe Mode.",
+   "metricas": {
+    "fps_medio": "0% to +5% on old CPUs (Skylake and earlier); ~0% on recent CPUs",
+    "fps_1_low": "May improve on old CPUs",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Less overhead on system calls"
+   }
+  },
+  "kernel_disable_fast_startup": {
+   "titulo": "Disable Fast Startup",
+   "justificativa_classificacao": "Ensures a full shutdown and prevents kernel state from persisting between sessions; fixes driver bugs, does not raise FPS.",
+   "impacto_badge": "Low: full shutdown, avoids stale kernel state between boots",
+   "o_que_faz": "Sets HiberbootEnabled=0 under Session Manager\\Power. Shutdown now terminates the kernel completely instead of saving a hybrid state (kernel hibernation).",
+   "o_que_nao_faz": "It does not raise FPS and makes boot slightly slower. It does not disable full hibernation.",
+   "ganho_real": "Prevents drivers/kernel state from persisting between sessions, fixing bugs in drivers that do not restart. It does not change performance during gameplay.",
+   "quando_usar": "Use it if drivers/devices fail after 'shut down' and power on again, or to guarantee a clean kernel at every boot.",
+   "metricas": {
+    "fps_medio": "None",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Slightly slower boot"
+   }
+  },
+  "kernel_disable_paging_executive": {
+   "titulo": "Keep the kernel and drivers in RAM (DisablePagingExecutive)",
+   "justificativa_classificacao": "It only has an effect with plenty of free RAM; Windows already avoids paging the kernel when memory is spare.",
+   "impacto_badge": "Low: avoids paging kernel code; requires spare RAM",
+   "o_que_faz": "Sets DisablePagingExecutive=1 under Session Manager\\Memory Management, preventing Windows from sending kernel code and drivers to the page file.",
+   "o_que_nao_faz": "It does not add RAM, does not free memory and does not speed up games. On PCs with little RAM it may make things worse by holding pages.",
+   "ganho_real": "Small effect and only with plenty of free RAM; Windows already avoids paging the kernel when memory is spare.",
+   "quando_usar": "Use it only with 16 GB of RAM or more. Avoid it on PCs with little memory.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "May reduce rare stutter from kernel page-in",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Keeps 100 to 300 MB of kernel resident in RAM"
+   }
+  },
+  "kernel_disable_ntfs_last_access": {
+   "titulo": "Disable NTFS last access update",
+   "justificativa_classificacao": "Fewer metadata writes when reading files; noticeable mainly on HDDs with many small reads, almost zero on SSD.",
+   "impacto_badge": "Low: fewer disk writes when reading files",
+   "o_que_faz": "Sets NtfsDisableLastAccessUpdate=0x80000001 (system managed, disabled) under Control\\FileSystem, preventing NTFS from writing the last-access timestamp on every file read.",
+   "o_que_nao_faz": "It does not speed up SSDs measurably and does not affect FPS. Some backup/indexing apps that depend on last access lose that information.",
+   "ganho_real": "Small gain, more noticeable on HDDs with many small reads. On SSD, practically zero.",
+   "quando_usar": "Use it if you have an HDD and game loading with many small files. Zero on NVMe.",
+   "metricas": {
+    "fps_medio": "0% to +0.5% on HDD",
+    "fps_1_low": "May reduce small I/O stutters on HDD",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Fewer metadata writes on NTFS"
+   }
+  },
+  "net_nic_disable_vendor_power_saving": {
+   "titulo": "Disable extra network card power saving (Intel/Realtek)",
+   "justificativa_classificacao": "Driver properties documented as power-saving features; the effect on latency is small and depends on the silicon. Reverting restores the original value read from each card before applying.",
+   "impacto_badge": "Low: link stability on cards that lower speed or batch DMA to save power",
+   "o_que_faz": "Zeroes three advanced properties that some network card drivers expose to save power: reducing link speed when shutting down the PC, turning off gigabit automatically and batching DMA accesses before waking the CPU. Each property is only changed on the cards that actually offer it.",
+   "o_que_nao_faz": "It does not reduce the ping of the route to the server, does not change MTU, does not touch TCP and does not alter Wake-on-LAN. On cards without these properties (many Realtek and Wi-Fi ones) it simply does nothing.",
+   "ganho_real": "Marginal. DMA batching adds a small delay to packet handling and speed negotiation can drop the link for a moment. Only noticeable if your card had these features active and was causing drops or jitter.",
+   "quando_usar": "Wired desktop with a card showing short link drops or jitter with no apparent cause. Do not use on a laptop on battery.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "May eliminate micro link drops on cards that expose these properties",
+    "ram_cpu": "Small increase in the card's idle consumption"
+   }
+  },
+  "cpu_disable_throttle_states": {
+   "titulo": "Disable processor Throttle States (T-states) when plugged in",
+   "justificativa_classificacao": "A documented setting of the processor power management subgroup; no measurement shows an FPS gain and the effect is almost zero on current CPUs.",
+   "impacto_badge": "Very low: modern CPUs barely use T-states; effect hard to measure",
+   "o_que_faz": "Sets the advanced power setting \"Allow Throttle States\" to 0 on the active plan, when plugged in. This prevents Windows from reducing frequency through clock-cycle modulation (T-states) as part of the power policy.",
+   "o_que_nao_faz": "It does not turn off the CPU's thermal protection or the firmware power limit and does not affect boost, P-states/HWP or core parking.",
+   "ganho_real": "Marginal to none. Current processors manage performance through P-states and HWP and almost never use T-states; the tweak is coherent, but it rarely changes anything observable.",
+   "quando_usar": "Desktop with its own power plan, after you have already set up the competitive plan. It is not a tweak to gain FPS.",
+   "metricas": {
+    "fps_medio": "0% (no measurable gain)",
+    "fps_1_low": "Neutral",
+    "input_lag": "None measurable",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable; the firmware's thermal protection stays active"
+   }
+  },
+  "kernel_ntfs_disable_8dot3_creation": {
+   "titulo": "Stop creating 8.3 short names on NTFS",
+   "justificativa_classificacao": "Documented fsutil behavior; the value 2 (per volume) is the current default. The gain only shows up in mass file creation and reverting restores the captured original value.",
+   "impacto_badge": "Low: fewer metadata written when creating files",
+   "o_que_faz": "Sets NtfsDisable8dot3NameCreation=1, making NTFS stop generating the second DOS (8.3) name on all volumes. This eliminates an extra metadata write for every file or folder created.",
+   "o_que_nao_faz": "It does not remove 8.3 names that already exist and does not speed up file reads or game loading. Very old installers that depend on short names may fail.",
+   "ganho_real": "Small and only in mass file creation workloads (compilation, package extraction). For gaming, little or nothing.",
+   "quando_usar": "People who create and delete many small files daily and do not use legacy 16-bit software. When in doubt, keep the default.",
+   "metricas": {
+    "fps_medio": "0% (only helps in workloads with thousands of small files)",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "One less metadata write per file created"
+   }
+  },
+  "debloat_svchost_no_split": {
+   "titulo": "Keep services grouped in svchost (no per-RAM splitting)",
+   "justificativa_classificacao": "Value documented by Microsoft for service splitting; the default install varies per machine, so reverting uses the original value captured before applying.",
+   "impacto_badge": "Low: fewer svchost processes on PCs with plenty of RAM",
+   "o_que_faz": "Raises SvcHostSplitThresholdInKB to the maximum, which makes Windows stop splitting services into one svchost process per service and group them again, as in old Windows 10.",
+   "o_que_nao_faz": "It does not speed up games and does not free meaningful memory. With grouped services, a failure in one of them can bring down others in the same process, making diagnostics harder.",
+   "ganho_real": "Marginal: fewer processes in the Task Manager list and a small RAM saving. The per-service split exists to provide isolation and ease debugging.",
+   "quando_usar": "For people who want a shorter process list on PCs with plenty of RAM and accept losing per-service isolation. Not necessary for gaming.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Fewer svchost processes; small memory saving"
+   }
+  },
+  "debloat_disable_wsearch": {
+   "titulo": "Disable Windows Search (WSearch)",
+   "justificativa_classificacao": "The service defaults to Automatic (Delayed Start); disabling it reduces background I/O, but the gain is small. Reverting restores the original Start value captured, preserving the delayed start.",
+   "impacto_badge": "Low: less background indexing I/O",
+   "o_que_faz": "Sets the WSearch service to Disabled, stopping the file indexing used by Explorer and Start menu search.",
+   "o_que_nao_faz": "It does not improve FPS measurably. Searches become slower and incomplete (Start menu, Explorer and email clients that use the index) because they have to scan the disk in real time.",
+   "ganho_real": "Marginal: eliminates disk read spikes when the index is rebuilt, which matters more on HDD. On SSD the effect is almost invisible.",
+   "quando_usar": "A PC with an HDD or tight RAM where indexing gets in the way and you barely use Windows search.",
+   "metricas": {
+    "fps_medio": "0% to +0.5%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Less disk indexing and a few tens of MB of RAM"
+   }
+  },
+  "net_disable_teredo_policy": {
+   "titulo": "Disable the Teredo tunnel by policy",
+   "justificativa_classificacao": "The \"Set Teredo State\" policy writes Teredo_State under Policies; the practical effect is removing the tunnel, unrelated to game latency. Not verified in a VM, and reverting removes the value (or restores the captured original).",
+   "impacto_badge": "Low: removes the Teredo tunnel adapter; does not change ping",
+   "o_que_faz": "Writes the Teredo_State=Disabled policy, making Windows stop creating the IPv6-over-IPv4 tunnel (Teredo) and removing the tunnel adapter from the network list.",
+   "o_que_nao_faz": "It does not reduce ping and does not speed up games. Games and services (mainly Xbox and console/PC multiplayer) that depend on Teredo to traverse NAT may get a worse NAT type or lose the invite mode between players.",
+   "ganho_real": "Marginal: it is for removing a virtual adapter that causes conflicts on some networks. It is not a latency tweak.",
+   "quando_usar": "For people who have a conflict with the Teredo adapter or want fewer virtual adapters and do not use Xbox/Microsoft Store multiplayer features.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None expected: game ping does not depend on Teredo",
+    "ram_cpu": "Removes a virtual tunnel adapter"
+   }
+  },
+  "debloat_disable_wer_policy": {
+   "titulo": "Disable Error Reporting by policy (alternative to the WerSvc service)",
+   "justificativa_classificacao": "Windows Error Reporting ADMX policy; no measurable FPS effect, the gain is privacy and avoiding send dialogs.",
+   "impacto_badge": "None to very low: privacy and fewer dialogs after crashes",
+   "o_que_faz": "Applies the policy that turns off Windows Error Reporting (HKLM and HKCU), preventing the collection and sending of application crash dumps to Microsoft.",
+   "o_que_nao_faz": "It does not prevent crashes or improve FPS. You lose the reports used to diagnose failures. The WerSvc service stays configured as it was.",
+   "ganho_real": "Placebo for performance. The cost of generating reports only appears right after a crash. The benefit is privacy. This is the way Microsoft considers supported, instead of disabling the service.",
+   "quando_usar": "As part of a privacy profile, in place of the tweak that disables the WerSvc service. Keep it off if you debug crashes.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Avoids collecting and sending crash reports"
+   }
+  },
+  "debloat_disable_activity_feed": {
+   "titulo": "Disable activity history (Timeline)",
+   "justificativa_classificacao": "Policies documented in Policy CSP/ADMX (System); no effect on game performance, only privacy.",
+   "impacto_badge": "None on FPS: privacy",
+   "o_que_faz": "Applies the policies that turn off the user activity feed: collection, publishing and sending of activity history (files and apps used) to the Microsoft account.",
+   "o_que_nao_faz": "It does not improve FPS or latency. Features that depend on history, such as resuming activities on another device, stop working.",
+   "ganho_real": "Placebo for performance. The benefit is exclusively privacy: activity history stops being recorded and sent.",
+   "quando_usar": "Only as part of a privacy profile. Do not include it in performance profiles.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Less activity data recorded and sent"
+   }
+  },
+  "debloat_disable_consumer_features": {
+   "titulo": "Turn off \"consumer features\" (sponsored apps installed on their own)",
+   "justificativa_classificacao": "Documented policy (Policy CSP and CloudContent ADMX); cleanup and privacy effect, no performance difference in games.",
+   "impacto_badge": "None on FPS: prevents reinstallation of sponsored apps",
+   "o_que_faz": "Applies the DisableWindowsConsumerFeatures policy, which prevents Windows from installing sponsored apps and suggestions (such as card games and social networks) after creating accounts or applying feature updates.",
+   "o_que_nao_faz": "It does not remove apps that are already installed and does not improve game performance. It complements the Windows tips tweak, which only touches per-user keys.",
+   "ganho_real": "Placebo for performance. The gain is cleanliness: less bloatware reappearing after updates.",
+   "quando_usar": "On fresh installs or after big Windows updates, as part of a cleanup and privacy profile.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Fewer suggested apps reappearing after updates"
+   }
+  },
+  "debloat_disable_location_policy": {
+   "titulo": "Disable Windows location by policy",
+   "justificativa_classificacao": "Documented Location and Sensors policy; no measurable effect on game performance.",
+   "impacto_badge": "None on FPS: privacy",
+   "o_que_faz": "Applies the policy that turns off Windows location services for all users and applications.",
+   "o_que_nao_faz": "It does not improve FPS or latency. Apps that need location (weather, maps, Find My Device) stop working or ask you to turn the feature on.",
+   "ganho_real": "Placebo for performance. The benefit is privacy.",
+   "quando_usar": "Only as part of a privacy profile and if you do not use features that depend on location.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Fewer background location queries"
+   }
+  },
+  "debloat_disable_diag_data_tasks": {
+   "titulo": "Disable scheduled diagnostic data collection tasks",
+   "justificativa_classificacao": "Data collection tasks with no functional role in the system; the effect is privacy, with no measurable performance gain.",
+   "impacto_badge": "None to very low: less background data collection",
+   "o_que_faz": "Disables three scheduled diagnostic data collection tasks: the disk diagnostic data collector, the Flighting usage data report and the Autochk proxy. Tasks that do not exist on this Windows version are skipped.",
+   "o_que_nao_faz": "It does not improve FPS and does not disable Windows telemetry as a whole. None of these tasks is a requirement for the system to work.",
+   "ganho_real": "Placebo for performance. The benefit is privacy and fewer tasks firing in the background.",
+   "quando_usar": "Only as part of a privacy profile. Do not include it in performance profiles.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Fewer collection tasks running"
+   }
+  },
+  "debloat_disable_perftrack": {
+   "titulo": "Disable PerfTrack (responsiveness diagnostics)",
+   "justificativa_classificacao": "Diagnostics ADMX policy for the PerfTrack scenario; no measurable performance effect. Not verified in a VM.",
+   "impacto_badge": "None to very low: privacy",
+   "o_que_faz": "Applies the policy that turns off PerfTrack, a Windows feature that records responsiveness events (app starts, menu openings) for diagnostics.",
+   "o_que_nao_faz": "It does not improve the system's real response time or FPS; it only stops recording those events.",
+   "ganho_real": "Placebo for performance. The cost of the logging is minimal; the benefit is privacy.",
+   "quando_usar": "Only as part of a privacy profile. Do not include it in performance profiles.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Fewer diagnostic events recorded"
+   }
+  },
+  "debloat_ui_effects_extra": {
+   "titulo": "Reduce Windows interface delays and shadows",
+   "justificativa_classificacao": "Windows user preferences (menus, Aero Peek, list shadows) unrelated to game performance.",
+   "impacto_badge": "None on FPS: snappier interface when navigating",
+   "o_que_faz": "Zeroes the menu opening delay, turns off Aero Peek preview and removes the shadow of list items in Explorer. These are current-user preferences.",
+   "o_que_nao_faz": "It does not improve FPS, latency or the performance of fullscreen or windowed games; it only affects how snappy the Windows interface feels.",
+   "ganho_real": "Placebo for performance. It is interface convenience: menus open without waiting and Explorer looks visually simpler.",
+   "quando_usar": "For people who prefer a crisper, faster-to-navigate interface. Do not expect an FPS gain.",
+   "metricas": {
+    "fps_medio": "0% (none in fullscreen)",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "debloat_disable_dynamic_lighting": {
+   "titulo": "Disable Windows Dynamic Lighting (RGB)",
+   "justificativa_classificacao": "Preference key of the Dynamic Lighting feature (Windows 11 22H2/23H2 onward); the minimum build is an estimate and the tweak was not verified in a VM.",
+   "impacto_badge": "None on FPS: avoids RGB contention with the manufacturer's software",
+   "o_que_faz": "Turns off Windows 11 Dynamic Lighting, which lets the system control the RGB of compatible keyboards, mice and other peripherals.",
+   "o_que_nao_faz": "It does not improve FPS or latency and does not turn RGB off: it only stops Windows from trying to control the device, leaving it to the manufacturer's software.",
+   "ganho_real": "Placebo for performance. It is useful to avoid colors that flicker or revert to default when Windows and the manufacturer's software fight for control.",
+   "quando_usar": "For people who use the manufacturer's RGB software and saw Windows change or reset the colors.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Avoids control contention between Windows and iCUE/Armoury/OpenRGB"
+   }
+  },
+  "cpu_epp_performance": {
+   "titulo": "Energy Performance Preference (EPP) set to performance",
+   "justificativa_classificacao": "PERFEPP is documented in powercfg as the energy-preference hint; it shortens the clock ramp, but the effect is small and depends on CPU and plan. Reverting restores the original value read.",
+   "impacto_badge": "Low: the CPU reacts faster to load bursts",
+   "o_que_faz": "Sets the Energy Performance Preference (EPP) of the active plan, when plugged in, to 0. It is the hint Windows passes to CPUs with Speed Shift/CPPC to ramp the frequency up as fast as possible.",
+   "o_que_nao_faz": "It does not raise the maximum clock, does not enable overclocking and does not replace a competitive power plan. On CPUs without HWP/CPPC support the effect is zero.",
+   "ganho_real": "Marginal and CPU-dependent: shortens the frequency ramp in oscillating loads. If the processor's minimum state is already high, the gain disappears.",
+   "quando_usar": "Desktop on its own power plan, for people who want faster CPU response and accept higher idle consumption. On a laptop, it reduces battery life.",
+   "metricas": {
+    "fps_medio": "0% to +1%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None measurable",
+    "rede_ping": "None",
+    "ram_cpu": "Higher consumption and temperature at idle and light load"
+   }
+  },
+  "input_powercfg_usb_selective_suspend_off": {
+   "titulo": "USB selective suspend off in the power plan",
+   "justificativa_classificacao": "Selective suspend is the actual plan setting that cuts power to idle ports; turning it off avoids the reactivation delay, with no FPS gain. Reverting restores the original value read.",
+   "impacto_badge": "Low: avoids delay when waking an idle USB peripheral",
+   "o_que_faz": "Turns off, on the active power plan when plugged in, the USB selective suspend that cuts power to idle ports. It complements the Registry tweak, which acts on the driver but leaves the plan switched on.",
+   "o_que_nao_faz": "It does not reduce mouse latency during gameplay and does not change the polling rate. On a laptop it drains the battery.",
+   "ganho_real": "Marginal. Only noticeable if you feel the first click or movement fail after sitting idle, or have a peripheral that disconnects on its own.",
+   "quando_usar": "Desktop with a USB mouse, keyboard or headset that is slow to respond after idle time or disconnects for no reason.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "Avoids delay on the first movement after idle time",
+    "rede_ping": "None",
+    "ram_cpu": "Small increase in USB port consumption"
+   }
+  },
+  "input_powercfg_usb3_link_power_off": {
+   "titulo": "USB 3 link power saving off",
+   "justificativa_classificacao": "USB 3 Link Power Management puts the link in low power when idle; the default value varies by OEM, so reverting restores the original value read and not a fixed value.",
+   "impacto_badge": "Low: removes the USB 3 link reactivation micro-delay",
+   "o_que_faz": "Turns off USB 3 link power management (U1/U2 states) on the active plan, when plugged in, so the link does not enter low power when idle.",
+   "o_que_nao_faz": "It does not improve the polling rate, does not change the driver and does not affect USB 2 peripherals. On a laptop it drains the battery.",
+   "ganho_real": "Marginal. Leaving the U1/U2 states costs microseconds to milliseconds on the first packet; on gaming peripherals that is almost never noticeable.",
+   "quando_usar": "Desktop with a USB 3 peripheral or hub that shows disconnections or delay when coming back from idle.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "Removes the link reactivation micro-delay",
+    "rede_ping": "None",
+    "ram_cpu": "Small increase in USB controller consumption"
+   }
+  },
+  "cpu_powercfg_disk_idle_never": {
+   "titulo": "Never turn off the hard disk when idle",
+   "justificativa_classificacao": "Only affects HDDs: avoids the spin-up after idle time. The effect is real, but limited to that scenario, and reverting restores the original timeout read.",
+   "impacto_badge": "Low: HDD only, avoids the spin-up wait",
+   "o_que_faz": "Sets \"Turn off hard disk after\" to Never on the active plan, when plugged in. The HDD stops spinning down when idle.",
+   "o_que_nao_faz": "It does not affect SSD or NVMe, which ignore the timeout, and does not speed up the disk. It keeps the HDD spinning, with more noise and wear.",
+   "ganho_real": "Marginal. Eliminates the several-second pause for the disk to spin back up when opening a game or map; on SSD the gain is zero (which is why the tweak only appears on PCs with an HDD).",
+   "quando_usar": "A PC with an HDD where the game hangs for a few seconds while loading after an idle period.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "HDD spins continuously (more noise and wear)"
+   }
+  },
+  "debloat_disable_recall": {
+   "titulo": "Turn off Recall data analysis and Windows AI",
+   "justificativa_classificacao": "Documented Windows 11 24H2 AI policy; the effect is privacy and there is no performance gain. Not verified on a 24H2 VM.",
+   "impacto_badge": "None on FPS: privacy",
+   "o_que_faz": "Applies the DisableAIDataAnalysis policy, which disables local data analysis (Recall snapshots and the AI features that depend on them).",
+   "o_que_nao_faz": "It does not improve FPS. On PCs without an NPU the feature does not even run. AI features that use the analysis stop working.",
+   "ganho_real": "Placebo for performance. The benefit is privacy on Copilot+ PCs where Recall is available.",
+   "quando_usar": "Windows 11 24H2 or later, for people who do not want Recall recording screen activity.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Fewer AI services on Copilot+ PCs"
+   }
+  },
+  "debloat_disable_click_to_do": {
+   "titulo": "Turn off Click to Do",
+   "justificativa_classificacao": "Windows 11 24H2/25H2 AI policy that removes the feature; interface effect with no performance gain. The policy name was not verified in a VM.",
+   "impacto_badge": "None on FPS: removes on-screen AI suggestions",
+   "o_que_faz": "Applies the policy that turns off Click to Do, a feature of AI actions on screen content (Win + click).",
+   "o_que_nao_faz": "It does not improve FPS or free resources measurably; it only removes an interface feature.",
+   "ganho_real": "Placebo for performance. It is interface cleanup and privacy.",
+   "quando_usar": "Windows 11 24H2 or later, for people who do not use on-screen AI actions.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Residual consumption"
+   }
+  },
+  "debloat_disable_taskbar_chat": {
+   "titulo": "Remove the Chat (Teams) icon from the taskbar",
+   "justificativa_classificacao": "Documented policy for the Chat icon (value 3 = disabled); interface effect, unrelated to game performance.",
+   "impacto_badge": "None on FPS: taskbar cleanup",
+   "o_que_faz": "Applies the policy that hides the Chat icon from the taskbar and prevents the consumer Teams client from being launched through it.",
+   "o_que_nao_faz": "It does not uninstall Teams, does not improve FPS and does not prevent an installed Teams from starting with Windows.",
+   "ganho_real": "Placebo for performance. The gain is taskbar cleanup.",
+   "quando_usar": "Windows 11 where the Chat icon appears and you do not use consumer Teams.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "Avoids launching the Teams client from the icon"
+   }
+  },
+  "debloat_disable_remote_assistance": {
+   "titulo": "Turn off Windows Remote Assistance",
+   "justificativa_classificacao": "Documented Remote Assistance setting; the benefit is security and there is no performance effect.",
+   "impacto_badge": "None on FPS: reduces the attack surface",
+   "o_que_faz": "Sets fAllowToGetHelp=0, preventing Windows from accepting Remote Assistance invitations.",
+   "o_que_nao_faz": "It does not improve FPS or latency. People who use Microsoft's remote support (msra) lose that function.",
+   "ganho_real": "Placebo for performance. It is security hardening: it reduces the attack surface, with no effect on games.",
+   "quando_usar": "As a hardening item on a PC that nobody accesses remotely. It is not an FPS tweak.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  },
+  "debloat_explorer_show_extensions": {
+   "titulo": "Show file extensions in Explorer",
+   "justificativa_classificacao": "Explorer preference unrelated to performance; the gain is basic security when spotting disguised files.",
+   "impacto_badge": "None on FPS: security and comfort",
+   "o_que_faz": "Sets HideFileExt=0 so Explorer shows the real file extension (for example .exe or .pdf).",
+   "o_que_nao_faz": "It does not improve FPS or performance. It does not block malicious files; it only makes the extension visible so you can check it.",
+   "ganho_real": "Placebo for performance. It is a basic security habit: spotting an executable disguised as a document.",
+   "quando_usar": "On any PC, especially if you download mods, trainers or installers from varied sources.",
+   "metricas": {
+    "fps_medio": "0%",
+    "fps_1_low": "Neutral",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None"
+   }
+  }
+ }
+}

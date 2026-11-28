@@ -1,0 +1,192 @@
+using Tosco.Core.Backup;
+using Tosco.Core.Models;
+
+namespace Tosco.Core.Engine;
+
+public sealed record ConditionResult(string Descricao, string Esperado, string Atual, bool Confere);
+
+public sealed record VerifyResult(TweakState Estado, IReadOnlyList<ConditionResult> Condicoes);
+
+public sealed class OperationResult
+{
+    public bool Ok => Erros.Count == 0 && Alteracoes >= 0;
+    public int Alteracoes { get; set; }
+    public List<string> Detalhes { get; } = new();
+    public List<string> Erros { get; } = new();
+}
+
+/// <summary>
+/// Motor declarativo: verifica estado real (Verify-on-Load), aplica com backup atômico prévio e reverte.
+/// </summary>
+public sealed class TweakEngine
+{
+    private readonly ActionExecutor _exec;
+    private readonly BackupStore _backup;
+
+    public TweakEngine(RegistryAccessor reg, ICommandRunner runner, BackupStore backup)
+    {
+        _exec = new ActionExecutor(reg, runner);
+        _backup = backup;
+    }
+
+    public BackupStore Backup => _backup;
+
+    // ---------- Verificação do estado real ----------
+    public VerifyResult Verify(TweakDefinition t)
+    {
+        var fonte = t.Verificar.Count > 0 ? t.Verificar : t.Aplicar;
+        var condicoes = new List<ConditionResult>();
+        foreach (var a in fonte)
+        {
+            foreach (var c in _exec.Expand(a))
+            {
+                ActionValue? atual;
+                try { atual = _exec.Read(c); }
+                catch (Exception ex) { condicoes.Add(new(ActionExecutor.Describe(c), "?", Loc.T("erro: {0}", ex.Message), false)); continue; }
+
+                var (kind, data) = ActionExecutor.Target(c);
+                bool ok = c.Ausente ? atual is null : ActionValue.Equal(atual, kind, data);
+                condicoes.Add(new(ActionExecutor.Describe(c),
+                    c.Ausente ? Loc.T("ausente") : data,
+                    atual?.Data ?? Loc.T("ausente"), ok));
+            }
+        }
+        if (condicoes.Count == 0) return new VerifyResult(TweakState.NaoAplicavel, condicoes);
+        int certas = condicoes.Count(x => x.Confere);
+        var estado = certas == condicoes.Count ? TweakState.Ativo : certas == 0 ? TweakState.Inativo : TweakState.Parcial;
+        return new VerifyResult(estado, condicoes);
+    }
+
+    // ---------- Aplicar ----------
+    public OperationResult Apply(TweakDefinition t)
+    {
+        var res = new OperationResult();
+        var concretas = t.Aplicar.SelectMany(_exec.Expand).ToList();
+        if (concretas.Count == 0)
+        {
+            res.Erros.Add(Loc.T("'{0}' não é aplicável neste sistema (nenhum alvo encontrado).", t.Id));
+            return res;
+        }
+
+        // 1) Captura do valor original (apenas na primeira vez) e persistência atômica ANTES de qualquer escrita.
+        var entradas = new List<BackupEntry>();
+        foreach (var c in concretas)
+        {
+            ActionValue? atual;
+            try { atual = _exec.Read(c); }
+            catch (Exception ex) { res.Erros.Add(Loc.T("Falha ao ler valor original de {0}: {1}", ActionExecutor.Describe(c), ex.Message)); return res; }
+            entradas.Add(new BackupEntry
+            {
+                Chave = ActionExecutor.Key(c),
+                Descricao = ActionExecutor.Describe(c),
+                Acao = c,
+                ValorOriginal = atual?.Data ?? RegistryAccessor.NaoExistia,
+                ValorTipo = atual?.Kind ?? ActionExecutor.Target(c).kind,
+                CapturadoEm = DateTime.UtcNow,
+                Tweaks = new List<string> { t.Id }
+            });
+        }
+        try { _backup.CaptureIfAbsent(entradas); }
+        catch (Exception ex) { res.Erros.Add(Loc.T("Não foi possível gravar o backup; nada foi alterado: {0}", ex.Message)); return res; }
+
+        // 2) Escrita com rollback automático em caso de falha parcial.
+        var feitas = new List<TweakAction>();
+        foreach (var c in concretas)
+        {
+            try
+            {
+                var (kind, data) = ActionExecutor.Target(c);
+                _exec.Write(c, kind, data);
+                feitas.Add(c);
+                res.Alteracoes++;
+                res.Detalhes.Add(Loc.T("Aplicado: {0} = {1}", ActionExecutor.Describe(c), data));
+            }
+            catch (Exception ex)
+            {
+                res.Erros.Add(Loc.T("Falha em {0}: {1}", ActionExecutor.Describe(c), ex.Message));
+                foreach (var f in feitas) TryRestore(f, res);
+                res.Alteracoes = 0;
+                res.Detalhes.Add(Loc.T("Rollback automático executado."));
+                return res;
+            }
+        }
+        return res;
+    }
+
+    // ---------- Reverter ----------
+    public OperationResult Revert(TweakDefinition t)
+    {
+        var res = new OperationResult();
+        var concretas = t.Aplicar.SelectMany(_exec.Expand).ToList();
+        var fallback = t.Reverter.SelectMany(_exec.Expand).ToDictionary(c => ActionExecutor.Key(c), c => c, StringComparer.OrdinalIgnoreCase);
+
+        foreach (var c in concretas)
+        {
+            var key = ActionExecutor.Key(c);
+            try
+            {
+                var entry = _backup.Get(key);
+                if (entry != null)
+                {
+                    RestoreEntry(entry);
+                    res.Detalhes.Add(Loc.T("Restaurado do backup: {0} -> {1}", entry.Descricao, entry.NaoExistia ? Loc.T("(inexistente)") : entry.ValorOriginal));
+                }
+                else if (fallback.TryGetValue(key, out var fb))
+                {
+                    if (fb.Ausente) _exec.Delete(fb);
+                    else { var (k, d) = ActionExecutor.Target(fb); _exec.Write(fb, k, d); }
+                    res.Detalhes.Add(Loc.T("Sem backup; aplicado padrão declarado: {0}", ActionExecutor.Describe(fb)));
+                }
+                else
+                {
+                    res.Detalhes.Add(Loc.T("Sem backup nem padrão declarado para {0}; mantido.", ActionExecutor.Describe(c)));
+                    continue;
+                }
+                res.Alteracoes++;
+            }
+            catch (Exception ex)
+            {
+                res.Erros.Add(Loc.T("Falha ao reverter {0}: {1}", ActionExecutor.Describe(c), ex.Message));
+            }
+        }
+        return res;
+    }
+
+    // ---------- Restaurar Padrão de Fábrica ----------
+    public OperationResult RestoreFactory()
+    {
+        var res = new OperationResult();
+        foreach (var e in _backup.All().Reverse())
+        {
+            try
+            {
+                RestoreEntry(e);
+                res.Alteracoes++;
+                res.Detalhes.Add(Loc.T("Restaurado: {0}", e.Descricao));
+            }
+            catch (Exception ex)
+            {
+                res.Erros.Add(Loc.T("Falha ao restaurar {0}: {1}", e.Descricao, ex.Message));
+            }
+        }
+        // Só limpa o backup se tudo foi restaurado; do contrário preserva para nova tentativa.
+        if (res.Erros.Count == 0) _backup.Clear();
+        return res;
+    }
+
+    private void RestoreEntry(BackupEntry e)
+    {
+        if (e.NaoExistia) _exec.Delete(e.Acao);
+        else _exec.Write(e.Acao, e.ValorTipo, e.ValorOriginal);
+    }
+
+    private void TryRestore(TweakAction c, OperationResult res)
+    {
+        try
+        {
+            var e = _backup.Get(ActionExecutor.Key(c));
+            if (e != null) RestoreEntry(e);
+        }
+        catch (Exception ex) { res.Erros.Add(Loc.T("Rollback falhou em {0}: {1}", ActionExecutor.Describe(c), ex.Message)); }
+    }
+}

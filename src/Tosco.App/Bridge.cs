@@ -1,0 +1,135 @@
+using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Tosco.Core;
+using Tosco.Core.Backup;
+using Tosco.Core.Engine;
+using Tosco.Core.Hardware;
+using Tosco.Core.Models;
+
+namespace Tosco.App;
+
+/// <summary>Ponte IPC: recebe {id, cmd, args} do WebView2 e devolve {id, ok, data|erro}.</summary>
+public sealed class Bridge
+{
+    private static readonly JsonSerializerOptions JsonOut = new()
+    {
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        Converters = { new JsonStringEnumConverter() },
+        DefaultIgnoreCondition = JsonIgnoreCondition.Never
+    };
+
+    private readonly object _lock = new();
+    private ToscoService? _service;
+    private bool _modoSeguro = true; // padrão: Modo Seguro Anti-Cheat ligado
+
+    private ToscoService Service
+    {
+        get
+        {
+            if (_service != null) return _service;
+            _service = ServiceFactory.Create();
+            return _service;
+        }
+    }
+
+    public static string ReadEmbedded(string name)
+    {
+        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name)
+                      ?? throw new FileNotFoundException(Loc.T("Recurso embutido ausente: {0}", name));
+        using var r = new StreamReader(s);
+        return r.ReadToEnd();
+    }
+
+    public static byte[]? TryReadEmbeddedBytes(string name)
+    {
+        using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream(name);
+        if (s is null) return null;
+        using var ms = new MemoryStream();
+        s.CopyTo(ms);
+        return ms.ToArray();
+    }
+
+    /// <summary>Processa uma mensagem e retorna o JSON de resposta. Serializa acessos para evitar corridas no Registro.</summary>
+    public string Handle(string messageJson)
+    {
+        string id = "";
+        try
+        {
+            using var doc = JsonDocument.Parse(messageJson);
+            var root = doc.RootElement;
+            id = root.TryGetProperty("id", out var idEl) ? idEl.ToString() : "";
+            var cmd = root.GetProperty("cmd").GetString() ?? "";
+            var args = root.TryGetProperty("args", out var a) ? a : default;
+
+            object? data;
+            lock (_lock) data = Dispatch(cmd, args);
+            return JsonSerializer.Serialize(new { id, ok = true, data }, JsonOut);
+        }
+        catch (Exception ex)
+        {
+            return JsonSerializer.Serialize(new { id, ok = false, erro = ex.Message }, JsonOut);
+        }
+    }
+
+    private object? Dispatch(string cmd, JsonElement args)
+    {
+        string Str(string prop) => args.ValueKind == JsonValueKind.Object && args.TryGetProperty(prop, out var v) ? v.GetString() ?? "" : "";
+        List<string>? StrList(string prop, bool allowNull = false)
+        {
+            if (args.ValueKind == JsonValueKind.Object && args.TryGetProperty(prop, out var arr) && arr.ValueKind == JsonValueKind.Array)
+                return arr.EnumerateArray().Select(e => e.GetString()).Where(s => s != null).Select(s => s!).ToList();
+            return allowNull ? null : new List<string>();
+        }
+
+        switch (cmd)
+        {
+            case "setIdioma":
+                Loc.Lang = Str("idioma");
+                return new { idioma = Loc.Lang };
+            case "getState": return Service.GetState(_modoSeguro);
+            case "setAntiCheat":
+                _modoSeguro = args.ValueKind == JsonValueKind.Object && args.TryGetProperty("ativo", out var at) && at.GetBoolean();
+                return Service.GetState(_modoSeguro);
+            case "aplicar": return Service.Aplicar(Str("id"), _modoSeguro);
+            case "reverter": return Service.Reverter(Str("id"), _modoSeguro);
+            case "restaurarFabrica": return Service.RestaurarFabrica();
+            case "diagnosticos": return Service.Diagnosticos();
+            case "dashboard": return Service.Dashboard();
+            case "criarRestauracao": return Service.CriarPontoRestauracao();
+            case "snapshotIniciar": return Service.SnapshotIniciar();
+            case "snapshotDiff": return Service.SnapshotDiff();
+            case "snapshotExportar": return Service.SnapshotExportar(StrList("chaves", allowNull: true));
+            case "boosterJogos": return Service.BoosterJogos();
+            case "boosterAdicionarJogo": return Service.BoosterAdicionarJogo(Str("exe"));
+            case "boosterRemoverJogo": return Service.BoosterRemoverJogo(Str("exe"));
+            case "boosterSessaoIniciar": return Service.BoosterSessaoIniciar(_modoSeguro);
+            case "boosterSessaoEncerrar": return Service.BoosterSessaoEncerrar();
+            case "boosterSessaoStatus": return Service.BoosterSessaoStatus();
+            case "diagTimer": return Service.DiagTimer();
+            case "diagMemoria": return Service.DiagMemoria();
+            case "diagLimparStandby": return Service.DiagLimparStandby();
+            case "diagMedirCaches": return Service.DiagMedirCaches();
+            case "diagLimparCaches": return Service.DiagLimparCaches(StrList("ids", allowNull: true));
+            case "diagTestarRede": return Service.DiagTestarRede(args.ValueKind == JsonValueKind.Object && args.TryGetProperty("amostras", out var am) && am.TryGetInt32(out var nAm) ? nAm : 10);
+            case "perfisListar": return Service.Perfis.PerfisProntos();
+            case "perfilAplicar":
+            {
+                var perfil = Service.Perfis.Carregar(Str("perfil"));
+                if (Service.Perfis.IdsDesconhecidos(perfil) is { Count: > 0 } desc) throw new InvalidOperationException(Loc.T("Ids inexistentes: {0}", string.Join(", ", desc)));
+                perfil.ModoSeguroAntiCheat = perfil.ModoSeguroAntiCheat || _modoSeguro;
+                var r = Service.Perfis.Aplicar(perfil);
+                return new { ok = r.Ok, perfil = r.Perfil, aplicados = r.Aplicados, revertidos = r.Revertidos, ignorados = r.Ignorados, requer_reinicio = r.RequerReinicio, detalhes = r.Detalhes, erros = r.Erros };
+            }
+            case "boosterPlanejar": return Service.BoosterPlanejar();
+            case "boosterExecutar":
+            {
+                var lista = new List<string>();
+                if (args.ValueKind == JsonValueKind.Object && args.TryGetProperty("processos", out var p) && p.ValueKind == JsonValueKind.Array)
+                    foreach (var el in p.EnumerateArray()) if (el.GetString() is { } s) lista.Add(s);
+                return Service.BoosterExecutar(lista);
+            }
+            default: throw new InvalidOperationException(Loc.T("Comando desconhecido: {0}", cmd));
+        }
+    }
+}

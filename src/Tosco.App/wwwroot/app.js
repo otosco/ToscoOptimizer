@@ -1,0 +1,928 @@
+/* Tosco SPA - fala com o host WebView2 via ponte IPC: {id, cmd, args} -> {id, ok, data | erro}.
+   Todo texto vindo do Windows/catálogo entra no DOM como nó de texto, nunca como marcação.
+   i18n: pt-BR (padrão e fonte), en e es em i18n/*.json; t(chave, params) com fallback pt-BR -> chave. */
+(() => {
+  "use strict";
+
+  // ============================================================ i18n
+  const LANGS = ["pt-BR", "en", "es"];
+  const LANG_STORAGE = "tosco.lang";
+  const LANG_NAME = { "pt-BR": "lang.name.pt", en: "lang.name.en", es: "lang.name.es" };
+  const LOCALE_TAG = { "pt-BR": "pt-BR", en: "en-US", es: "es-ES" };
+  const I18N = {};
+  let LANG = "pt-BR";
+
+  function normLang(l) {
+    const s = String(l || "").toLowerCase();
+    if (s.startsWith("pt")) return "pt-BR";
+    if (s.startsWith("es")) return "es";
+    return "en";
+  }
+  function t(key, params) {
+    const cur = I18N[LANG], base = I18N["pt-BR"];
+    let s = cur && cur[key] !== undefined ? cur[key] : base && base[key] !== undefined ? base[key] : key;
+    if (params) s = s.replace(/\{(\w+)\}/g, (m, k) => (k in params ? String(params[k]) : m));
+    return s;
+  }
+  async function loadLocale(l) {
+    if (I18N[l]) return;
+    try {
+      const r = await fetch("i18n/" + l + ".json", { cache: "no-store" });
+      I18N[l] = await r.json();
+    } catch { I18N[l] = {}; }
+  }
+  function storedLang() { try { return localStorage.getItem(LANG_STORAGE); } catch { return null; } }
+  function detectLang() { return normLang(storedLang() || (navigator.languages && navigator.languages[0]) || navigator.language); }
+  /** Aplica data-i18n / data-i18n-title / data-i18n-placeholder / data-i18n-aria no HTML estático. */
+  function applyStatic() {
+    document.documentElement.lang = LANG;
+    document.querySelectorAll("[data-i18n]").forEach((e) => { e.textContent = t(e.dataset.i18n); });
+    document.querySelectorAll("[data-i18n-title]").forEach((e) => { e.title = t(e.dataset.i18nTitle); });
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((e) => { e.placeholder = t(e.dataset.i18nPlaceholder); });
+    document.querySelectorAll("[data-i18n-aria]").forEach((e) => { e.setAttribute("aria-label", t(e.dataset.i18nAria)); });
+    document.title = t("app.title");
+    if (!logs.length) { const dl = $("#drawer-last"); if (dl) dl.textContent = t("log.none"); }
+  }
+
+  // ============================================================ utilidades
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+  /** Cria elemento: h("div", {class:"x", onclick: fn, dataset:{a:1}}, "texto", outroEl) */
+  function h(tag, props, ...kids) {
+    const e = document.createElement(tag);
+    if (props) {
+      for (const [k, v] of Object.entries(props)) {
+        if (v === undefined || v === null || v === false) continue;
+        if (k === "class") e.className = v;
+        else if (k === "text") e.textContent = v;
+        else if (k === "dataset") Object.assign(e.dataset, v);
+        else if (k.startsWith("on") && typeof v === "function") e.addEventListener(k.slice(2), v);
+        else e.setAttribute(k, v === true ? "" : v);
+      }
+    }
+    for (const c of kids.flat()) {
+      if (c === null || c === undefined || c === false) continue;
+      e.appendChild(typeof c === "string" || typeof c === "number" ? document.createTextNode(String(c)) : c);
+    }
+    return e;
+  }
+  const clear = (n) => { while (n.firstChild) n.removeChild(n.firstChild); return n; };
+  const norm = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  const num = (n, d = 1) => (typeof n === "number" ? n.toLocaleString(LOCALE_TAG[LANG], { maximumFractionDigits: d }) : "-");
+  const fmtMb = (mb) => (mb >= 1024 ? num(mb / 1024, 2) + " GB" : num(mb, 0) + " MB");
+  const pad = (n) => String(n).padStart(2, "0");
+  const hora = () => { const d = new Date(); return `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`; };
+  const len = (x) => (Array.isArray(x) ? x.length : typeof x === "number" ? x : 0);
+
+  // ============================================================ ponte IPC
+  const pending = new Map();
+  let seq = 0;
+  const host = window.chrome && window.chrome.webview ? window.chrome.webview : null;
+
+  if (host) {
+    host.addEventListener("message", (ev) => {
+      let msg;
+      try { msg = typeof ev.data === "string" ? JSON.parse(ev.data) : ev.data; } catch { return; }
+      const p = pending.get(String(msg.id));
+      if (!p) return;
+      pending.delete(String(msg.id));
+      if (msg.ok) p.resolve(msg.data); else p.reject(new Error(msg.erro || t("err.unknown")));
+    });
+  }
+
+  function call(cmd, args) {
+    return new Promise((resolve, reject) => {
+      if (!host) { reject(new Error(t("err.noHost"))); return; }
+      const id = String(++seq);
+      pending.set(id, { resolve, reject });
+      host.postMessage(JSON.stringify({ id, cmd, args: args || {} }));
+    });
+  }
+
+  // ============================================================ log de auditoria
+  const LOG_MAX = 600;
+  const logs = [];
+  const LOG_LEVEL = { ok: "log.lvOk", err: "log.lvErr", warn: "log.lvWarn", info: "log.lvInfo" };
+  function log(nivel, msg) {
+    const e = { ts: hora(), nivel, msg: String(msg) };
+    logs.push(e);
+    if (logs.length > LOG_MAX) logs.shift();
+    const body = $("#drawer-body");
+    const stick = body.scrollTop + body.clientHeight >= body.scrollHeight - 30;
+    body.appendChild(logLine(e));
+    while (body.childElementCount > LOG_MAX) body.removeChild(body.firstChild);
+    if (stick) body.scrollTop = body.scrollHeight;
+    $("#log-count").textContent = String(logs.length);
+    $("#drawer-last").textContent = `[${e.ts}] ${e.msg.split("\n")[0]}`;
+  }
+  function logLine(e) {
+    const lv = t(LOG_LEVEL[e.nivel] || "log.lvInfo");
+    return h("div", { class: "ll " + e.nivel }, h("span", { class: "ts", text: e.ts }), h("span", { class: "lv", text: lv }), h("span", { class: "msg", text: e.msg }));
+  }
+  function setupDrawer() {
+    const d = $("#drawer");
+    const toggle = () => {
+      const open = d.classList.toggle("open");
+      $("#drawer-toggle").setAttribute("aria-expanded", String(open));
+      if (open) { const b = $("#drawer-body"); b.scrollTop = b.scrollHeight; }
+    };
+    $("#drawer-toggle").addEventListener("click", toggle);
+    $("#drawer-last").addEventListener("click", toggle);
+    $("#log-clear").addEventListener("click", () => { logs.length = 0; clear($("#drawer-body")); $("#log-count").textContent = "0"; $("#drawer-last").textContent = t("log.cleared"); });
+    $("#log-copy").addEventListener("click", async () => {
+      const texto = logs.map((l) => `[${l.ts}] ${l.nivel.toUpperCase()} ${l.msg}`).join("\n");
+      try { await navigator.clipboard.writeText(texto); toast(t("log.copiedClipboard"), "ok"); }
+      catch {
+        const ta = h("textarea", { style: "position:fixed;opacity:0" }); ta.value = texto; document.body.appendChild(ta); ta.select();
+        try { document.execCommand("copy"); toast(t("log.copied"), "ok"); } catch { toast(t("log.copyFail"), "err"); }
+        ta.remove();
+      }
+    });
+    window.__toggleDrawer = toggle;
+  }
+
+  // ============================================================ toast / modal
+  function toast(msg, tipo = "info", sub) {
+    const el = h("div", { class: "toast " + tipo, role: "status" }, msg, sub ? h("small", { text: sub }) : null);
+    $("#toasts").appendChild(el);
+    const ttl = tipo === "err" || tipo === "warn" ? 7000 : 3800;
+    setTimeout(() => { el.classList.add("out"); setTimeout(() => el.remove(), 350); }, ttl);
+    while ($("#toasts").childElementCount > 5) $("#toasts").firstChild.remove();
+  }
+
+  function confirmar(titulo, texto, rotulo) {
+    return new Promise((resolve) => {
+      const m = $("#modal");
+      $("#modal-title").textContent = titulo;
+      $("#modal-text").textContent = texto;
+      const ok = $("#modal-ok"), cancel = $("#modal-cancel");
+      ok.textContent = rotulo || t("common.confirm");
+      cancel.textContent = t("common.cancel");
+      m.hidden = false;
+      cancel.focus();
+      const done = (v) => { m.hidden = true; ok.removeEventListener("click", yes); cancel.removeEventListener("click", no); document.removeEventListener("keydown", key, true); resolve(v); };
+      const yes = () => done(true), no = () => done(false);
+      const key = (e) => { if (e.key === "Escape") { e.stopPropagation(); no(); } };
+      ok.addEventListener("click", yes); cancel.addEventListener("click", no); document.addEventListener("keydown", key, true);
+    });
+  }
+
+  // ============================================================ estado
+  const VIEWS = {
+    dashboard: { tk: "view.dashboard.title", dk: "view.dashboard.desc" },
+    cpu: { tk: "view.cpu.title", dk: "view.cpu.desc", cat: "cpu" },
+    gpu: { tk: "view.gpu.title", dk: "view.gpu.desc", cat: "gpu" },
+    network: { tk: "view.network.title", dk: "view.network.desc", cat: "network" },
+    input: { tk: "view.input.title", dk: "view.input.desc", cat: "input" },
+    debloat: { tk: "view.debloat.title", dk: "view.debloat.desc", cat: "debloat" },
+    kernel: { tk: "view.kernel.title", dk: "view.kernel.desc", cat: "kernel" },
+    booster: { tk: "view.booster.title", dk: "view.booster.desc" },
+    diag: { tk: "view.diag.title", dk: "view.diag.desc" },
+    extrator: { tk: "view.extrator.title", dk: "view.extrator.desc" }
+  };
+  const vTitle = (k) => t(VIEWS[k].tk);
+  const vDesc = (k) => t(VIEWS[k].dk);
+  const RISCO = { seguro: "risk.seguro", moderado: "risk.moderado", avancado: "risk.avancado" };
+  // Classificação honesta do efeito em desempenho (campo "classificacao" do catálogo).
+  const CLASSE = {
+    ganho_comprovado: "class.ganho_comprovado",
+    marginal: "class.marginal",
+    placebo: "class.placebo",
+    risco_seguranca: "class.risco_seguranca"
+  };
+  const ESTADO = { Ativo: "state.Ativo", Inativo: "state.Inativo", Parcial: "state.Parcial", NaoAplicavel: "state.NaoAplicavel" };
+
+  const S = {
+    state: null,     // resposta de getState
+    view: "dashboard",
+    riskFilter: "todos",
+    classFilter: "todas",
+    onlyActive: false,
+    timer: null      // polling do booster
+  };
+
+  const tweaks = () => (S.state ? S.state.tweaks : []);
+  const findItem = (id) => tweaks().find((i) => i.tweak.id === id);
+
+  async function loadState() {
+    S.state = await call("getState");
+    $("#ac-mode").checked = !!S.state.modo_seguro_anticheat;
+    renderHardware();
+    renderCounts();
+    return S.state;
+  }
+
+  // ============================================================ header
+  function renderHardware() {
+    const hw = S.state.hardware;
+    const box = $("#hw-summary");
+    clear(box);
+    const na = t("common.na");
+    const chip = (k, valor) => box.appendChild(h("span", { class: "hw-chip", title: valor }, h("b", { text: k + ": " }), valor));
+    chip("CPU", (hw.cpu_nome || na) + (hw.cpu_nucleos ? ` (${hw.cpu_nucleos}N)` : ""));
+    chip("GPU", hw.gpus.length ? hw.gpus[0] + (hw.gpus.length > 1 ? ` +${hw.gpus.length - 1}` : "") : na);
+    const ramPartes = [hw.ram_gb ? num(hw.ram_gb, 1) + " GB" : na];
+    if (hw.ram_tipo && hw.ram_tipo !== "desconhecido") ramPartes.push(hw.ram_tipo);
+    if (hw.ram_mhz_configurado) ramPartes.push("@ " + hw.ram_mhz_configurado + " MHz");
+    chip("RAM", ramPartes.join(" "));
+    chip("NIC", hw.redes.length ? hw.redes[0] : na);
+    chip(t("hw.os"), hw.windows_nome ? `${hw.windows_nome} (${hw.windows_build})` : na);
+  }
+  function renderCounts() {
+    const cont = {};
+    tweaks().forEach((i) => { cont[i.tweak.categoria] = (cont[i.tweak.categoria] || 0) + 1; });
+    $$(".count[data-count]").forEach((c) => { c.textContent = cont[c.dataset.count] ? String(cont[c.dataset.count]) : ""; });
+  }
+
+  // ============================================================ card de tweak
+  function fmtAcao(a) {
+    const rem = t("action.removeValue");
+    switch (a.tipo) {
+      case "registry": return `${a.hive}\\${a.caminho}  ->  ${a.nome}${a.valor_tipo ? " (" + a.valor_tipo + ")" : ""}${a.ausente ? "  " + rem : " = " + a.valor}`;
+      case "service": return t("action.service", { nome: a.nome, inicio: a.inicio || a.valor });
+      case "bcdedit": return a.ausente ? `bcdedit /deletevalue ${a.configuracao}` : `bcdedit /set ${a.configuracao} ${a.valor}`;
+      case "powercfg": return t("action.powercfg", { subgrupo: a.subgrupo || "-", configuracao: a.configuracao, valor: a.valor });
+      case "nic_property": return t("action.nicProperty", { chave: a.palavra_chave, valor: a.valor });
+      case "schtask": return t("action.schtask", { nome: a.nome, valor: a.valor });
+      case "tcp_interface": return `${t("action.tcpInterface")}  ->  ${a.nome}${a.ausente ? "  " + rem : " = " + a.valor}`;
+      case "device_property": return `${t("action.device")} ${a.palavra_chave}  ->  ${a.caminho}\\${a.nome}${a.ausente ? "  " + rem : " = " + a.valor}`;
+      default: return `${a.tipo}: ${JSON.stringify(a)}`;
+    }
+  }
+  function impactoClasse() { return "badge b-imp"; }
+
+  function buildCard(item) {
+    const tw = item.tweak;
+    const ativo = item.estado === "Ativo";
+    const parcial = item.estado === "Parcial";
+    const na = item.estado === "NaoAplicavel";
+
+    // --- toggle animado ---
+    const input = h("input", { type: "checkbox", "aria-label": t("card.enable", { titulo: tw.titulo }) });
+    input.checked = ativo;
+    input.disabled = na;
+    const slider = h("span", { class: "slider" + (parcial ? " partial" : "") });
+    const sw = h("label", { class: "switch", title: na ? t("card.notApplicable") : parcial ? t("card.partialHint") : "" }, input, slider);
+    input.addEventListener("change", () => toggleTweak(item, input, slider));
+
+    // --- badges ---
+    const ac = tw.anticheat_safe === true ? h("span", { class: "badge b-ac-ok", text: t("badge.acSafe") })
+      : tw.anticheat_safe === false ? h("span", { class: "badge b-ac-bad", text: t("badge.acConflict") })
+      : h("span", { class: "badge b-ac-na", text: t("badge.acNotRated") });
+    const cls = tw.classificacao
+      ? h("span", { class: "badge b-cls b-cls-" + tw.classificacao, text: CLASSE[tw.classificacao] ? t(CLASSE[tw.classificacao]) : tw.classificacao, title: tw.justificativa_classificacao || "" })
+      : null;
+    const badges = h("div", { class: "badges" },
+      h("span", { class: "badge b-" + tw.risco, text: RISCO[tw.risco] ? t(RISCO[tw.risco]) : tw.risco }),
+      cls,
+      ac,
+      tw.impacto_badge ? h("span", { class: impactoClasse(), text: tw.impacto_badge }) : null,
+      tw.requer_reinicio ? h("span", { class: "badge b-restart", text: t("badge.restart") }) : null,
+      tw.personalizado ? h("span", { class: "badge b-custom", text: t("badge.custom") }) : null);
+
+    const estadoTxt = ESTADO[item.estado] ? t(ESTADO[item.estado]) : item.estado;
+
+    const tx = (c, rot, texto) => (texto ? h("div", { class: "row-t " + c }, h("b", { text: rot }), texto) : null);
+    const m = tw.metricas || {};
+    const metricas = [[t("metric.fpsAvg"), m.fps_medio], [t("metric.fps1Low"), m.fps_1_low], [t("metric.inputLag"), m.input_lag], [t("metric.ping"), m.rede_ping], [t("metric.ramCpu"), m.ram_cpu]]
+      .filter(([, v]) => v).map(([k, v]) => h("div", { class: "metric" }, h("b", { text: k }), v));
+
+    // --- detalhe técnico ---
+    const condEls = (item.condicoes || []).map((c) =>
+      h("div", { class: "cond" }, h("span", { class: "mk " + (c.confere ? "ok" : "no"), text: c.confere ? "✓" : "✗" }),
+        h("div", null, c.descricao, h("div", { class: "val mono", text: t("tech.currentTarget", { atual: c.atual, alvo: c.esperado }) }))));
+    const alvos = (tw.aplicar || []).map((a) => h("code", { class: "cmdline", text: fmtAcao(a) }));
+    const reversao = (tw.reverter || []).length
+      ? tw.reverter.map((a) => h("code", { class: "cmdline", text: fmtAcao(a) }))
+      : [h("div", { class: "muted", text: t("tech.revertUsesBackup") })];
+    const tech = h("details", { class: "tech" },
+      h("summary", { text: t("tech.summary") }),
+      h("div", { class: "tech-body" },
+        h("div", null, h("h4", { text: t("tech.currentValue") }), condEls.length ? condEls : h("div", { class: "muted", text: t("tech.noReadings") })),
+        h("div", null, h("h4", { text: t("tech.targetValue") }), alvos),
+        h("div", null, h("h4", { text: t("tech.onRevert") }), reversao),
+        h("div", { class: "muted mono", text: t("tech.idLine", { id: tw.id, categoria: tw.categoria }) + (tw.build_minimo ? t("tech.minBuild", { build: tw.build_minimo }) : "") })));
+
+    const card = h("div", { class: "card" + (ativo ? " on" : ""), dataset: { id: tw.id } },
+      h("div", { class: "card-head" }, h("h3", { text: tw.titulo }), sw),
+      badges,
+      h("div", { class: "state " + item.estado.toLowerCase(), text: estadoTxt }),
+      h("div", { class: "tx" },
+        tx("faz", t("card.whatItDoes"), tw.o_que_faz),
+        tx("nao", t("card.whatItDoesNot"), tw.o_que_nao_faz),
+        tx("ganho", t("card.potentialGain"), tw.ganho_real),
+        tx("classe", t("card.classification"), tw.justificativa_classificacao),
+        tx("quando", t("card.whenToUse"), tw.quando_usar)),
+      metricas.length ? h("div", { class: "metrics" }, metricas) : null,
+      tech);
+    return card;
+  }
+
+  async function toggleTweak(item, input, slider) {
+    const tw = item.tweak;
+    const quer = input.checked;
+    input.disabled = true;
+    slider.classList.add("busy");
+    log("info", t(quer ? "tweak.applying" : "tweak.reverting", { titulo: tw.titulo, id: tw.id }));
+    try {
+      // Pré-checagem: avisos calculados pelo backend (anti-cheat detectado, notebook, ajuste que reduz segurança).
+      const avisos = Array.isArray(item.avisos) ? item.avisos : [];
+      if (quer && (tw.risco === "avancado" || avisos.length)) {
+        const partes = [];
+        if (tw.risco === "avancado") partes.push(t("tweak.advancedWarn", { titulo: tw.titulo, nao: tw.o_que_nao_faz || "" }));
+        else partes.push(t("tweak.beforeApply", { titulo: tw.titulo }));
+        avisos.forEach((a) => partes.push("• " + a));
+        partes.push(t("tweak.backupNote"));
+        const ok = await confirmar(tw.risco === "avancado" ? t("tweak.advancedTitle") : t("tweak.confirmTitle"), partes.join("\n\n"), t("tweak.applyAnyway"));
+        if (!ok) { input.checked = !quer; log("warn", t("tweak.cancelled", { titulo: tw.titulo })); return; }
+      }
+      const r = await call(quer ? "aplicar" : "reverter", { id: tw.id });
+      (r.detalhes || []).forEach((d) => log("info", "  " + d));
+      if (r.ok) {
+        log("ok", t(quer ? "tweak.appliedLog" : "tweak.revertedLog", { titulo: tw.titulo, estado: ESTADO[r.estado] ? t(ESTADO[r.estado]) : r.estado }));
+        toast(t(quer ? "tweak.appliedToast" : "tweak.revertedToast", { titulo: tw.titulo }), "ok");
+        if (r.requer_reinicio) { toast(t("tweak.restartToast"), "warn", tw.titulo); log("warn", t("tweak.restartLog", { titulo: tw.titulo })); }
+      } else {
+        const msg = (r.erros || []).join("; ") || t("tweak.unknownFailure");
+        log("err", t("tweak.failLog", { titulo: tw.titulo, msg }));
+        toast(t("tweak.failToast", { titulo: tw.titulo }), "err", msg);
+      }
+    } catch (e) {
+      log("err", t("tweak.errLog", { titulo: tw.titulo, msg: e.message }));
+      toast(t("common.errorPrefix", { msg: e.message }), "err");
+    } finally {
+      // Sempre re-sincroniza com o estado real do Windows (Verify-on-Load), nunca confia no clique.
+      try { await loadState(); } catch (e) { log("err", t("tweak.rereadFail", { msg: e.message })); }
+      const novo = findItem(tw.id);
+      const antigo = $(`.card[data-id="${CSS.escape(tw.id)}"]`);
+      if (novo && antigo) antigo.replaceWith(buildCard(novo));
+    }
+  }
+
+  // ============================================================ views de categoria
+  function renderCategory(viewKey) {
+    const c = $("#content");
+    clear(c);
+    c.appendChild(h("div", { class: "view-head" }, h("h2", { text: vTitle(viewKey) }), h("p", { text: vDesc(viewKey) })));
+    if (S.state.modo_seguro_anticheat && S.state.ocultos_anticheat > 0)
+      c.appendChild(h("div", { class: "banner info", text: t("cat.acHidden", { n: S.state.ocultos_anticheat }) }));
+
+    if (len(S.state.anticheats_detectados))
+      c.appendChild(h("div", { class: "banner info", text: t("cat.acDetected", { lista: S.state.anticheats_detectados.join(", ") }) }));
+
+    const lista = tweaks().filter((i) => i.tweak.categoria === VIEWS[viewKey].cat);
+    const filtros = h("div", { class: "filters" });
+    [["todos", "filter.all"], ["seguro", "risk.seguro"], ["moderado", "risk.moderado"], ["avancado", "risk.avancado"]].forEach(([k, rot]) =>
+      filtros.appendChild(h("button", { class: "chip" + (S.riskFilter === k ? " on" : ""), type: "button", onclick: () => { S.riskFilter = k; renderCategory(viewKey); } }, t(rot))));
+    filtros.appendChild(h("button", { class: "chip" + (S.onlyActive ? " on" : ""), type: "button", onclick: () => { S.onlyActive = !S.onlyActive; renderCategory(viewKey); } }, t("filter.onlyActive")));
+    filtros.appendChild(h("span", { class: "muted", text: t("cat.compatibleCount", { n: lista.length }) }));
+    c.appendChild(filtros);
+
+    // Filtro por classificação (ganho comprovado / marginal / placebo / risco de segurança), com contagem da categoria.
+    const porClasse = h("div", { class: "filters", role: "group", "aria-label": t("filter.byClassification") });
+    porClasse.appendChild(h("span", { class: "muted", text: t("filter.classificationLabel") }));
+    [["todas", "filter.allF"], ...Object.entries(CLASSE)].forEach(([k, rot]) => {
+      const n = k === "todas" ? lista.length : lista.filter((i) => i.tweak.classificacao === k).length;
+      porClasse.appendChild(h("button", { class: "chip chip-cls" + (k !== "todas" ? " b-cls-" + k : "") + (S.classFilter === k ? " on" : ""), type: "button",
+        onclick: () => { S.classFilter = k; renderCategory(viewKey); } }, `${t(rot)} (${n})`));
+    });
+    c.appendChild(porClasse);
+
+    const f = lista.filter((i) => (S.riskFilter === "todos" || i.tweak.risco === S.riskFilter)
+      && (S.classFilter === "todas" || i.tweak.classificacao === S.classFilter)
+      && (!S.onlyActive || i.estado === "Ativo"));
+    if (!f.length) { c.appendChild(h("div", { class: "empty", text: t("cat.empty") })); return; }
+    const grid = h("div", { class: "grid cols-2" });
+    f.forEach((i) => grid.appendChild(buildCard(i)));
+    c.appendChild(grid);
+  }
+
+  // ============================================================ dashboard
+  async function renderDashboard() {
+    const c = $("#content");
+    clear(c);
+    c.appendChild(h("div", { class: "view-head" }, h("h2", { text: vTitle("dashboard") }), h("p", { text: vDesc("dashboard") })));
+    const s = S.state;
+    const ativos = tweaks().filter((i) => i.estado === "Ativo").length;
+    c.appendChild(h("div", { class: "grid stats" },
+      stat(tweaks().length, t("dash.statCompatible")), stat(ativos, t("dash.statActive")),
+      stat(s.ocultos_hardware, t("dash.statHiddenHw")), stat(s.ocultos_anticheat, t("dash.statHiddenAc")),
+      stat(s.backup_entradas, t("dash.statBackup"))));
+    if (s.modo_seguro_anticheat)
+      c.appendChild(h("div", { class: "banner info", style: "margin-top:14px", text: t("dash.acOn") }));
+    else
+      c.appendChild(h("div", { class: "banner warn", style: "margin-top:14px", text: t("dash.acOff") }));
+
+    const secA = h("div", { class: "section" }, h("h3", { text: t("dash.honestTitle") }), h("div", { class: "loading", text: t("dash.analyzing") }));
+    c.appendChild(secA);
+    const secP = h("div", { class: "section" }, h("h3", { text: t("dash.profilesTitle") }), h("div", { class: "loading", text: t("common.loading") }));
+    c.appendChild(secP);
+    c.appendChild(h("div", { class: "section" }, h("h3", { text: t("dash.revertAllTitle") }),
+      h("div", { class: "panel" },
+        h("p", { class: "muted", text: t("dash.revertAllDesc") }),
+        h("div", { class: "toolbar" }, h("button", { class: "btn danger", type: "button", onclick: restaurarFabrica }, t("dash.revertAllBtn"))),
+        h("div", { class: "muted mono", text: s.backup_caminho ? t("dash.backupPath", { caminho: s.backup_caminho }) : "" }))));
+
+    const viewAtual = S.view;
+    try {
+      const d = await call("dashboard");
+      if (S.view !== viewAtual) return;
+      secA.replaceChildren(h("h3", { text: t("dash.honestTitle") }), ...d.achados.map(buildAchado));
+    } catch (e) { secA.replaceChildren(h("h3", { text: t("dash.honestTitle") }), h("div", { class: "banner bad", text: t("dash.analysisFail", { msg: e.message }) })); log("err", t("dash.logErr", { msg: e.message })); }
+    try {
+      const ps = await call("perfisListar");
+      if (S.view !== viewAtual) return;
+      secP.replaceChildren(h("h3", { text: t("dash.profilesTitle") }), h("div", { class: "grid cols-2" }, ...ps.map(buildPerfil)));
+    } catch (e) { secP.replaceChildren(h("h3", { text: t("dash.profilesTitle") }), h("div", { class: "banner bad", text: t("dash.profilesFail", { msg: e.message }) })); }
+  }
+  const stat = (v, l) => h("div", { class: "stat" }, h("div", { class: "v", text: String(v) }), h("div", { class: "l", text: l }));
+
+  function buildAchado(a) {
+    const links = [];
+    if (a.categoria && VIEWS[a.categoria]) links.push(h("button", { class: "btn small", type: "button", onclick: () => navigate(a.categoria) }, t("dash.open", { secao: vTitle(a.categoria) })));
+    (a.tweakIds || []).forEach((id) => {
+      const it = findItem(id);
+      if (it) links.push(h("button", { class: "btn small ghost", type: "button", onclick: () => goToTweak(id) }, it.tweak.titulo));
+    });
+    return h("div", { class: "achado " + a.nivel },
+      h("span", { class: "dot" }),
+      h("div", { class: "grow" }, h("h4", { text: a.titulo }), h("p", { text: a.detalhe }), a.ganho ? h("div", { class: "gain", text: t("dash.expectedGain", { ganho: a.ganho }) }) : null,
+        links.length ? h("div", { class: "links" }, links) : null));
+  }
+
+  function buildPerfil(p) {
+    const qtd = len(p.aplicar);
+    return h("div", { class: "panel" },
+      h("h3", { text: p.nome }), h("p", { class: "muted", text: p.descricao }),
+      h("div", { class: "badges", style: "margin:8px 0" },
+        h("span", { class: "badge b-info", text: p.reverter_tudo ? t("profile.revertsAll") : t("profile.count", { n: qtd }) }),
+        p.modo_seguro_anticheat ? h("span", { class: "badge b-ac-ok", text: t("badge.acSafe") }) : h("span", { class: "badge b-ac-bad", text: t("profile.mayConflict") })),
+      h("button", { class: "btn primary", type: "button", onclick: (ev) => aplicarPerfil(p, ev.currentTarget) }, t("profile.apply")));
+  }
+
+  async function aplicarPerfil(p, btn) {
+    const ok = await confirmar(t("profile.confirmTitle", { nome: p.nome }), t("profile.confirmText", { descricao: p.descricao }), t("profile.applyConfirm"));
+    if (!ok) return;
+    btn.disabled = true;
+    log("info", t("profile.applyingLog", { nome: p.nome }));
+    try {
+      const r = await call("perfilAplicar", { perfil: p.chave });
+      (r.detalhes || []).forEach((d) => log("info", "  " + d));
+      (r.erros || []).forEach((d) => log("err", "  " + d));
+      const cnt = { a: len(r.aplicados), r: len(r.revertidos), i: len(r.ignorados) };
+      log(r.ok ? "ok" : "warn", t("profile.summaryLog", { nome: p.nome, ...cnt }));
+      toast(t(r.ok ? "profile.appliedToast" : "profile.appliedErrToast", { nome: p.nome }), r.ok ? "ok" : "warn", t("profile.toastSub", cnt));
+      if (r.requer_reinicio) toast(t("tweak.restartToast"), "warn");
+    } catch (e) { log("err", t("profile.errLog", { nome: p.nome, msg: e.message })); toast(e.message, "err"); }
+    btn.disabled = false;
+    await loadState().catch(() => {});
+    if (S.view === "dashboard") renderDashboard();
+  }
+
+  async function restaurarFabrica() {
+    const ok = await confirmar(t("factory.confirmTitle"), t("factory.confirmText"), t("factory.confirmBtn"));
+    if (!ok) return;
+    log("info", t("factory.logStart"));
+    try {
+      const r = await call("restaurarFabrica");
+      (r.detalhes || []).forEach((d) => log("info", "  " + d));
+      (r.erros || []).forEach((d) => log("err", "  " + d));
+      log(r.ok ? "ok" : "warn", t("factory.logDone", { n: r.restaurados }));
+      toast(r.ok ? t("factory.toastOk", { n: r.restaurados }) : t("factory.toastErr"), r.ok ? "ok" : "warn");
+    } catch (e) { log("err", e.message); toast(e.message, "err"); }
+    await loadState().catch(() => {});
+    renderView();
+  }
+
+  // ============================================================ game booster
+  async function renderBooster() {
+    const c = $("#content");
+    clear(c);
+    c.appendChild(h("div", { class: "view-head" }, h("h2", { text: vTitle("booster") }), h("p", { text: vDesc("booster") })));
+    c.appendChild(h("div", { class: "panel" },
+      h("h3", { text: t("booster.transparency") }),
+      h("div", { class: "tx" },
+        h("div", { class: "row-t faz" }, h("b", { text: t("card.whatItDoes") }), t("booster.does")),
+        h("div", { class: "row-t nao" }, h("b", { text: t("card.whatItDoesNot") }), t("booster.doesNot")),
+        h("div", { class: "row-t quando" }, h("b", { text: t("card.whenToUse") }), t("booster.when")))));
+
+    const status = h("div", { class: "panel", style: "margin-top:14px" }, h("div", { class: "loading", text: t("booster.readingStatus") }));
+    const jogos = h("div", { class: "panel", style: "margin-top:14px" }, h("div", { class: "loading", text: t("booster.loadingList") }));
+    c.appendChild(status); c.appendChild(jogos);
+
+    const pintarJogos = (lista) => {
+      const inp = h("input", { type: "text", placeholder: t("booster.exePlaceholder"), "aria-label": t("booster.exeAria"), spellcheck: "false" });
+      const add = async () => {
+        const exe = inp.value.trim();
+        if (!exe) return;
+        try { const l = await call("boosterAdicionarJogo", { exe }); log("ok", t("booster.gameAdded", { exe })); pintarJogos(l); } catch (e) { toast(e.message, "err"); }
+      };
+      inp.addEventListener("keydown", (e) => { if (e.key === "Enter") add(); });
+      jogos.replaceChildren(h("h3", { text: t("booster.listTitle") }),
+        ...lista.map((exe) => h("div", { class: "list-row" }, h("code", { text: exe }), h("span", { class: "grow" }),
+          h("button", { class: "btn small ghost", type: "button", onclick: async () => { try { const l = await call("boosterRemoverJogo", { exe }); log("info", t("booster.gameRemoved", { exe })); pintarJogos(l); } catch (e) { toast(e.message, "err"); } } }, t("common.remove")))),
+        h("div", { class: "toolbar" }, inp, h("button", { class: "btn", type: "button", onclick: add }, t("common.add"))));
+    };
+
+    const pintarStatus = (st) => {
+      const jogosAtivos = st.jogos || [];
+      status.replaceChildren(
+        h("h3", { text: t("booster.session") }),
+        h("div", { class: "badges" },
+          h("span", { class: "badge " + (st.ativa ? "b-seguro" : "b-info"), text: st.ativa ? t("booster.sessionActive") : t("booster.sessionEnded") }),
+          st.ativa ? h("span", { class: "badge " + (st.tocaProcessoDoJogo ? "b-moderado" : "b-ac-ok"), text: st.tocaProcessoDoJogo ? t("booster.touchesGame") : t("booster.acSafeNoTouch") }) : null),
+        h("div", { class: "toolbar" },
+          st.ativa
+            ? h("button", { class: "btn danger", type: "button", onclick: encerrar }, t("booster.endBtn"))
+            : h("button", { class: "btn primary", type: "button", onclick: iniciar }, t("booster.startBtn"))),
+        st.topologiaDescricao ? h("p", { class: "muted", text: t("booster.topology", { desc: st.topologiaDescricao }) }) : null,
+        st.ativa ? h("p", { text: t("booster.counts", { jogos: jogosAtivos.length, apps: st.appsIsoladosNoFundo || 0 }) }) : null,
+        ...jogosAtivos.map((j) => h("div", { class: "list-row" }, h("code", { text: `${j.processo} (PID ${j.pid})` }), h("span", { class: "grow muted", text: t("booster.originalPriority", { prio: j.prioridadeOriginal }) }),
+          h("span", { class: "badge " + (j.prioridadeAplicada ? "b-seguro" : "b-info"), text: j.prioridadeAplicada ? t("booster.highApplied") : t("booster.priorityIntact") }))),
+        (st.eventos || []).length ? h("pre", { class: "out", text: st.eventos.join("\n") }) : null);
+    };
+
+    const atualizar = async () => {
+      try { const st = await call("boosterSessaoStatus"); if (S.view === "booster") pintarStatus(st); return st; } catch (e) { status.replaceChildren(h("div", { class: "banner bad", text: e.message })); return null; }
+    };
+    const iniciar = async () => {
+      try {
+        const st = await call("boosterSessaoIniciar");
+        log("ok", t("booster.logStarted") + (st.tocaProcessoDoJogo ? "" : t("booster.logSafeSuffix")));
+        toast(t("booster.toastActive"), "ok"); pintarStatus(st); poll();
+      } catch (e) { toast(e.message, "err"); log("err", t("booster.logErr", { msg: e.message })); }
+    };
+    const encerrar = async () => {
+      try { const st = await call("boosterSessaoEncerrar"); log("ok", t("booster.logEnded")); toast(t("booster.toastEnded"), "ok"); pintarStatus(st); stopPoll(); } catch (e) { toast(e.message, "err"); }
+    };
+    const poll = () => { stopPoll(); S.timer = setInterval(async () => { if (S.view !== "booster") { stopPoll(); return; } await atualizar(); }, 2000); };
+
+    try { pintarJogos(await call("boosterJogos")); } catch (e) { jogos.replaceChildren(h("div", { class: "banner bad", text: e.message })); }
+    const st = await atualizar();
+    if (st && st.ativa) poll();
+  }
+  function stopPoll() { if (S.timer) { clearInterval(S.timer); S.timer = null; } }
+
+  // ============================================================ diagnóstico / limpeza
+  async function renderDiag() {
+    const c = $("#content");
+    clear(c);
+    c.appendChild(h("div", { class: "view-head" }, h("h2", { text: vTitle("diag") }), h("p", { text: vDesc("diag") })));
+
+    const secEstado = h("div", { class: "panel" }, h("h3", { text: t("diag.stateTitle") }), h("div", { class: "loading", text: t("diag.reading") }));
+    const secTimer = h("div", { class: "panel" });
+    const secMem = h("div", { class: "panel" });
+    const secCache = h("div", { class: "panel" });
+    const secNet = h("div", { class: "panel" });
+    const grid = h("div", { class: "grid cols-2" }, secTimer, secMem);
+    c.appendChild(grid);
+    [secCache, secNet, secEstado].forEach((s) => { s.style.marginTop = "14px"; c.appendChild(s); });
+
+    // ---- timer ----
+    const pintarTimer = async () => {
+      secTimer.replaceChildren(h("h3", { text: t("diag.timerTitle") }), h("div", { class: "loading", text: t("diag.reading") }));
+      try {
+        const tm = await call("diagTimer");
+        secTimer.replaceChildren(h("h3", { text: t("diag.timerTitle") }),
+          tm.indisponivel ? h("p", { class: "muted", text: t("diag.timerUnavailable") })
+            : h("div", null, h("div", { class: "stat" }, h("div", { class: "v", text: num(tm.atualMs, 3) + " ms" }), h("div", { class: "l", text: t("diag.timerLine", { melhor: num(tm.melhorMs, 3), padrao: num(tm.padraoMs, 3) }) }))),
+          h("p", { class: "muted", style: "margin-top:8px", text: t("diag.timerNote") }),
+          h("div", { class: "toolbar" }, h("button", { class: "btn small", type: "button", onclick: pintarTimer }, t("common.refresh"))));
+      } catch (e) { secTimer.replaceChildren(h("div", { class: "banner bad", text: e.message })); }
+    };
+
+    // ---- memória ----
+    const pintarMem = async () => {
+      secMem.replaceChildren(h("h3", { text: t("diag.memTitle") }), h("div", { class: "loading", text: t("diag.reading") }));
+      try {
+        const m = await call("diagMemoria");
+        if (m.indisponivel) { secMem.replaceChildren(h("h3", { text: t("diag.memTitle") }), h("p", { class: "muted", text: t("diag.memUnavailable") })); return; }
+        const pc = (x) => Math.max(0, Math.min(100, (x / m.totalMb) * 100)).toFixed(1) + "%";
+        secMem.replaceChildren(h("h3", { text: t("diag.memTitle") }),
+          h("div", { class: "bar", role: "img", "aria-label": t("diag.memBarAria") },
+            h("i", { class: "a", style: "width:" + pc(m.ativaMb) }), h("i", { class: "s", style: "width:" + pc(m.standbyMb) }), h("i", { class: "m", style: "width:" + pc(m.modificadaMb) }), h("i", { class: "l", style: "width:" + pc(m.livreMb) })),
+          h("div", { class: "legend" },
+            h("span", { class: "a" }, h("em", { text: t("diag.legendActive", { v: fmtMb(m.ativaMb) }) })), h("span", { class: "s" }, h("em", { text: t("diag.legendStandby", { v: fmtMb(m.standbyMb), p: num(m.standbyPercentual) }) })),
+            h("span", { class: "m" }, h("em", { text: t("diag.legendModified", { v: fmtMb(m.modificadaMb) }) })), h("span", { class: "l" }, h("em", { text: t("diag.legendFree", { v: fmtMb(m.livreMb) }) }))),
+          h("p", { class: "muted", style: "margin-top:8px", text: t("diag.memNote") }),
+          h("div", { class: "toolbar" },
+            h("button", { class: "btn primary", type: "button", onclick: async (ev) => {
+              ev.currentTarget.disabled = true;
+              try {
+                const r = await call("diagLimparStandby");
+                log(r.ok ? "ok" : "err", t("diag.standbyLog", { msg: r.mensagem, antes: fmtMb(r.standbyAntesMb), depois: fmtMb(r.standbyDepoisMb), lib: fmtMb(r.liberadoMb) }));
+                toast(r.ok ? t("diag.standbyToastOk", { lib: fmtMb(r.liberadoMb) }) : r.mensagem, r.ok ? "ok" : "err");
+              } catch (e) { toast(e.message, "err"); }
+              pintarMem();
+            } }, t("diag.clearStandby")),
+            h("button", { class: "btn small", type: "button", onclick: pintarMem }, t("common.refresh"))));
+      } catch (e) { secMem.replaceChildren(h("div", { class: "banner bad", text: e.message })); }
+    };
+
+    // ---- caches ----
+    const pintarCache = async () => {
+      secCache.replaceChildren(h("h3", { text: t("diag.cacheTitle") }), h("div", { class: "loading", text: t("diag.measuring") }));
+      try {
+        const lista = await call("diagMedirCaches");
+        const checks = new Map();
+        const linhas = lista.map((m) => {
+          const cb = h("input", { type: "checkbox", "aria-label": m.nome }); cb.checked = m.existe && m.mb > 0 && m.marcadoPadrao !== false; cb.disabled = !m.existe;
+          checks.set(m.id, cb);
+          return h("div", { class: "list-row" }, cb, h("div", { class: "grow" }, h("strong", { text: m.nome }), h("div", { class: "muted mono", text: m.caminho }), m.aviso ? h("div", { class: "muted", text: m.aviso }) : null),
+            h("div", null, m.existe ? t("diag.cacheSize", { v: fmtMb(m.mb), n: m.arquivos }) : t("diag.cacheMissing")));
+        });
+        const total = lista.reduce((a, m) => a + (m.existe ? m.mb : 0), 0);
+        secCache.replaceChildren(h("h3", { text: t("diag.cacheTitle") }), ...linhas,
+          h("p", { class: "muted", style: "margin-top:8px", text: t("diag.cacheTotal", { total: fmtMb(total) }) }),
+          h("div", { class: "toolbar" },
+            h("button", { class: "btn primary", type: "button", onclick: async (ev) => {
+              const btn = ev.currentTarget; // currentTarget vira null após qualquer await
+              const ids = [...checks].filter(([, cb]) => cb.checked).map(([id]) => id);
+              if (!ids.length) { toast(t("diag.cacheSelectOne"), "warn"); return; }
+              if (!(await confirmar(t("diag.cacheConfirmTitle"), t("diag.cacheConfirmText"), t("diag.cacheConfirmBtn")))) return;
+              btn.disabled = true;
+              try {
+                const r = await call("diagLimparCaches", { ids });
+                (r.falhas || []).forEach((f) => log("warn", "  " + f));
+                log("ok", t("diag.cacheLog", { mb: num(r.liberadoMb, 1), rem: r.arquivosRemovidos, uso: r.arquivosEmUso }));
+                const partes = [t("diag.cacheRemoved", { n: r.arquivosRemovidos })];
+                if (r.arquivosEmUso) partes.push(t("diag.cacheSkipped", { n: r.arquivosEmUso }));
+                if ((r.falhas || []).length) partes.push(t("diag.cacheWarnings", { n: r.falhas.length, primeira: r.falhas[0] }));
+                toast(t("diag.cacheFreed", { v: fmtMb(r.liberadoMb) }), (r.falhas || []).length ? "warn" : "ok", partes.join(" | "));
+              } catch (e) { toast(e.message, "err"); }
+              btn.disabled = false;
+              pintarCache();
+            } }, t("diag.cacheClearSelected")),
+            h("button", { class: "btn small", type: "button", onclick: pintarCache }, t("diag.cacheRemeasure"))));
+      } catch (e) { secCache.replaceChildren(h("div", { class: "banner bad", text: e.message })); }
+    };
+
+    // ---- rede ----
+    const amostras = h("input", { type: "number", min: "3", max: "50", value: "10", style: "width:80px", "aria-label": t("diag.samplesAria") });
+    const saidaNet = h("div");
+    const testar = async (ev) => {
+      ev.currentTarget.disabled = true;
+      const btn = ev.currentTarget;
+      clear(saidaNet); saidaNet.appendChild(h("div", { class: "loading", text: t("diag.netMeasuring") }));
+      try {
+        const n = Math.max(3, Math.min(50, parseInt(amostras.value, 10) || 10));
+        const r = await call("diagTestarRede", { amostras: n });
+        log("ok", t("diag.netLog") + r.map((x) => `${x.nome} ${x.mediaMs == null ? t("diag.netNoReply") : num(x.mediaMs, 1) + " ms"}`).join(" | "));
+        const tab = h("table", { class: "t" },
+          h("thead", null, h("tr", null, ["diag.thServer", "diag.thMethod", "diag.thAvg", "diag.thMinMax", "diag.thJitter", "diag.thLoss"].map((x) => h("th", { text: t(x) })))),
+          h("tbody", null, r.map((x) => h("tr", null,
+            h("td", null, x.nome, h("div", { class: "muted mono", text: x.host })), h("td", { text: x.metodo }),
+            h("td", { text: x.mediaMs == null ? "-" : num(x.mediaMs, 1) + " ms" }),
+            h("td", { text: x.minMs == null ? "-" : `${num(x.minMs, 1)} / ${num(x.maxMs, 1)} ms` }),
+            h("td", { text: x.jitterMs == null ? "-" : num(x.jitterMs, 1) + " ms" }),
+            h("td", { class: x.perdaPercentual > 0 ? "lvl-atencao" : "", text: num(x.perdaPercentual, 1) + "%" })))));
+        clear(saidaNet); saidaNet.appendChild(tab);
+      } catch (e) { clear(saidaNet); saidaNet.appendChild(h("div", { class: "banner bad", text: e.message })); }
+      btn.disabled = false;
+    };
+    secNet.replaceChildren(h("h3", { text: t("diag.netTitle") }),
+      h("p", { class: "muted", text: t("diag.netNote") }),
+      h("div", { class: "toolbar" }, h("label", { text: t("diag.samples") }), amostras, h("button", { class: "btn primary", type: "button", onclick: testar }, t("diag.netTest"))), saidaNet);
+
+    pintarTimer(); pintarMem(); pintarCache();
+    try {
+      const itens = await call("diagnosticos");
+      secEstado.replaceChildren(h("h3", { text: t("diag.stateTitle") }), ...itens.map((d) =>
+        h("div", { class: "list-row" }, h("div", { class: "grow" }, h("strong", { text: d.titulo }), h("div", { class: "lvl-" + d.nivel, text: d.valor }), h("div", { class: "muted", text: d.explicacao })))));
+    } catch (e) { secEstado.replaceChildren(h("div", { class: "banner bad", text: e.message })); }
+  }
+
+  // ============================================================ extrator / snapshot
+  function renderExtrator() {
+    const c = $("#content");
+    clear(c);
+    c.appendChild(h("div", { class: "view-head" }, h("h2", { text: vTitle("extrator") }), h("p", { text: vDesc("extrator") })));
+    c.appendChild(h("div", { class: "panel" },
+      h("h3", { text: t("ext.howTitle") }),
+      h("ol", { class: "muted", style: "margin:0;padding-left:20px" },
+        h("li", { text: t("ext.step1") }),
+        h("li", { text: t("ext.step2") }),
+        h("li", { text: t("ext.step3") }),
+        h("li", { text: t("ext.step4") })),
+      h("div", { class: "toolbar" })));
+    const info = h("p", { class: "muted" });
+    const saida = h("div", { style: "margin-top:14px" });
+    const bar = $(".toolbar", c);
+    const btnSnap = h("button", { class: "btn primary", type: "button" }, t("ext.capture"));
+    const btnDiff = h("button", { class: "btn", type: "button" }, t("ext.compare"));
+    bar.append(btnSnap, btnDiff);
+    c.appendChild(info); c.appendChild(saida);
+
+    btnSnap.addEventListener("click", async () => {
+      btnSnap.disabled = true; info.textContent = t("ext.capturing");
+      try {
+        const r = await call("snapshotIniciar");
+        info.textContent = t("ext.captured", { valores: r.valores, raizes: r.raizes, bcd: r.bcd }) + (r.ignoradas ? " " + t("ext.skippedKeys", { n: r.ignoradas }) : "") + " " + t("ext.runTool");
+        log("ok", t("ext.logSnap", { valores: r.valores, bcd: r.bcd }));
+        toast(t("ext.toastCaptured"), "ok");
+      } catch (e) { info.textContent = e.message; toast(e.message, "err"); }
+      btnSnap.disabled = false;
+    });
+
+    btnDiff.addEventListener("click", async () => {
+      btnDiff.disabled = true; clear(saida); info.textContent = t("ext.comparing");
+      try {
+        const r = await call("snapshotDiff");
+        if (!r.ok) { info.textContent = r.erro; toast(r.erro, "warn"); btnDiff.disabled = false; return; }
+        info.textContent = t("ext.diffSummary", { bruto: r.total_bruto, ruido: r.ruido_descartado, validas: r.validas.length, placebos: r.placebos.length, info: r.informativas.length }) + (r.ignoradas ? " " + t("ext.skippedKeys", { n: r.ignoradas }) : "");
+        log("ok", t("ext.logDiff", { validas: r.validas.length, placebos: r.placebos.length, info: r.informativas.length, ruido: r.ruido_descartado }));
+        pintarDiff(saida, r);
+      } catch (e) { info.textContent = e.message; toast(e.message, "err"); }
+      btnDiff.disabled = false;
+    });
+  }
+
+  function pintarDiff(box, r) {
+    const checks = new Map();
+    const linha = (m, selecionavel) => {
+      let cb = null;
+      if (selecionavel) { cb = h("input", { type: "checkbox", "aria-label": m.nome }); cb.checked = true; checks.set(m.chave, cb); }
+      return h("div", { class: "list-row" }, cb, h("div", { class: "grow" },
+        h("strong", { text: `[${m.tipo}] ${m.nome}` }), h("div", { class: "muted mono", text: m.local }),
+        h("div", { class: "mono", text: `${m.antes ?? t("ext.nonexistent")}  ->  ${m.depois ?? t("ext.removed")}` }),
+        m.motivo ? h("div", { class: "muted", text: m.motivo }) : null),
+        m.classe === "placebo" ? h("span", { class: "badge b-placebo", text: t("ext.placeboBadge") }) : null);
+    };
+    const sec = (titulo, lista, selecionavel, vazio) => h("div", { class: "panel", style: "margin-bottom:14px" }, h("h3", { text: `${titulo} (${lista.length})` }),
+      lista.length ? lista.map((m) => linha(m, selecionavel)) : h("div", { class: "muted", text: vazio }));
+    clear(box);
+    box.appendChild(sec(t("ext.secValid"), r.validas, true, t("ext.noneValid")));
+    box.appendChild(sec(t("ext.secPlacebo"), r.placebos, false, t("ext.nonePlacebo")));
+    if (r.informativas.length) box.appendChild(sec(t("ext.secInfo"), r.informativas, false, ""));
+    if (r.validas.length) {
+      const saida = h("pre", { class: "out", hidden: true });
+      box.appendChild(h("div", { class: "toolbar" },
+        h("button", { class: "btn primary", type: "button", onclick: async (ev) => {
+          const chaves = [...checks].filter(([, cb]) => cb.checked).map(([k]) => k);
+          if (!chaves.length) { toast(t("ext.selectOne"), "warn"); return; }
+          const btnExp = ev.currentTarget;
+          btnExp.disabled = true;
+          try {
+            const e = await call("snapshotExportar", { chaves });
+            if (!e.ok) { toast(e.erro, "err"); log("err", t("ext.exportErr", { msg: e.erro })); }
+            else {
+              saida.hidden = false; saida.textContent = t("ext.exportOut", { caminho: e.caminho, add: e.adicionados, ja: e.ja_existentes, ids: (e.ids || []).join(", "), aviso: e.aviso });
+              log("ok", t("ext.exportLog", { n: e.adicionados, caminho: e.caminho })); toast(t("ext.exportToast", { n: e.adicionados, aviso: e.aviso }), "ok");
+            }
+          } catch (x) { toast(x.message, "err"); }
+          btnExp.disabled = false;
+        } }, t("ext.exportBtn"))), saida);
+    }
+  }
+
+  // ============================================================ navegação
+  function navigate(view) {
+    if (!VIEWS[view]) return;
+    stopPoll();
+    S.view = view;
+    $$(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+    renderView();
+    $("#content").scrollTop = 0;
+  }
+  function renderView() {
+    const v = S.view;
+    if (!S.state) return;
+    if (v === "dashboard") renderDashboard();
+    else if (VIEWS[v].cat) renderCategory(v);
+    else if (v === "booster") renderBooster();
+    else if (v === "diag") renderDiag();
+    else if (v === "extrator") renderExtrator();
+  }
+  function goToTweak(id) {
+    const it = findItem(id);
+    if (!it) { toast(t("nav.tweakUnavailable"), "warn"); return; }
+    S.riskFilter = "todos"; S.onlyActive = false;
+    const view = Object.keys(VIEWS).find((k) => VIEWS[k].cat === it.tweak.categoria);
+    navigate(view);
+    requestAnimationFrame(() => {
+      const card = $(`.card[data-id="${CSS.escape(id)}"]`);
+      if (card) { card.scrollIntoView({ block: "center" }); card.classList.add("flash"); const d = $("details", card); if (d) d.open = true; setTimeout(() => card.classList.remove("flash"), 1800); }
+    });
+  }
+
+  // ============================================================ busca global (Ctrl+K)
+  const palette = { sel: 0, itens: [] };
+  function abrirPalette() {
+    $("#palette").hidden = false;
+    const inp = $("#palette-input");
+    inp.value = ""; inp.focus();
+    filtrarPalette("");
+  }
+  function fecharPalette() { $("#palette").hidden = true; }
+  function filtrarPalette(q) {
+    const termos = norm(q).split(/\s+/).filter(Boolean);
+    const base = [
+      ...Object.keys(VIEWS).map((k) => ({ rot: vTitle(k), sub: t("palette.section"), texto: norm(vTitle(k) + " " + vDesc(k)), run: () => navigate(k) })),
+      { rot: t("header.restorePoint"), sub: t("palette.action"), texto: norm(t("header.restorePoint") + " " + t("palette.kwRestore")), run: criarRestauracao },
+      { rot: t("palette.toggleLog"), sub: t("palette.action"), texto: norm(t("palette.toggleLog") + " " + t("palette.kwLog")), run: () => window.__toggleDrawer() },
+      ...tweaks().map((i) => ({ rot: i.tweak.titulo, sub: VIEWS[Object.keys(VIEWS).find((k) => VIEWS[k].cat === i.tweak.categoria)] ? vTitle(Object.keys(VIEWS).find((k) => VIEWS[k].cat === i.tweak.categoria)) : i.tweak.categoria,
+        texto: norm([i.tweak.titulo, i.tweak.id, i.tweak.categoria, i.tweak.o_que_faz, i.tweak.quando_usar].join(" ")), run: () => goToTweak(i.tweak.id) }))
+    ];
+    palette.itens = base.filter((b) => termos.every((tm) => b.texto.includes(tm))).slice(0, 40);
+    palette.sel = 0;
+    pintarPalette();
+  }
+  function pintarPalette() {
+    const l = clear($("#palette-list"));
+    if (!palette.itens.length) { l.appendChild(h("div", { class: "pitem muted", text: t("palette.none") })); return; }
+    palette.itens.forEach((it, i) => l.appendChild(h("div", { class: "pitem" + (i === palette.sel ? " sel" : ""), onclick: () => { fecharPalette(); it.run(); } }, it.rot, h("small", { text: it.sub }))));
+    const sel = $(".pitem.sel", l); if (sel) sel.scrollIntoView({ block: "nearest" });
+  }
+
+  // ============================================================ ações do header
+  async function criarRestauracao() {
+    const b = $("#btn-restore-point");
+    b.disabled = true;
+    log("info", t("restore.logStart"));
+    try {
+      const r = await call("criarRestauracao");
+      log(r.ok ? "ok" : "err", t("restore.logResult", { msg: r.mensagem }));
+      toast(r.ok ? t("restore.toastOk") : t("restore.toastFail"), r.ok ? "ok" : "err", r.mensagem);
+    } catch (e) { log("err", e.message); toast(e.message, "err"); }
+    b.disabled = false;
+  }
+
+  async function trocarModoSeguro(ativo) {
+    const inp = $("#ac-mode");
+    if (!ativo) {
+      const ok = await confirmar(t("ac.offTitle"), t("ac.offText"), t("ac.offConfirm"));
+      if (!ok) { inp.checked = true; return; }
+    }
+    try {
+      S.state = await call("setAntiCheat", { ativo });
+      renderHardware(); renderCounts();
+      log(ativo ? "ok" : "warn", t(ativo ? "ac.logOn" : "ac.logOff"));
+      toast(t(ativo ? "ac.toastOn" : "ac.toastOff"), ativo ? "ok" : "warn");
+      renderView();
+    } catch (e) { inp.checked = !ativo; toast(e.message, "err"); }
+  }
+
+  // ============================================================ idioma
+  /** Troca o idioma sem reiniciar: carrega o locale, avisa o Core, relê o estado (catálogo traduzido) e redesenha. */
+  async function setLang(l, inicial) {
+    const alvo = normLang(l);
+    await Promise.all([loadLocale("pt-BR"), loadLocale(alvo)]);
+    LANG = alvo;
+    try { localStorage.setItem(LANG_STORAGE, alvo); } catch { /* armazenamento indisponível: vale só nesta sessão */ }
+    const sel = $("#lang-select");
+    if (sel) sel.value = alvo;
+    applyStatic();
+    if (host) {
+      try { await call("setIdioma", { idioma: alvo }); } catch { /* host antigo sem o comando */ }
+      if (S.state) { try { await loadState(); } catch (e) { log("err", t("tweak.rereadFail", { msg: e.message })); } }
+    }
+    if (!inicial) {
+      log("info", t("lang.changed", { nome: t(LANG_NAME[alvo]) }));
+      renderView();
+    }
+  }
+
+  // ============================================================ inicialização
+  async function init() {
+    setupDrawer();
+    $$(".nav-item").forEach((b) => b.addEventListener("click", () => navigate(b.dataset.view)));
+    $("#btn-restore-point").addEventListener("click", criarRestauracao);
+    $("#ac-mode").addEventListener("change", (e) => trocarModoSeguro(e.target.checked));
+    $("#btn-search").addEventListener("click", abrirPalette);
+    $("#lang-select").addEventListener("change", (e) => setLang(e.target.value, false));
+    $("#palette").addEventListener("mousedown", (e) => { if (e.target.id === "palette") fecharPalette(); });
+    $("#palette-input").addEventListener("input", (e) => filtrarPalette(e.target.value));
+    $("#palette-input").addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown") { e.preventDefault(); palette.sel = Math.min(palette.sel + 1, palette.itens.length - 1); pintarPalette(); }
+      else if (e.key === "ArrowUp") { e.preventDefault(); palette.sel = Math.max(palette.sel - 1, 0); pintarPalette(); }
+      else if (e.key === "Enter") { const it = palette.itens[palette.sel]; if (it) { fecharPalette(); it.run(); } }
+    });
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#palette").hidden ? abrirPalette() : fecharPalette(); }
+      else if (e.key === "Escape" && !$("#palette").hidden) fecharPalette();
+    });
+
+    await setLang(detectLang(), true);
+    log("info", t("init.started"));
+    $("#content").appendChild(h("div", { class: "loading", text: t("init.detecting") }));
+    if (!host) {
+      clear($("#content"));
+      $("#content").appendChild(h("div", { class: "banner bad", text: t("init.needHost") }));
+      log("err", t("init.noBridge"));
+      return;
+    }
+    try {
+      await loadState();
+      const s = S.state;
+      log("ok", t("init.stateLoaded", { n: s.tweaks.length, hw: s.ocultos_hardware, ac: s.ocultos_anticheat }));
+      navigate("dashboard");
+    } catch (e) {
+      clear($("#content"));
+      $("#content").appendChild(h("div", { class: "banner bad", text: t("init.loadFail", { msg: e.message }) }));
+      log("err", "getState: " + e.message);
+    }
+  }
+
+  init();
+})();

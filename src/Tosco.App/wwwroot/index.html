@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tosco - Windows Latency &amp; Performance Suite</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">T</div>
+    <div>
+      <h1>TOSCO</h1>
+      <p data-i18n="brand.tagline">Latência e desempenho sem promessa mágica</p>
+    </div>
+  </div>
+  <div class="hw-summary" id="hw-summary" aria-live="polite">
+    <span class="hw-chip" data-k="cpu">CPU: ...</span>
+    <span class="hw-chip" data-k="gpu">GPU: ...</span>
+    <span class="hw-chip" data-k="ram">RAM: ...</span>
+    <span class="hw-chip" data-k="nic">NIC: ...</span>
+  </div>
+  <div class="top-actions">
+    <select class="lang-select" id="lang-select" data-i18n-title="lang.title" data-i18n-aria="lang.title" title="Idioma / Language / Idioma">
+      <option value="pt-BR">PT</option>
+      <option value="en">EN</option>
+      <option value="es">ES</option>
+    </select>
+    <button class="btn" id="btn-restore-point" type="button" data-i18n="header.restorePoint" data-i18n-title="header.restorePointTitle" title="Cria um ponto de restauração do Windows antes de aplicar ajustes">Criar Ponto de Restauração</button>
+    <label class="ac-switch" data-i18n-title="ac.title" title="Oculta e bloqueia ajustes que podem conflitar com Vanguard / FACEIT">
+      <input type="checkbox" id="ac-mode" checked>
+      <span class="slider"></span>
+      <span class="ac-text"><strong data-i18n="ac.label">Modo Seguro Anti-Cheat</strong><small>Vanguard / FACEIT</small></span>
+    </label>
+    <button class="btn ghost" id="btn-search" type="button" data-i18n-title="header.searchTitle" title="Busca global (Ctrl+K)"><span data-i18n="header.search">Buscar</span> <kbd>Ctrl+K</kbd></button>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" id="sidebar" data-i18n-aria="nav.aria" aria-label="Seções">
+    <button class="nav-item active" data-view="dashboard" type="button"><span class="ico">&#9673;</span><span data-i18n="view.dashboard.title">Dashboard</span></button>
+    <button class="nav-item" data-view="cpu" type="button"><span class="ico">&#9881;</span><span data-i18n="view.cpu.title">CPU &amp; Energia</span> <i class="count" data-count="cpu"></i></button>
+    <button class="nav-item" data-view="gpu" type="button"><span class="ico">&#9638;</span><span data-i18n="view.gpu.title">GPU &amp; Display</span> <i class="count" data-count="gpu"></i></button>
+    <button class="nav-item" data-view="network" type="button"><span class="ico">&#8767;</span><span data-i18n="view.network.title">Rede &amp; Ping</span> <i class="count" data-count="network"></i></button>
+    <button class="nav-item" data-view="input" type="button"><span class="ico">&#9000;</span><span data-i18n="view.input.title">Periféricos</span> <i class="count" data-count="input"></i></button>
+    <button class="nav-item" data-view="debloat" type="button"><span class="ico">&#10006;</span><span data-i18n="view.debloat.title">Debloat</span> <i class="count" data-count="debloat"></i></button>
+    <button class="nav-item" data-view="kernel" type="button"><span class="ico">&#9670;</span><span data-i18n="view.kernel.title">Kernel</span> <i class="count" data-count="kernel"></i></button>
+    <div class="nav-sep"></div>
+    <button class="nav-item" data-view="booster" type="button"><span class="ico">&#9889;</span><span data-i18n="view.booster.title">Game Booster</span></button>
+    <button class="nav-item" data-view="diag" type="button"><span class="ico">&#9832;</span><span data-i18n="view.diag.title">Diagnóstico / Limpeza</span></button>
+    <button class="nav-item" data-view="extrator" type="button"><span class="ico">&#8644;</span><span data-i18n="view.extrator.title">Extrator (Snapshot)</span></button>
+  </nav>
+  <main class="content" id="content" tabindex="-1"></main>
+</div>
+
+<section class="drawer" id="drawer" data-i18n-aria="log.aria" aria-label="Log de Auditoria">
+  <div class="drawer-bar" id="drawer-bar">
+    <button class="drawer-toggle" id="drawer-toggle" type="button" aria-expanded="false"><span data-i18n="log.title">Log de Auditoria</span> <span class="badge-n" id="log-count">0</span></button>
+    <span class="drawer-last" id="drawer-last">Nenhuma ação ainda.</span>
+    <span class="grow"></span>
+    <button class="btn small ghost" id="log-copy" type="button" data-i18n="log.copy">Copiar</button>
+    <button class="btn small ghost" id="log-clear" type="button" data-i18n="log.clear">Limpar</button>
+  </div>
+  <div class="drawer-body" id="drawer-body" role="log" aria-live="polite"></div>
+</section>
+
+<div class="toasts" id="toasts" aria-live="assertive"></div>
+
+<div class="overlay" id="palette" hidden>
+  <div class="palette" role="dialog" data-i18n-aria="palette.aria" aria-label="Busca global">
+    <input id="palette-input" type="text" data-i18n-placeholder="palette.placeholder" placeholder="Buscar ajustes, seções e ações... (Esc fecha)" autocomplete="off" spellcheck="false">
+    <div class="palette-list" id="palette-list"></div>
+  </div>
+</div>
+
+<div class="overlay" id="modal" hidden>
+  <div class="modal" role="alertdialog" aria-modal="true">
+    <h3 id="modal-title"></h3>
+    <p id="modal-text"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="modal-cancel" type="button">Cancelar</button>
+      <button class="btn danger" id="modal-ok" type="button">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

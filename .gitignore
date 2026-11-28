@@ -1,0 +1,16 @@
+# Build
+bin/
+obj/
+publish/
+*.exe
+*.pdb
+.vs/
+*.user
+*.suo
+TestResults/
+# Tools / local
+node_modules/
+scratchpad/
+.claude/
+*.log
+Thumbs.db
