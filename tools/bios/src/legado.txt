@@ -1,0 +1,41 @@
+@serial_port|P|b|off|off|0
+N: Serial Port (COM)
+A: Onboard Serial Port; COM1; Serial Port Configuration
+P: Liga a porta serial da placa. || Não é usada por periféricos modernos. || Sem efeito em jogos; desligar libera recursos de IRQ. || Desligado.
+E: Turns on the board's serial port. || Modern peripherals do not use it. || No effect in games; turning it off frees IRQ resources. || Off.
+S: Activa el puerto serie de la placa. || Los periféricos modernos no lo usan. || Sin efecto en juegos; desactivarlo libera recursos de IRQ. || Desactivado.
+
+@parallel_port|P|b|off|off|0
+N: Parallel Port (LPT)
+A: Onboard Parallel Port; LPT1
+P: Liga a porta paralela da placa. || Quase nenhuma placa moderna a tem. || Sem efeito em jogos. || Desligado.
+E: Turns on the board's parallel port. || Almost no modern board has it. || No effect in games. || Off.
+S: Activa el puerto paralelo de la placa. || Casi ninguna placa moderna lo tiene. || Sin efecto en juegos. || Desactivado.
+
+@pci_latency_timer|P|b|auto|auto|0
+N: PCI Latency Timer
+A: PCI Latency; Latency Timer; PCI Latency Timer (CLKs)
+P: Tempo que um dispositivo PCI clássico pode ocupar o barramento. || Não se aplica a PCIe. || Sem efeito mensurável; dica antiga de PCI. || Auto.
+E: Time a classic PCI device may hold the bus. || It does not apply to PCIe. || No measurable effect; an old PCI tip. || Auto.
+S: Tiempo que un dispositivo PCI clásico puede ocupar el bus. || No aplica a PCIe. || Sin efecto medible; un consejo antiguo de PCI. || Auto.
+
+@vga_palette_snoop|P|b|off|off|0
+N: VGA Palette Snooping
+A: Palette Snooping; VGA Snoop
+P: Recurso legado de placas gráficas ISA/PCI antigas. || Não tem uso com GPUs modernas. || Sem efeito. || Desligado.
+E: Legacy feature of old ISA/PCI graphics cards. || It has no use with modern GPUs. || No effect. || Off.
+S: Función heredada de tarjetas gráficas ISA/PCI antiguas. || No tiene uso con GPUs modernas. || Sin efecto. || Desactivado.
+
+@option_rom_policy|P|b|auto|auto|1
+N: PCI/Video Option ROM Launch Policy
+A: Launch PXE OpROM; Launch Video OpROM Policy; CSM Option ROM Execution
+P: Define se executa ROMs de dispositivos em modo UEFI ou Legacy. || Não afeta o desempenho. || Só altera o boot; UEFI only é o correto para Secure Boot e ReBAR. || UEFI only.
+E: Defines whether device ROMs run in UEFI or Legacy mode. || It does not affect performance. || It only alters boot; UEFI only is right for Secure Boot and ReBAR. || UEFI only.
+S: Define si las ROM de dispositivos se ejecutan en modo UEFI o Legacy. || No afecta el rendimiento. || Solo altera el arranque; UEFI only es lo correcto para Secure Boot y ReBAR. || UEFI only.
+
+@intel_serial_io|P|b|auto|auto|0
+N: Intel Serial IO (I2C / UART / GPIO)
+A: Serial IO; Serial IO I2C; Serial IO UART
+P: Habilita controladores de baixa velocidade (I2C, UART, GPIO) da plataforma Intel. || Não são relevantes para jogos. || Sem efeito em FPS; alguns notebooks precisam deles para touchpad. || Auto.
+E: Enables the Intel platform's low-speed controllers (I2C, UART, GPIO). || They are not relevant to games. || No FPS effect; some laptops need them for the touchpad. || Auto.
+S: Habilita los controladores de baja velocidad (I2C, UART, GPIO) de la plataforma Intel. || No son relevantes para juegos. || Sin efecto en FPS; algunos portátiles los necesitan para el touchpad. || Auto.

@@ -1,0 +1,251 @@
+@intel_ht|M|b|on|on|0
+N: Intel Hyper-Threading
+A: Hyper-Threading Technology; Intel HT Technology; Hyper Threading
+P: Cada núcleo físico expõe duas threads lógicas ao Windows. || Não dobra o desempenho de um núcleo; só aproveita ciclos ociosos. || Desligar costuma reduzir FPS em jogos modernos que usam muitas threads e pouco muda em jogos antigos; há ganhos pontuais de estabilidade de frametime em alguns títulos. || Mantenha ligado; desligue só para testar um jogo específico que se comporte mal.
+E: Each physical core exposes two logical threads to Windows. || It does not double a core's performance; it only fills idle cycles. || Turning it off usually lowers FPS in modern multi-threaded games and changes little in old ones; a few titles show steadier frametimes. || Keep it on; turn it off only to test a specific game that misbehaves.
+S: Cada núcleo físico expone dos hilos lógicos a Windows. || No duplica el rendimiento de un núcleo; solo aprovecha ciclos ociosos. || Desactivarlo suele bajar los FPS en juegos modernos con muchos hilos y cambia poco en los antiguos; algunos títulos muestran frametimes más estables. || Déjelo activado; desactívelo solo para probar un juego concreto que se comporte mal.
+
+@amd_smt|M|b|on|on|0
+N: AMD SMT (Simultaneous Multithreading)
+A: SMT Control; SMT Mode; Simultaneous Multithreading
+P: Equivalente AMD do Hyper-Threading: dois threads lógicos por núcleo físico. || Não acrescenta núcleos reais. || Em jogos recentes, desligar SMT dá diferença pequena e inconsistente (ora ganha, ora perde alguns por cento); em Ryzen X3D costuma ser neutro. || Mantenha em Auto/Enabled; teste desligado só se um jogo tiver stutter por muitas threads.
+E: AMD's equivalent of Hyper-Threading: two logical threads per physical core. || It adds no real cores. || In recent games turning SMT off gives a small, inconsistent difference (sometimes a few percent up, sometimes down); on X3D Ryzen it is usually neutral. || Keep Auto/Enabled; test it off only if a game stutters from too many threads.
+S: Equivalente de AMD a Hyper-Threading: dos hilos lógicos por núcleo físico. || No añade núcleos reales. || En juegos recientes desactivar SMT da una diferencia pequeña e inconsistente (a veces sube, a veces baja unos puntos); en Ryzen X3D suele ser neutro. || Déjelo en Auto/Enabled; pruebe desactivado solo si un juego tiene stutter por exceso de hilos.
+
+@turbo_boost|G|b|on|on|0
+N: Intel Turbo Boost Technology
+A: Turbo Mode; Intel Turbo Boost; CPU Turbo
+P: Permite à CPU Intel subir acima do clock base quando há folga térmica e de potência. || Não é overclock manual e não ignora limites de temperatura. || Desligar derruba o clock e o FPS de forma clara; ligado é o padrão e o correto. || Mantenha sempre ligado; desligar só para reduzir calor em testes.
+E: Lets an Intel CPU boost above base clock when thermal and power headroom exist. || It is not manual overclocking and does not bypass temperature limits. || Turning it off clearly lowers clocks and FPS; on is the default and the right choice. || Always keep it on; turn it off only to cut heat during tests.
+S: Permite que una CPU Intel suba por encima del reloj base cuando hay margen térmico y de potencia. || No es overclock manual ni ignora los límites de temperatura. || Desactivarlo baja claramente los relojes y los FPS; activado es el valor por defecto y el correcto. || Déjelo siempre activado; desactívelo solo para reducir calor en pruebas.
+
+@tbm30|M|b|on|on|0
+N: Intel Turbo Boost Max Technology 3.0
+A: TBM 3.0; Favored Core; Intel Turbo Boost Max 3.0
+P: Direciona tarefas ao(s) melhor(es) núcleo(s) do chip, que sobem mais de clock. || Não aumenta o clock de todos os núcleos. || Ganho pequeno em jogos que dependem de uma thread principal; precisa do driver Intel e de CPU compatível. || Deixe ligado/Auto.
+E: Steers work to the chip's best core(s), which clock higher. || It does not raise the clock of all cores. || Small gain in games bound by one main thread; needs the Intel driver and a compatible CPU. || Leave on/Auto.
+S: Dirige las tareas a los mejores núcleos del chip, que suben más de reloj. || No aumenta el reloj de todos los núcleos. || Ganancia pequeña en juegos limitados por un hilo principal; requiere el driver de Intel y una CPU compatible. || Déjelo activado/Auto.
+
+@tvb|M|m|auto|auto|0
+N: Thermal Velocity Boost
+A: TVB; Intel Thermal Velocity Boost; TVB Voltage Optimizations
+P: Soma bins extras de clock em CPUs Intel de alto nível quando a temperatura está baixa. || Não funciona com cooler fraco (cai de volta assim que passa do limite térmico). || Só rende com refrigeração boa; o ganho é de poucos MHz por curtos períodos. || Auto; só mexa se souber ajustar o resfriamento.
+E: Adds extra clock bins on high-end Intel CPUs while temperature is low. || It does not work with a weak cooler (it falls back as soon as the thermal limit is hit). || Only pays off with good cooling; the gain is a few MHz for short periods. || Auto; only touch it if you know your cooling.
+S: Suma bins extra de reloj en CPUs Intel de gama alta mientras la temperatura es baja. || No funciona con un cooler débil (vuelve atrás al pasar el límite térmico). || Solo rinde con buena refrigeración; la ganancia es de pocos MHz durante períodos cortos. || Auto; toque solo si conoce su refrigeración.
+
+@abt|M|m|auto|auto|0
+N: Adaptive Boost Technology
+A: ABT; Intel Adaptive Boost
+P: Permite que poucos núcleos (CPUs Intel de topo de linha) subam além do turbo normal enquanto houver margem de corrente e temperatura. || Não é garantido nem constante; depende do cooler. || Poucos MHz extras, só em CPUs específicas; consome mais energia e esquenta. || Deixe em Auto.
+E: Lets a few cores on top-end Intel CPUs go beyond normal turbo while current and temperature allow. || It is not guaranteed or constant; it depends on the cooler. || A few extra MHz on specific CPUs only; it draws more power and heat. || Leave on Auto.
+S: Permite que pocos núcleos de CPUs Intel de gama alta suban más allá del turbo normal mientras haya margen de corriente y temperatura. || No es garantizado ni constante; depende del cooler. || Pocos MHz extra solo en CPUs concretas; consume más energía y calienta. || Déjelo en Auto.
+
+@cpb|G|b|on|on|0
+N: AMD Core Performance Boost
+A: CPB; Precision Boost; AMD Turbo Core
+P: Deixa o Ryzen subir além do clock base automaticamente. || Não é Precision Boost Overdrive (que afrouxa limites). || Desligar derruba muito o clock e o FPS; ligado é o padrão. || Mantenha ligado.
+E: Lets Ryzen boost above base clock automatically. || It is not Precision Boost Overdrive (which loosens limits). || Turning it off sharply lowers clocks and FPS; on is the default. || Keep it on.
+S: Permite que Ryzen suba por encima del reloj base automáticamente. || No es Precision Boost Overdrive (que relaja límites). || Desactivarlo baja mucho los relojes y los FPS; activado es el valor por defecto. || Manténgalo activado.
+
+@speed_shift|M|b|on|on|0
+N: Intel Speed Shift Technology (HWP)
+A: Hardware P-States; HWP; Intel SST; Speed Shift
+P: Entrega à CPU a escolha de frequência, que reage em milissegundos em vez de depender do Windows. || Não aumenta o clock máximo. || Resposta de clock mais rápida ao abrir carga; efeito sutil em jogos. || Mantenha ligado.
+E: Hands frequency choice to the CPU, which reacts in milliseconds instead of waiting for Windows. || It does not raise the maximum clock. || Faster clock response when load appears; a subtle effect in games. || Keep it on.
+S: Entrega a la CPU la elección de frecuencia, que reacciona en milisegundos en lugar de depender de Windows. || No aumenta el reloj máximo. || Respuesta de reloj más rápida al aparecer carga; efecto sutil en juegos. || Manténgalo activado.
+
+@eist|M|b|on|on|0
+N: Enhanced Intel SpeedStep (EIST)
+A: SpeedStep; EIST; CPU Speed Step
+P: Reduz clock e tensão em repouso e sobe sob carga. || Não limita o desempenho sob carga. || Desligar fixa o clock no base ou no turbo conforme a placa e só gasta energia; não melhora FPS de modo confiável. || Deixe ligado.
+E: Lowers clock and voltage at idle and raises them under load. || It does not limit performance under load. || Turning it off pins clocks (base or turbo depending on the board) and only wastes power; it does not reliably improve FPS. || Leave on.
+S: Reduce reloj y voltaje en reposo y los sube bajo carga. || No limita el rendimiento bajo carga. || Desactivarlo fija los relojes (base o turbo según la placa) y solo gasta energía; no mejora los FPS de forma fiable. || Déjelo activado.
+
+@cool_n_quiet|P|b|on|on|0
+N: AMD Cool'n'Quiet
+A: Cool and Quiet; CnQ
+P: Recurso antigo de economia de energia da AMD. || Em Ryzen atual o gerenciamento de energia é feito por outros mecanismos (CPPC, P-states). || Sem efeito mensurável em FPS. || Deixe no padrão.
+E: Old AMD power saving feature. || On current Ryzen, power management is handled by other mechanisms (CPPC, P-states). || No measurable FPS effect. || Leave at default.
+S: Función antigua de ahorro de energía de AMD. || En Ryzen actual la gestión de energía la hacen otros mecanismos (CPPC, P-states). || Sin efecto medible en FPS. || Déjelo por defecto.
+
+@cppc|M|b|on|on|0
+N: AMD CPPC (Collaborative Processor Performance Control)
+A: CPPC; ACPI CPPC; CPPC Enable
+P: Permite ao Windows e à CPU negociar desempenho em passos finos. || Não substitui o plano de energia do Windows. || Necessário para os núcleos preferenciais e o boost funcionar bem; desligar piora o desempenho de poucas threads. || Mantenha Auto/Enabled.
+E: Lets Windows and the CPU negotiate performance in fine steps. || It does not replace the Windows power plan. || Needed for preferred cores and good boost; turning it off hurts lightly-threaded performance. || Keep Auto/Enabled.
+S: Permite que Windows y la CPU negocien rendimiento en pasos finos. || No sustituye el plan de energía de Windows. || Necesario para los núcleos preferidos y un buen boost; desactivarlo empeora el rendimiento con pocos hilos. || Mantenga Auto/Enabled.
+
+@cppc_preferred|M|b|on|on|0
+N: CPPC Preferred Cores
+A: Preferred Cores; CPPC Preferred Cores Enable
+P: Informa ao Windows quais núcleos têm o melhor silício para receber as tarefas mais pesadas. || Não muda clocks sozinho. || Pequeno ganho em cargas de poucas threads, que é o caso de muitos jogos. || Mantenha Auto/Enabled.
+E: Tells Windows which cores have the best silicon so heavy tasks land there. || It does not change clocks by itself. || Small gain in lightly-threaded loads, which describes many games. || Keep Auto/Enabled.
+S: Informa a Windows qué núcleos tienen el mejor silicio para recibir las tareas más pesadas. || No cambia relojes por sí solo. || Ganancia pequeña en cargas de pocos hilos, que es el caso de muchos juegos. || Mantenga Auto/Enabled.
+
+@active_cores|M|m|auto|auto|0
+N: Active Processor Cores
+A: CPU Core Count; Core Control; Downcore Control
+P: Escolhe quantos núcleos físicos ficam ativos. || Não faz os núcleos restantes ficarem mais rápidos de forma garantida. || Raramente ajuda; reduzir núcleos corta desempenho em jogos modernos. Útil só para depurar problemas de compatibilidade em jogos muito antigos. || Mantenha All/Auto.
+E: Chooses how many physical cores stay active. || It does not guarantee the remaining cores run faster. || It rarely helps; cutting cores reduces performance in modern games. Useful only for debugging compatibility in very old games. || Keep All/Auto.
+S: Elige cuántos núcleos físicos quedan activos. || No garantiza que los núcleos restantes funcionen más rápido. || Rara vez ayuda; reducir núcleos baja el rendimiento en juegos modernos. Útil solo para depurar compatibilidad en juegos muy antiguos. || Mantenga All/Auto.
+
+@ecores|M|b|on|on|0
+N: Intel E-cores (Efficient cores) Enable
+A: Efficient Cores; E-Core Enable; Active E-cores
+P: Liga os núcleos eficientes da CPU híbrida Intel (12ª geração em diante). || Não os torna tão rápidos quanto os núcleos P. || Com Windows 11 e Thread Director, desligar E-cores quase nunca melhora jogos atuais; ajuda em jogos antigos que se confundem com núcleos híbridos. || Deixe ligado; teste desligado só em jogo problemático.
+E: Turns on the efficient cores of Intel hybrid CPUs (12th gen onward). || It does not make them as fast as P-cores. || With Windows 11 and Thread Director, turning E-cores off almost never improves current games; it helps old games confused by hybrid cores. || Leave on; test off only for a problematic game.
+S: Activa los núcleos eficientes de las CPUs híbridas Intel (12.ª generación en adelante). || No los hace tan rápidos como los núcleos P. || Con Windows 11 y Thread Director, desactivar los E-cores casi nunca mejora los juegos actuales; ayuda en juegos antiguos que se confunden con núcleos híbridos. || Déjelo activado; pruebe desactivado solo en un juego problemático.
+
+@legacy_game_mode|M|b|auto|off|0
+N: Legacy Game Compatibility Mode
+A: Legacy Game Compatibility; Game Mode (E-cores park)
+P: Em placas ASUS, ao apertar Scroll Lock estaciona os E-cores para jogos antigos. || Não ajuda em jogos modernos nem altera P-cores. || Só resolve incompatibilidade com jogos antigos e DRM antigo; sem ganho de FPS geral. || Deixe desligado/Auto; use só se o jogo travar com núcleos híbridos.
+E: On ASUS boards, pressing Scroll Lock parks the E-cores for old games. || It does not help modern games or change the P-cores. || It only fixes compatibility with old games and old DRM; no general FPS gain. || Leave off/Auto; use only if a game fails with hybrid cores.
+S: En placas ASUS, al pulsar Scroll Lock aparca los E-cores para juegos antiguos. || No ayuda en juegos modernos ni cambia los núcleos P. || Solo soluciona la compatibilidad con juegos y DRM antiguos; sin ganancia general de FPS. || Déjelo desactivado/Auto; úselo solo si un juego falla con núcleos híbridos.
+
+@ccd_control|M|m|auto|auto|0
+N: CCD Control (AMD)
+A: CCD Control; Core Control; Game Mode (dual CCD)
+P: Em Ryzen com dois chiplets (CCD), permite desligar um deles. || Não funciona em CPUs de um só CCD e não adiciona desempenho. || Em alguns jogos, usar um só CCD evita latência entre chiplets e melhora 1% lows, mas perde núcleos para outras cargas. || Auto; teste só em CPUs dual-CCD que tenham stutter.
+E: On Ryzen CPUs with two chiplets (CCD), lets you turn one off. || It does not work on single-CCD CPUs and adds no performance. || In some games a single CCD avoids cross-chiplet latency and improves 1% lows, at the cost of cores for other workloads. || Auto; test only on dual-CCD CPUs that stutter.
+S: En Ryzen con dos chiplets (CCD), permite desactivar uno. || No funciona en CPUs de un solo CCD y no añade rendimiento. || En algunos juegos usar un solo CCD evita la latencia entre chiplets y mejora los 1% lows, a costa de núcleos para otras cargas. || Auto; pruebe solo en CPUs dual-CCD con stutter.
+
+@avx512|M|m|auto|auto|0
+N: AVX-512 Enable
+A: AVX512; AVX-512 Support
+P: Libera instruções vetoriais de 512 bits em CPUs que as têm. || Não acelera jogos comuns (quase nenhum usa). || Aumenta calor, consumo e exige recuo de clock; sem ganho em jogos, útil em emuladores e cargas científicas. || Auto; desligue se o clock cair ou a CPU esquentar demais.
+E: Unlocks 512-bit vector instructions on CPUs that have them. || It does not speed up ordinary games (almost none use it). || It raises heat and power and forces a clock back-off; no gain in games, useful for emulators and scientific loads. || Auto; turn it off if clocks drop or the CPU runs too hot.
+S: Habilita instrucciones vectoriales de 512 bits en CPUs que las tienen. || No acelera juegos comunes (casi ninguno las usa). || Aumenta calor y consumo y obliga a bajar el reloj; sin ganancia en juegos, útil en emuladores y cargas científicas. || Auto; desactívelo si el reloj baja o la CPU se calienta demasiado.
+
+@avx_offset|M|m|auto|auto|0
+N: AVX Ratio Offset
+A: AVX Offset; AVX2 Ratio Offset; AVX Negative Offset
+P: Reduz o multiplicador quando código AVX está em execução. || Não muda o clock em cargas sem AVX. || Estabiliza overclock quando há AVX, mas reduz o clock nessas cargas; jogos pouco usam AVX pesado. || Auto/0; só em overclock manual.
+E: Lowers the multiplier while AVX code is running. || It does not change clocks on non-AVX loads. || Stabilizes an overclock when AVX runs, but lowers clocks on those loads; games rarely use heavy AVX. || Auto/0; manual overclock only.
+S: Reduce el multiplicador mientras se ejecuta código AVX. || No cambia el reloj en cargas sin AVX. || Estabiliza un overclock cuando hay AVX, pero reduce el reloj en esas cargas; los juegos usan poco AVX pesado. || Auto/0; solo en overclock manual.
+
+@avx_guardband|M|m|auto|auto|0
+N: AVX Voltage Guardband Scale
+A: AVX Guardband; AVX2 Voltage Guardband Scale
+P: Ajusta a margem extra de tensão aplicada em cargas AVX. || Não é um ajuste geral de Vcore. || Reduzir pode baixar temperatura em AVX mas arrisca instabilidade; sem efeito relevante em jogos. || Auto.
+E: Adjusts the extra voltage margin applied on AVX loads. || It is not a general Vcore setting. || Lowering it can cut AVX temperatures but risks instability; no relevant effect in games. || Auto.
+S: Ajusta el margen extra de voltaje aplicado en cargas AVX. || No es un ajuste general de Vcore. || Reducirlo puede bajar la temperatura en AVX pero arriesga inestabilidad; sin efecto relevante en juegos. || Auto.
+
+@turbo_ratio_limit|M|m|auto|auto|0
+N: Turbo Ratio Limit (Per Core / Sync All Cores)
+A: Turbo Ratio; Per Core Ratio Limit; CPU Core Ratio; By Core Usage
+P: Define o multiplicador máximo por quantidade de núcleos ativos. || Não aumenta a tensão por conta própria nem garante estabilidade. || É a base do overclock manual Intel; o ganho depende de silício e cooler e vem com mais calor e consumo. || Auto, a menos que você faça overclock.
+E: Sets the maximum multiplier by number of active cores. || It does not raise voltage by itself or guarantee stability. || It is the base of Intel manual overclocking; gain depends on silicon and cooler and brings more heat and power. || Auto unless you overclock.
+S: Define el multiplicador máximo según el número de núcleos activos. || No aumenta el voltaje por sí solo ni garantiza estabilidad. || Es la base del overclock manual de Intel; la ganancia depende del silicio y el cooler y trae más calor y consumo. || Auto salvo que haga overclock.
+
+@pl1|M|m|auto|auto|0
+N: Long Duration Power Limit (PL1)
+A: PL1; Package Power Limit 1; Long Duration Package Power Limit
+P: Potência média sustentada que a CPU Intel pode consumir. || Não é limite de temperatura. || Em CPUs de topo, PL1 baixo (spec Intel) pode limitar jogos que usam muita CPU; em CPUs menores raramente é atingido. || Auto; em placas que já desbloqueiam PL1, não precisa mexer.
+E: Sustained average power an Intel CPU may draw. || It is not a temperature limit. || On top-end CPUs a low PL1 (Intel spec) can cap CPU-heavy games; on smaller CPUs it is rarely reached. || Auto; no need to touch it on boards that already unlock PL1.
+S: Potencia media sostenida que puede consumir una CPU Intel. || No es un límite de temperatura. || En CPUs de gama alta un PL1 bajo (spec de Intel) puede limitar juegos pesados para la CPU; en CPUs menores rara vez se alcanza. || Auto; no hace falta tocarlo en placas que ya desbloquean PL1.
+
+@pl2|M|m|auto|auto|0
+N: Short Duration Power Limit (PL2)
+A: PL2; Package Power Limit 2; Turbo Power Limit; Intel Turbo Boost Short Power Max
+P: Potência máxima em picos curtos (turbo). || Não é sustentada; depois do Tau volta para PL1. || Aumentar eleva picos de clock com mais calor; ganho em jogos geralmente pequeno. || Auto.
+E: Maximum power in short bursts (turbo). || It is not sustained; after Tau it returns to PL1. || Raising it lifts clock peaks with more heat; gain in games is usually small. || Auto.
+S: Potencia máxima en picos cortos (turbo). || No es sostenida; tras Tau vuelve a PL1. || Subirlo eleva los picos de reloj con más calor; la ganancia en juegos suele ser pequeña. || Auto.
+
+@tau|M|m|auto|auto|0
+N: Power Limit Time Window (Tau)
+A: Tau; Package Power Time Window; Long Duration Maintained
+P: Define por quanto tempo a CPU pode ficar em PL2 antes de voltar ao PL1. || Não aumenta o limite de potência. || Valor longo mantém turbo por mais tempo; só importa em cargas longas e pesadas. || Auto.
+E: Defines how long the CPU may stay at PL2 before returning to PL1. || It does not raise the power limit. || A long value keeps turbo longer; it only matters in long, heavy loads. || Auto.
+S: Define cuánto tiempo puede la CPU permanecer en PL2 antes de volver a PL1. || No aumenta el límite de potencia. || Un valor largo mantiene el turbo más tiempo; solo importa en cargas largas y pesadas. || Auto.
+
+@mce|M|m|off|auto|0
+N: Multi-Core Enhancement (MCE)
+A: MCE; Multicore Enhancement; Enhanced Multi-Core Performance; Core Enhancement
+P: Remove ou afrouxa limites de potência para manter turbo máximo em todos os núcleos. || Não é um recurso oficial da Intel. || Pode somar poucos por cento em cargas pesadas e aumenta calor e estresse nas VRMs; em jogos o ganho é pequeno. || Prefira desligado/Auto; ligue só com bom cooler e VRM.
+E: Removes or loosens power limits to hold max turbo on all cores. || It is not an official Intel feature. || It may add a few percent in heavy loads and raises heat and VRM stress; the game gain is small. || Prefer off/Auto; turn on only with a good cooler and VRM.
+S: Elimina o relaja los límites de potencia para mantener el turbo máximo en todos los núcleos. || No es una función oficial de Intel. || Puede sumar unos pocos puntos en cargas pesadas y aumenta calor y estrés de los VRM; en juegos la ganancia es pequeña. || Prefiera desactivado/Auto; actívelo solo con buen cooler y VRM.
+
+@cfg_lock|M|m|off|on|0
+N: CFG Lock
+A: MSR 0xE2 Lock; Config Lock
+P: Trava o registrador MSR 0xE2 que controla alguns ajustes de energia da CPU. || Não ajusta tensão ou clock sozinho. || Destravar permite ferramentas de undervolt por software; no uso normal não muda FPS. || Deixe ligado; desative só se for fazer undervolt e souber o que faz.
+E: Locks MSR 0xE2, which controls some CPU power settings. || It does not set voltage or clock by itself. || Unlocking enables software undervolt tools; for normal use it does not change FPS. || Leave on; disable only if you will undervolt and know what you are doing.
+S: Bloquea el registro MSR 0xE2, que controla algunos ajustes de energía de la CPU. || No ajusta voltaje ni reloj por sí solo. || Desbloquearlo permite herramientas de undervolt por software; en uso normal no cambia los FPS. || Déjelo activado; desactívelo solo si va a hacer undervolt y sabe lo que hace.
+
+@undervolt_protection|M|m|on|on|0
+N: Undervolt Protection
+A: Plundervolt Mitigation; Voltage Interface Lock
+P: Bloqueia a interface de tensão por software (mitigação do Plundervolt). || Não afeta undervolt feito na BIOS. || Desligar libera undervolt por software (Intel XTU), com risco de segurança teórico. || Mantenha ligado, salvo se você faz undervolt por software.
+E: Locks the software voltage interface (Plundervolt mitigation). || It does not affect undervolting done in the BIOS. || Turning it off allows software undervolting (Intel XTU), with a theoretical security risk. || Keep on unless you undervolt through software.
+S: Bloquea la interfaz de voltaje por software (mitigación de Plundervolt). || No afecta al undervolt hecho en la BIOS. || Desactivarlo permite undervolt por software (Intel XTU), con un riesgo teórico de seguridad. || Manténgalo activado salvo que haga undervolt por software.
+
+@hw_prefetcher|P|b|on|on|0
+N: Hardware Prefetcher
+A: Hardware Prefetch; CPU Hardware Prefetcher; MLC Streamer Prefetcher
+P: Busca dados na cache antes de serem pedidos. || Não aumenta a memória. || Desligar piora o desempenho na maioria dos casos; ligado é o ideal. || Mantenha ligado.
+E: Fetches data into cache before it is requested. || It does not add memory. || Turning it off hurts performance in most cases; on is ideal. || Keep on.
+S: Trae datos a la caché antes de que se pidan. || No añade memoria. || Desactivarlo empeora el rendimiento en la mayoría de los casos; activado es lo ideal. || Manténgalo activado.
+
+@adjacent_cl_prefetch|P|b|on|on|0
+N: Adjacent Cache Line Prefetch
+A: Adjacent Sector Prefetch; Spatial Prefetcher; MLC Spatial Prefetcher
+P: Busca também a linha de cache vizinha. || Não aumenta largura de banda. || Em desktops a diferença é imperceptível. || Deixe no padrão.
+E: Also fetches the neighboring cache line. || It does not add bandwidth. || On desktops the difference is imperceptible. || Leave at default.
+S: Trae también la línea de caché vecina. || No aumenta el ancho de banda. || En equipos de escritorio la diferencia es imperceptible. || Déjelo por defecto.
+
+@dcu_streamer|P|b|on|on|0
+N: DCU Streamer Prefetcher
+A: L1 Streamer Prefetcher; DCU Prefetcher
+P: Antecipa leituras sequenciais para a cache L1. || Não ajuda acessos aleatórios. || Sem efeito percebível em jogos. || Deixe no padrão.
+E: Anticipates sequential reads into the L1 cache. || It does not help random access. || No noticeable effect in games. || Leave at default.
+S: Anticipa lecturas secuenciales hacia la caché L1. || No ayuda en accesos aleatorios. || Sin efecto perceptible en juegos. || Déjelo por defecto.
+
+@dcu_ip_prefetcher|P|b|on|on|0
+N: DCU IP Prefetcher
+A: L1 IP Prefetcher; IP Prefetcher
+P: Detecta padrões de acesso por instrução para antecipar dados na L1. || Não é ajuste de overclock. || Sem efeito percebível em jogos. || Deixe no padrão.
+E: Detects per-instruction access patterns to prefetch data into L1. || It is not an overclocking setting. || No noticeable effect in games. || Leave at default.
+S: Detecta patrones de acceso por instrucción para anticipar datos en L1. || No es un ajuste de overclock. || Sin efecto perceptible en juegos. || Déjelo por defecto.
+
+@amd_l1_stream|P|b|auto|auto|0
+N: L1 Stream HW Prefetcher
+A: L1 Stream Prefetcher (AMD CBS)
+P: Prefetcher de fluxo sequencial na L1 dos Ryzen (menu AMD CBS). || Não muda frequência. || Sem ganho mensurável em jogos. || Auto.
+E: Sequential stream prefetcher in the L1 of Ryzen (AMD CBS menu). || It does not change frequency. || No measurable gain in games. || Auto.
+S: Prefetcher de flujo secuencial en la L1 de Ryzen (menú AMD CBS). || No cambia la frecuencia. || Sin ganancia medible en juegos. || Auto.
+
+@amd_l1_stride|P|b|auto|auto|0
+N: L1 Stride Prefetcher
+A: Stride Prefetcher (AMD CBS)
+P: Prefetcher L1 de acessos com passo fixo (arrays). || Não ajuda acessos irregulares. || Sem ganho mensurável em jogos. || Auto.
+E: L1 prefetcher for fixed-stride accesses (arrays). || It does not help irregular access. || No measurable gain in games. || Auto.
+S: Prefetcher L1 de accesos con paso fijo (arrays). || No ayuda en accesos irregulares. || Sin ganancia medible en juegos. || Auto.
+
+@amd_l1_region|P|b|auto|auto|0
+N: L1 Region Prefetcher
+A: Region Prefetcher (AMD CBS)
+P: Prefetcher L1 por região de memória em Zen 3 e mais novos. || Não aumenta cache. || Sem ganho mensurável em jogos. || Auto.
+E: Region-based L1 prefetcher on Zen 3 and newer. || It does not enlarge the cache. || No measurable gain in games. || Auto.
+S: Prefetcher L1 por región de memoria en Zen 3 y posteriores. || No amplía la caché. || Sin ganancia medible en juegos. || Auto.
+
+@amd_l2_stream|P|b|auto|auto|0
+N: L2 Stream HW Prefetcher
+A: L2 Stream Prefetcher (AMD CBS)
+P: Prefetcher de fluxo sequencial na L2. || Não muda a latência da RAM. || Sem ganho mensurável em jogos. || Auto.
+E: Sequential stream prefetcher in L2. || It does not change RAM latency. || No measurable gain in games. || Auto.
+S: Prefetcher de flujo secuencial en L2. || No cambia la latencia de la RAM. || Sin ganancia medible en juegos. || Auto.
+
+@amd_l2_updown|P|b|auto|auto|0
+N: L2 Up/Down Prefetcher
+A: Up/Down Prefetcher (AMD CBS)
+P: Prefetcher L2 que detecta acessos ascendentes e descendentes. || Não é ajuste de energia. || Sem ganho mensurável em jogos. || Auto.
+E: L2 prefetcher that detects ascending and descending accesses. || It is not a power setting. || No measurable gain in games. || Auto.
+S: Prefetcher L2 que detecta accesos ascendentes y descendentes. || No es un ajuste de energía. || Sin ganancia medible en juegos. || Auto.
+
+@intel_apo|M|b|auto|off|0
+N: Intel Application Performance Optimizer (APO) Support
+A: APO; Intel Dynamic Tuning Technology (DTT) for APO
+P: Habilita o otimizador de agendamento que a Intel oferece para alguns jogos em CPUs Core 14ª geração selecionadas. || Não funciona sem driver DTT e CPU/jogo compatíveis. || Ganho pontual (alguns jogos suportados), nenhum nos demais. || Auto; ative se sua CPU e a lista de jogos forem compatíveis.
+E: Enables the scheduling optimizer Intel offers for some games on selected 14th gen Core CPUs. || It does not work without the DTT driver and a compatible CPU/game. || Occasional gain (a few supported games), none in the rest. || Auto; enable if your CPU and the game list are supported.
+S: Habilita el optimizador de planificación que Intel ofrece para algunos juegos en CPUs Core de 14.ª generación seleccionadas. || No funciona sin el driver DTT y una CPU/juego compatibles. || Ganancia puntual (algunos juegos compatibles), ninguna en el resto. || Auto; actívelo si su CPU y la lista de juegos son compatibles.

@@ -1,0 +1,62 @@
+@fan_control_mode|M|b|auto|auto|0
+N: CPU Fan Control Mode (PWM / DC / Auto)
+A: Q-Fan Control; CPU Fan Mode; Smart Fan Mode; Fan Type PWM/DC
+P: Define o tipo de controle da ventoinha: PWM (4 pinos) ou DC (3 pinos). || Não aumenta a refrigeração por si. || Modo errado deixa a ventoinha sem controle ou barulhenta; efeito indireto na temperatura. || Auto; PWM para 4 pinos.
+E: Sets the fan control type: PWM (4-pin) or DC (3-pin). || It does not increase cooling by itself. || The wrong mode leaves the fan uncontrolled or noisy; indirect effect on temperature. || Auto; PWM for 4-pin.
+S: Define el tipo de control del ventilador: PWM (4 pines) o DC (3 pines). || No aumenta la refrigeración por sí mismo. || El modo equivocado deja el ventilador sin control o ruidoso; efecto indirecto en la temperatura. || Auto; PWM para 4 pines.
+
+@fan_curve|M|b|tune|auto|0
+N: Fan Curve (Q-Fan Tuning / Smart Fan)
+A: Fan Curve; Smart Fan 5; Q-Fan Tuning; FanXpert; Fan Profile
+P: Relaciona temperatura a velocidade da ventoinha. || Não aumenta o fluxo máximo do cooler. || Curva mais agressiva reduz temperatura e mantém boost por mais tempo, ao custo de ruído. || Perfil Standard ou curva própria.
+E: Maps temperature to fan speed. || It does not raise the cooler's maximum airflow. || A more aggressive curve lowers temperature and holds boost longer, at the cost of noise. || Standard profile or your own curve.
+S: Relaciona la temperatura con la velocidad del ventilador. || No aumenta el flujo máximo del cooler. || Una curva más agresiva baja la temperatura y mantiene el boost más tiempo, a costa de ruido. || Perfil Standard o curva propia.
+
+@fan_zero_rpm|P|b|off|auto|0
+N: Fan Stop / Zero RPM / Minimum Duty Cycle
+A: Fan Stop; Zero RPM; Minimum Duty Cycle; Fan Off Temperature; Chassis Fan Min
+P: Para ventoinhas em baixa temperatura ou define a rotação mínima. || Não melhora desempenho. || Sem efeito em FPS; evita ruído em idle. || Conforme preferência de ruído.
+E: Stops fans at low temperature or sets minimum speed. || It does not improve performance. || No FPS effect; avoids idle noise. || Per your noise preference.
+S: Detiene ventiladores a baja temperatura o define la velocidad mínima. || No mejora el rendimiento. || Sin efecto en FPS; evita ruido en reposo. || Según su preferencia de ruido.
+
+@thermal_monitor|R|a|on|on|0
+N: Intel Thermal Monitor (TM1 / TM2)
+A: Thermal Monitor; TM1; TM2; CPU Thermal Management
+P: Reduz clock e tensão quando a CPU atinge a temperatura limite. || Não deve ser desligado. || Desligar não dá FPS e remove a proteção térmica. || Mantenha ligado.
+E: Lowers clock and voltage when the CPU hits its temperature limit. || It must not be turned off. || Turning it off gives no FPS and removes thermal protection. || Keep on.
+S: Reduce reloj y voltaje cuando la CPU alcanza su temperatura límite. || No debe desactivarse. || Desactivarlo no da FPS y elimina la protección térmica. || Manténgalo activado.
+
+@prochot|M|m|auto|auto|0
+N: Bi-directional PROCHOT
+A: BD PROCHOT; Bidirectional PROCHOT; PROCHOT Output
+P: Permite que outros componentes (VRM, GPU) mandem a CPU reduzir clock. || Não é falha da CPU. || Em notebooks pode causar throttle persistente por ajuste de energia; desligar apenas mascara o problema. || Auto.
+E: Lets other components (VRM, GPU) tell the CPU to lower clock. || It is not a CPU fault. || On laptops it can cause persistent throttling from power settings; turning it off only masks the problem. || Auto.
+S: Permite que otros componentes (VRM, GPU) ordenen a la CPU reducir el reloj. || No es un fallo de la CPU. || En portátiles puede causar throttling persistente por ajustes de energía; desactivarlo solo enmascara el problema. || Auto.
+
+@cpu_temp_shutdown|R|a|keep|auto|0
+N: CPU Temperature Warning / Shutdown Threshold
+A: CPU Warning Temperature; Shutdown Temperature; CPU Overheat Alert
+P: Define a temperatura de aviso e de desligamento forçado. || Não evita throttle antes disso. || Subir o limite arrisca dano; sem ganho de desempenho. || Auto.
+E: Sets the warning and forced-shutdown temperature. || It does not prevent throttling before that. || Raising the limit risks damage; no performance gain. || Auto.
+S: Define la temperatura de aviso y de apagado forzado. || No evita el throttling antes de eso. || Subir el límite arriesga daño; sin ganancia de rendimiento. || Auto.
+
+@pump_header|M|b|keep|auto|0
+N: AIO Pump Header Speed (W_PUMP+ / AIO_PUMP)
+A: W_PUMP+; AIO Pump; Water Pump Speed; Pump Fan Speed
+P: Define a rotação da bomba de watercooler. || Não deve ser reduzida abaixo do recomendado pelo fabricante. || Bomba abaixo do necessário superaquece a CPU; PWM em 100% é comum. || Full speed ou o que o fabricante recomenda.
+E: Sets the water-cooler pump speed. || It must not go below what the maker recommends. || A pump slower than needed overheats the CPU; PWM at 100% is common. || Full speed or what the maker recommends.
+S: Define la velocidad de la bomba del watercooler. || No debe bajarse del valor que recomienda el fabricante. || Una bomba más lenta de lo necesario sobrecalienta la CPU; PWM al 100% es lo común. || Full speed o lo que recomiende el fabricante.
+
+@fan_step|P|b|auto|auto|0
+N: Fan Step Up / Step Down Time
+A: Fan Step Up Time; Fan Step Down Time; Fan Response Time; Smoothing
+P: Controla quão rápido a ventoinha acelera e desacelera. || Não aumenta a refrigeração máxima. || Reduz o efeito sanfona de ruído; sem efeito em FPS. || Auto.
+E: Controls how fast the fan ramps up and down. || It does not raise maximum cooling. || Reduces the noise "yo-yo"; no FPS effect. || Auto.
+S: Controla qué tan rápido acelera y desacelera el ventilador. || No aumenta la refrigeración máxima. || Reduce el efecto yoyó del ruido; sin efecto en FPS. || Auto.
+
+@acpi_trip_points|R|a|keep|auto|0
+N: ACPI Thermal Trip Points (Passive / Critical)
+A: Passive Cooling Trip Point; Critical Trip Point; ACPI Thermal Zone
+P: Define as temperaturas em que o Windows reduz o clock ou desliga. || Não é um recurso de desempenho. || Subir pontos arrisca dano; baixar pode reduzir desempenho. || Auto.
+E: Defines the temperatures at which Windows lowers clock or shuts down. || It is not a performance feature. || Raising the points risks damage; lowering them can reduce performance. || Auto.
+S: Define las temperaturas a las que Windows reduce el reloj o apaga. || No es una función de rendimiento. || Subir los puntos arriesga daño; bajarlos puede reducir el rendimiento. || Auto.

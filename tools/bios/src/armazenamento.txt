@@ -1,0 +1,76 @@
+@sata_mode|M|a|keep|auto|0
+N: SATA Mode (AHCI / RAID / IDE)
+A: SATA Configuration; SATA Controller Mode; Configure SATA As; OnChip SATA Type
+P: Define como o controlador SATA se apresenta ao sistema. || Não acelera NVMe. || AHCI é o correto para SSD/HDD modernos; trocar de modo com o Windows instalado pode causar tela azul (INACCESSIBLE_BOOT_DEVICE). || Mantenha AHCI; não troque sem preparar o Windows.
+E: Defines how the SATA controller presents itself to the system. || It does not speed up NVMe. || AHCI is right for modern SSD/HDD; changing mode with Windows installed can cause a blue screen (INACCESSIBLE_BOOT_DEVICE). || Keep AHCI; do not switch without preparing Windows.
+S: Define cómo se presenta el controlador SATA al sistema. || No acelera NVMe. || AHCI es lo correcto para SSD/HDD modernos; cambiar el modo con Windows instalado puede causar pantalla azul (INACCESSIBLE_BOOT_DEVICE). || Mantenga AHCI; no lo cambie sin preparar Windows.
+
+@intel_vmd|M|a|off|off|0
+N: Intel VMD (Volume Management Device) / RST
+A: VMD Controller; Intel Rapid Storage Technology; RST Premium; Intel RST
+P: Coloca NVMe/SATA sob o controlador Intel RST/VMD. || Não é necessário em PC comum com NVMe. || Exige driver especial no instalador e pode atrapalhar; sem ganho de FPS. || Desligado, salvo uso de RAID Intel.
+E: Places NVMe/SATA under the Intel RST/VMD controller. || It is not needed on an ordinary NVMe PC. || It needs a special driver in the installer and can get in the way; no FPS gain. || Off unless you use Intel RAID.
+S: Coloca NVMe/SATA bajo el controlador Intel RST/VMD. || No es necesario en un PC común con NVMe. || Requiere un driver especial en el instalador y puede estorbar; sin ganancia de FPS. || Desactivado salvo que use RAID de Intel.
+
+@nvme_raid|M|a|off|off|0
+N: NVMe RAID Mode
+A: AMD RAIDXpert2; NVMe RAID; PCIe RAID Mode
+P: Habilita RAID por BIOS (AMD RAIDXpert2) nos NVMe. || Não é necessário para um único SSD. || Exige driver na instalação do Windows e muda a forma como o disco é visto. || Desligado, salvo se montar RAID.
+E: Enables BIOS-level RAID (AMD RAIDXpert2) on NVMe drives. || It is not needed for a single SSD. || It needs a driver during Windows setup and changes how the disk appears. || Off unless you build a RAID.
+S: Habilita RAID por BIOS (AMD RAIDXpert2) en NVMe. || No hace falta para un solo SSD. || Requiere un driver al instalar Windows y cambia cómo se ve el disco. || Desactivado salvo que monte un RAID.
+
+@sata_alpm|P|b|auto|auto|0
+N: SATA Aggressive Link Power Management (ALPM)
+A: ALPM; Aggressive LPM Support; HIPM; DIPM; SATA Link Power Management
+P: Põe o link SATA em baixo consumo quando ocioso. || Não afeta o NVMe. || Pode adicionar microatrasos ao despertar do SATA; sem efeito perceptível em jogos. || Auto.
+E: Puts the SATA link in low power when idle. || It does not affect NVMe. || May add micro-delays on SATA wake-up; no perceptible effect in games. || Auto.
+S: Pone el enlace SATA en bajo consumo cuando está inactivo. || No afecta a NVMe. || Puede añadir microretardos al despertar SATA; sin efecto perceptible en juegos. || Auto.
+
+@sata_devslp|P|b|auto|auto|0
+N: SATA DevSleep
+A: DevSleep; Device Sleep; DEVSLP
+P: Permite ao SSD SATA entrar em um sono muito profundo. || Só vale em SSD compatível. || Economia de energia, sem relação com FPS. || Auto.
+E: Lets a SATA SSD enter a very deep sleep. || Only applies to a compatible SSD. || Power saving, unrelated to FPS. || Auto.
+S: Permite que un SSD SATA entre en un sueño muy profundo. || Solo aplica a un SSD compatible. || Ahorro de energía, sin relación con FPS. || Auto.
+
+@sata_hotplug|P|b|auto|off|0
+N: SATA Hot Plug
+A: Hot Plug (per SATA port); eSATA Hot Plug
+P: Permite conectar e remover discos SATA com o PC ligado. || Não é necessário para discos fixos. || Sem efeito em jogos. || Desligue nas portas que não usam.
+E: Allows connecting and removing SATA drives while powered on. || It is not needed for fixed drives. || No effect in games. || Turn off on unused ports.
+S: Permite conectar y quitar discos SATA con el equipo encendido. || No hace falta para discos fijos. || Sin efecto en juegos. || Desactívelo en los puertos que no use.
+
+@sata_port|P|b|on|on|0
+N: SATA Port Enable (per port)
+A: Port 0..N; SATA Port Control; Port Enable
+P: Liga ou desliga cada porta SATA individualmente. || Não afeta o NVMe. || Desligar portas não usadas não melhora jogos. || Ligado nas que usa.
+E: Turns each SATA port on or off individually. || It does not affect NVMe. || Turning off unused ports does not improve games. || On for the ports you use.
+S: Activa o desactiva cada puerto SATA individualmente. || No afecta a NVMe. || Desactivar puertos sin uso no mejora los juegos. || Activado en los que use.
+
+@nvme_link_speed|M|b|auto|auto|0
+N: M.2 PCIe Link Speed (Gen 3/4/5)
+A: M.2 Slot Speed; M2_1 Link Speed; PCIe Storage Gen
+P: Fixa a geração PCIe do slot M.2. || Não deixa o SSD mais rápido que ele já é. || Forçar Gen mais baixa só ajuda a estabilizar SSD instável; carregamento de jogos quase não muda entre Gen 3 e 4. || Auto.
+E: Pins the PCIe generation of the M.2 slot. || It does not make the SSD faster than it is. || Forcing a lower Gen only stabilizes a flaky SSD; game load times barely differ between Gen 3 and 4. || Auto.
+S: Fija la generación PCIe de la ranura M.2. || No hace el SSD más rápido de lo que es. || Forzar una Gen menor solo estabiliza un SSD inestable; los tiempos de carga de juegos casi no cambian entre Gen 3 y 4. || Auto.
+
+@m2_sata_share|M|b|info|varies|0
+N: M.2 / SATA Lane Sharing
+A: M.2 Share Mode; SATA Port Sharing; M2/SATA Switch
+P: Em algumas placas, usar certos slots M.2 desliga portas SATA ou outro slot. || Não é um ajuste, é uma limitação de linhas. || Evita surpresas: um HD pode sumir ao instalar um NVMe. || Consulte o manual da placa antes de montar.
+E: On some boards, using certain M.2 slots disables SATA ports or another slot. || It is not a tweak, it is a lane limitation. || Avoids surprises: a hard drive may vanish when you install an NVMe. || Check the board manual before building.
+S: En algunas placas, usar ciertas ranuras M.2 desactiva puertos SATA u otra ranura. || No es un ajuste, es una limitación de líneas. || Evita sorpresas: un disco puede desaparecer al instalar un NVMe. || Consulte el manual de la placa antes de montar.
+
+@smart_monitoring|P|b|on|on|0
+N: S.M.A.R.T. Monitoring
+A: SMART Support; HDD S.M.A.R.T. Capability; SMART Self Test
+P: Habilita o monitoramento de saúde do disco. || Não conserta discos com defeito. || Sem efeito em FPS; avisa de falhas na BIOS. || Ligado.
+E: Enables disk health monitoring. || It does not repair failing disks. || No FPS effect; warns of failures in the BIOS. || On.
+S: Habilita la supervisión de salud del disco. || No repara discos defectuosos. || Sin efecto en FPS; avisa de fallos en la BIOS. || Activado.
+
+@storage_oprom|P|b|auto|auto|0
+N: Storage Option ROM Policy
+A: Launch Storage OpROM Policy; Storage OpROM; Option ROM Launch Policy
+P: Decide se roda o Option ROM de controladores de armazenamento no boot. || Não afeta o desempenho após o boot. || Só altera o tempo de boot e o suporte a modo Legacy. || Auto/UEFI only.
+E: Decides whether storage controller Option ROMs run at boot. || It does not affect performance after boot. || It only changes boot time and Legacy-mode support. || Auto/UEFI only.
+S: Decide si se ejecutan los Option ROM de controladores de almacenamiento en el arranque. || No afecta el rendimiento tras el arranque. || Solo cambia el tiempo de arranque y el soporte del modo Legacy. || Auto/UEFI only.

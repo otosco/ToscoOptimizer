@@ -1,0 +1,69 @@
+@fast_boot|P|b|off|off|0
+N: Fast Boot
+A: Fast Boot; Quick Boot; Fast Boot (UEFI); Ultra Fast Boot
+P: Pula etapas de checagem de hardware no boot. || Não afeta o desempenho em jogos. || Só encurta o boot. Pode impedir entrar na BIOS com teclado USB. || Desligado enquanto ajusta a BIOS.
+E: Skips hardware check steps at boot. || It does not affect in-game performance. || It only shortens boot. It can block entering the BIOS with a USB keyboard. || Off while tuning the BIOS.
+S: Omite etapas de comprobación de hardware en el arranque. || No afecta el rendimiento en juegos. || Solo acorta el arranque. Puede impedir entrar en la BIOS con teclado USB. || Desactivado mientras ajusta la BIOS.
+
+@csm|P|m|off|varies|1
+N: CSM (Compatibility Support Module)
+A: Launch CSM; CSM Support; Legacy Support; Compatibility Support Module
+P: Emula a BIOS antiga para sistemas e placas de vídeo sem UEFI. || Não é necessário no Windows 11. || Sem ganho de FPS. Ligado bloqueia Secure Boot e Resizable BAR; o Vanguard no Windows 11 precisa de Secure Boot. || Desligado (UEFI puro).
+E: Emulates the old BIOS for systems and graphics cards without UEFI. || It is not needed on Windows 11. || No FPS gain. On, it blocks Secure Boot and Resizable BAR; Vanguard on Windows 11 needs Secure Boot. || Off (pure UEFI).
+S: Emula la BIOS antigua para sistemas y tarjetas de video sin UEFI. || No es necesario en Windows 11. || Sin ganancia de FPS. Activado bloquea Secure Boot y Resizable BAR; Vanguard en Windows 11 necesita Secure Boot. || Desactivado (UEFI puro).
+
+@boot_mode|M|a|keep|on|1
+N: Boot Mode (UEFI / Legacy)
+A: Boot Mode Select; UEFI Boot; Legacy Boot; Boot List Option
+P: Define se a BIOS inicia o sistema em UEFI ou em modo Legacy. || Não converte o disco. || Trocar sem converter o disco (MBR/GPT) impede o Windows de iniciar; UEFI é o requisito do Windows 11. || UEFI; não troque sem backup.
+E: Defines whether the BIOS starts the system in UEFI or Legacy mode. || It does not convert the disk. || Switching without converting the disk (MBR/GPT) stops Windows from starting; UEFI is the Windows 11 requirement. || UEFI; do not switch without a backup.
+S: Define si la BIOS inicia el sistema en UEFI o en modo Legacy. || No convierte el disco. || Cambiarlo sin convertir el disco (MBR/GPT) impide que Windows inicie; UEFI es el requisito de Windows 11. || UEFI; no lo cambie sin copia de seguridad.
+
+@boot_logo|P|b|off|on|0
+N: Full Screen Logo / Boot Logo
+A: Quiet Boot; Full Screen Logo Display; Boot Logo
+P: Mostra o logo do fabricante em vez das mensagens de POST. || Não afeta o desempenho. || Desligar mostra mensagens úteis para diagnóstico. || Desligado para ver as mensagens.
+E: Shows the maker's logo instead of POST messages. || It does not affect performance. || Turning it off shows messages useful for diagnosis. || Off to see messages.
+S: Muestra el logo del fabricante en lugar de los mensajes de POST. || No afecta el rendimiento. || Desactivarlo muestra mensajes útiles para diagnóstico. || Desactivado para ver los mensajes.
+
+@setup_prompt_timeout|P|b|auto|auto|0
+N: Setup Prompt Timeout / POST Delay
+A: Boot Delay; Setup Prompt Timeout; POST Delay Time
+P: Tempo de espera para apertar a tecla de entrada da BIOS. || Não afeta o desempenho. || Reduzir encurta o boot em segundos. || Auto.
+E: Wait time to press the BIOS entry key. || It does not affect performance. || Reducing it shortens boot by seconds. || Auto.
+S: Tiempo de espera para pulsar la tecla de entrada a la BIOS. || No afecta el rendimiento. || Reducirlo acorta el arranque en segundos. || Auto.
+
+@numlock_state|P|b|auto|auto|0
+N: Bootup NumLock State
+A: NumLock; Bootup Num-Lock
+P: Define se o NumLock inicia ligado. || Não é ajuste de desempenho. || Sem efeito em jogos. || Conforme sua preferência.
+E: Defines whether NumLock starts on. || It is not a performance setting. || No effect in games. || Your preference.
+S: Define si NumLock inicia activado. || No es un ajuste de rendimiento. || Sin efecto en juegos. || Según su preferencia.
+
+@post_beep|P|b|auto|auto|0
+N: POST Beep / System Speaker
+A: Post Report; Beep Sound; Speaker; Post Beep
+P: Liga o som de diagnóstico do alto-falante da placa. || Não é som de jogo. || Sem efeito em FPS; ajuda a achar falhas de hardware. || Ligado se tiver alto-falante.
+E: Turns on the board speaker's diagnostic sound. || It is not game audio. || No FPS effect; helps locate hardware faults. || On if you have the speaker.
+S: Activa el sonido de diagnóstico del altavoz de la placa. || No es audio de juego. || Sin efecto en FPS; ayuda a localizar fallos de hardware. || Activado si tiene el altavoz.
+
+@boot_priority|P|b|keep|varies|0
+N: Boot Option Priorities
+A: Boot Priority; Boot Order; Boot Option #1
+P: Ordem dos dispositivos que a BIOS tenta iniciar. || Não muda desempenho. || Sem efeito em jogos; colocar o disco do Windows primeiro encurta o boot. || Disco do Windows primeiro.
+E: Order of devices the BIOS tries to boot. || It does not change performance. || No effect in games; putting the Windows disk first shortens boot. || Windows disk first.
+S: Orden de los dispositivos que la BIOS intenta arrancar. || No cambia el rendimiento. || Sin efecto en juegos; poner primero el disco de Windows acorta el arranque. || Disco de Windows primero.
+
+@os_type|P|m|keep|varies|1
+N: OS Type / Windows 10-11 WHQL Support
+A: OS Type; Windows UEFI Mode; Windows 10 WHQL Support; Other OS
+P: Informa à BIOS qual sistema será iniciado (modo Windows UEFI ou Outros). || Não é um recurso de desempenho. || Em algumas placas, "Windows UEFI Mode" ativa Secure Boot; sem efeito em FPS. || Windows UEFI Mode.
+E: Tells the BIOS which system will boot (Windows UEFI mode or Other). || It is not a performance feature. || On some boards "Windows UEFI Mode" turns on Secure Boot; no FPS effect. || Windows UEFI Mode.
+S: Informa a la BIOS qué sistema arrancará (modo Windows UEFI u Otros). || No es una función de rendimiento. || En algunas placas "Windows UEFI Mode" activa Secure Boot; sin efecto en FPS. || Windows UEFI Mode.
+
+@wait_f1_error|P|b|off|on|0
+N: Wait for F1 If Error
+A: Halt On Errors; Wait For 'F1' If Error; POST Error Pause
+P: Para o boot até uma tecla ser apertada quando há erro de POST. || Não corrige o erro. || Sem efeito em jogos; desligar evita ficar preso em avisos inofensivos. || Desligado.
+E: Stops the boot until a key is pressed when a POST error occurs. || It does not fix the error. || No effect in games; turning it off avoids getting stuck on harmless warnings. || Off.
+S: Detiene el arranque hasta pulsar una tecla cuando hay un error de POST. || No corrige el error. || Sin efecto en juegos; desactivarlo evita quedar atascado en avisos inofensivos. || Desactivado.

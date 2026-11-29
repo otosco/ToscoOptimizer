@@ -1,0 +1,55 @@
+@onboard_lan|P|b|on|on|0
+N: Onboard LAN Controller
+A: LAN Controller; Intel LAN; Realtek LAN; 2.5G LAN; Onboard Ethernet
+P: Liga a porta Ethernet da placa. || Não melhora o ping de quem já usa cabo. || Desligar só faz sentido se usa placa de rede separada. || Ligado.
+E: Turns on the board's Ethernet port. || It does not improve ping for those already on cable. || Turning it off only makes sense with a separate network card. || On.
+S: Activa el puerto Ethernet de la placa. || No mejora el ping de quien ya usa cable. || Desactivarlo solo tiene sentido con una tarjeta de red aparte. || Activado.
+
+@lan_boot_rom|P|b|off|off|0
+N: LAN Boot ROM / PXE Boot
+A: Network Stack; PXE Boot; LAN PXE OpROM; Network Boot
+P: Permite iniciar o PC pela rede. || Não é necessário em casa. || Desligar acelera um pouco o boot; sem efeito em jogos. || Desligado.
+E: Allows booting the PC over the network. || It is not needed at home. || Turning it off speeds boot a little; no effect in games. || Off.
+S: Permite arrancar el PC por red. || No hace falta en casa. || Desactivarlo acelera un poco el arranque; sin efecto en juegos. || Desactivado.
+
+@pxe_ip|P|b|off|off|0
+N: PXE IPv4 / IPv6 Support
+A: IPv4 PXE Support; IPv6 PXE Support; HTTP Boot Support
+P: Define quais pilhas de rede o boot por rede pode usar. || Não afeta IPv6 no Windows. || Sem efeito em jogos. || Desligado.
+E: Defines which network stacks network boot may use. || It does not affect IPv6 in Windows. || No effect in games. || Off.
+S: Define qué pilas de red puede usar el arranque por red. || No afecta a IPv6 en Windows. || Sin efecto en juegos. || Desactivado.
+
+@wol|P|b|off|off|0
+N: Wake on LAN
+A: WOL; Power On By LAN; Wake on PCI-E LAN
+P: Permite ligar o PC por pacote de rede. || Não melhora a rede em jogos. || Sem efeito em ping; ligado pode acordar o PC sem querer. || Desligado, salvo uso remoto.
+E: Allows powering on the PC by a network packet. || It does not improve gaming network. || No effect on ping; on, it can wake the PC unexpectedly. || Off unless used remotely.
+S: Permite encender el PC mediante un paquete de red. || No mejora la red en juegos. || Sin efecto en el ping; activado puede encender el PC sin querer. || Desactivado salvo uso remoto.
+
+@green_ethernet|M|b|off|auto|0
+N: Green Ethernet / Energy Efficient Ethernet (EEE)
+A: EEE; Green Ethernet; LAN Power Saving; Energy Efficient Ethernet
+P: Reduz a energia da porta Ethernet quando ociosa. || Não é ajuste de velocidade. || Pode causar quedas ou micro-atrasos em alguns chips de rede; desligar é recomendação comum de latência, ganho difícil de medir. || Desligado se a rede oscilar (geralmente também no driver).
+E: Lowers Ethernet port power when idle. || It is not a speed setting. || It can cause drops or micro-delays on some network chips; turning it off is a common latency tip, gain hard to measure. || Off if the network is flaky (usually also in the driver).
+S: Reduce la energía del puerto Ethernet cuando está inactivo. || No es un ajuste de velocidad. || Puede causar cortes o microretardos en algunos chips de red; desactivarlo es un consejo común de latencia, ganancia difícil de medir. || Desactivado si la red oscila (normalmente también en el driver).
+
+@onboard_wifi|M|b|on|on|0
+N: Onboard Wi-Fi / Bluetooth
+A: WLAN Controller; Wireless LAN; Bluetooth Controller; Onboard WLAN/BT
+P: Liga o módulo Wi-Fi e Bluetooth da placa. || Não melhora Ethernet. || Desligar quando só usa cabo remove interrupções e uma fonte de interferência; ganho pequeno e dependente do driver. || Desligado se não usa Wi-Fi/Bluetooth.
+E: Turns on the board's Wi-Fi and Bluetooth module. || It does not improve Ethernet. || Turning it off when you only use cable removes interrupts and a source of interference; small, driver-dependent gain. || Off if you do not use Wi-Fi/Bluetooth.
+S: Activa el módulo Wi-Fi y Bluetooth de la placa. || No mejora Ethernet. || Desactivarlo si solo usa cable elimina interrupciones y una fuente de interferencia; ganancia pequeña y dependiente del driver. || Desactivado si no usa Wi-Fi/Bluetooth.
+
+@lan_aspm|P|b|off|auto|0
+N: LAN PCIe Power Management (LAN ASPM)
+A: LAN ASPM; PCIe LAN Power Management; Realtek LAN ASPM
+P: Economia de energia no link PCIe da placa de rede. || Não afeta a velocidade nominal do link. || Pode somar um microatraso ao despertar; não há ganho medido relevante. || Desligado ou Auto.
+E: Power saving on the network card's PCIe link. || It does not affect nominal link speed. || May add a micro-delay on wake; no relevant measured gain. || Off or Auto.
+S: Ahorro de energía en el enlace PCIe de la tarjeta de red. || No afecta la velocidad nominal del enlace. || Puede sumar un microretardo al despertar; sin ganancia medida relevante. || Desactivado o Auto.
+
+@intel_amt|P|m|off|off|0
+N: Intel AMT / vPro Configuration
+A: AMT Configuration; Intel Management Engine Technology; MEBx; vPro
+P: Gerenciamento remoto fora de banda de PCs Intel corporativos. || Não existe em CPUs/chipsets comuns de consumo. || Se estiver presente, deixar desligado reduz a superfície de ataque; sem relação com FPS. || Desligado.
+E: Out-of-band remote management on corporate Intel PCs. || It does not exist on ordinary consumer CPUs/chipsets. || If present, leaving it off reduces attack surface; unrelated to FPS. || Off.
+S: Gestión remota fuera de banda en PCs Intel corporativos. || No existe en CPUs/chipsets de consumo comunes. || Si existe, dejarlo desactivado reduce la superficie de ataque; sin relación con FPS. || Desactivado.

@@ -1,0 +1,97 @@
+@above4g|G|b|on|off|0
+N: Above 4G Decoding
+A: Above 4GB MMIO; 4G Decoding; Above 4G Memory/Crypto Currency Mining
+P: Permite mapear dispositivos PCIe (como a VRAM da GPU) acima do endereço de 4 GB. || Não aumenta a VRAM nem o FPS sozinho. || É pré-requisito do Resizable BAR; sozinho não muda nada, com ReBAR ativo pode render alguns por cento. || Ative junto com o Resizable BAR (exige UEFI e CSM desligado).
+E: Allows mapping PCIe devices (such as GPU VRAM) above the 4 GB address. || It does not add VRAM or FPS by itself. || It is the prerequisite of Resizable BAR; alone it changes nothing, with ReBAR it can yield a few percent. || Enable together with Resizable BAR (needs UEFI with CSM off).
+S: Permite mapear dispositivos PCIe (como la VRAM de la GPU) por encima de la dirección de 4 GB. || No aumenta la VRAM ni los FPS por sí solo. || Es requisito de Resizable BAR; solo no cambia nada, con ReBAR puede rendir unos pocos puntos. || Actívelo junto con Resizable BAR (requiere UEFI con CSM desactivado).
+
+@rebar|G|b|on|off|0
+N: Resizable BAR (Re-Size BAR Support)
+A: ReBAR; Smart Access Memory (SAM); Clever Access Memory; Re-Size BAR Support
+P: Permite à CPU acessar toda a VRAM da GPU em uma só janela. || Não é overclock e não melhora todos os jogos. || Ganho que varia de nenhum a alguns por cento por jogo; raramente piora. || Ative se GPU e driver suportarem; confirme no Painel NVIDIA ou AMD Software.
+E: Lets the CPU access the whole GPU VRAM in a single window. || It is not overclocking and does not improve every game. || Gain ranges from none to a few percent per game; rarely worse. || Enable if GPU and driver support it; confirm in the NVIDIA Control Panel or AMD Software.
+S: Permite a la CPU acceder a toda la VRAM de la GPU en una sola ventana. || No es overclock y no mejora todos los juegos. || La ganancia va de ninguna a unos pocos puntos según el juego; rara vez empeora. || Actívelo si GPU y driver lo soportan; confirme en el Panel NVIDIA o AMD Software.
+
+@pcie_link_speed|M|b|auto|auto|0
+N: PCIe Slot Link Speed (Gen 3 / 4 / 5)
+A: PCIEX16 Slot Speed; PEG Link Speed; PCIe Speed; PCI Express Gen Mode
+P: Fixa ou limita a geração PCIe de cada slot. || Não aumenta a banda além do que o dispositivo suporta. || GPUs atuais quase não perdem desempenho em Gen 4 contra Gen 5; forçar Gen mais baixa só serve para corrigir instabilidade com riser ou cabo. || Auto.
+E: Pins or limits the PCIe generation of each slot. || It does not raise bandwidth beyond what the device supports. || Current GPUs barely lose performance on Gen 4 versus Gen 5; forcing a lower Gen only fixes instability with risers or cables. || Auto.
+S: Fija o limita la generación PCIe de cada ranura. || No aumenta el ancho de banda más allá de lo que soporta el dispositivo. || Las GPUs actuales casi no pierden rendimiento en Gen 4 frente a Gen 5; forzar una Gen menor solo corrige inestabilidad con risers o cables. || Auto.
+
+@pcie_clock|R|a|keep|auto|0
+N: PCIe Clock (PEG / DMI Clock Frequency)
+A: PCIE Clock; PEG Clock; PCI-E Frequency; 100 MHz PCIe Clock
+P: Frequência base do barramento PCIe, normalmente 100 MHz. || Não é overclock seguro da GPU. || Aumentar o clock pode corromper dados de disco NVMe e causar travamentos; ganho nulo. || Mantenha 100 MHz.
+E: Base frequency of the PCIe bus, normally 100 MHz. || It is not a safe GPU overclock. || Raising it can corrupt NVMe disk data and crash; no gain. || Keep 100 MHz.
+S: Frecuencia base del bus PCIe, normalmente 100 MHz. || No es un overclock seguro de la GPU. || Subirla puede corromper datos de discos NVMe y causar cuelgues; ganancia nula. || Mantenga 100 MHz.
+
+@pcie_spread|M|b|off|auto|0
+N: PCIe Spread Spectrum
+A: PCIE Spread Spectrum; PEG/DMI Spread Spectrum; SSC
+P: Modula levemente o clock PCIe para reduzir interferência eletromagnética. || Não altera a velocidade nominal. || Desligar pode estabilizar overclock de BCLK; sem efeito em FPS. || Auto.
+E: Slightly modulates the PCIe clock to reduce electromagnetic interference. || It does not change nominal speed. || Turning it off may stabilize BCLK overclocks; no FPS effect. || Auto.
+S: Modula ligeramente el reloj PCIe para reducir la interferencia electromagnética. || No cambia la velocidad nominal. || Desactivarlo puede estabilizar overclocks de BCLK; sin efecto en FPS. || Auto.
+
+@pcie_bifurcation|M|m|auto|auto|0
+N: PCIe Bifurcation / Lane Configuration
+A: PCIEX16 Bifurcation; x8/x8 Mode; PCIe RAID Mode; Lane Sharing
+P: Divide as linhas do slot principal entre dispositivos (x16 vira x8/x8 ou x4/x4/x4/x4). || Não cria linhas novas. || Necessário para placas de vários NVMe; a GPU em x8 perde pouco em Gen 4. || Auto.
+E: Splits the main slot's lanes between devices (x16 becomes x8/x8 or x4/x4/x4/x4). || It does not create new lanes. || Needed for multi-NVMe cards; a GPU at x8 loses little on Gen 4. || Auto.
+S: Divide las líneas de la ranura principal entre dispositivos (x16 pasa a x8/x8 o x4/x4/x4/x4). || No crea líneas nuevas. || Necesario para tarjetas con varios NVMe; una GPU en x8 pierde poco en Gen 4. || Auto.
+
+@pcie_ari|P|b|auto|auto|0
+N: PCIe ARI Support
+A: ARI; Alternative Routing-ID Interpretation; ARI Forwarding
+P: Permite mais funções por dispositivo PCIe, usado por virtualização e SR-IOV. || Não melhora jogos. || Sem efeito em FPS. || Auto.
+E: Allows more functions per PCIe device, used by virtualization and SR-IOV. || It does not improve games. || No FPS effect. || Auto.
+S: Permite más funciones por dispositivo PCIe, usado por virtualización y SR-IOV. || No mejora los juegos. || Sin efecto en FPS. || Auto.
+
+@pcie_aer|P|b|auto|auto|0
+N: PCIe Advanced Error Reporting (AER)
+A: AER; PCIe AER Support; PCI Express Error Reporting
+P: Habilita o relatório detalhado de erros PCIe ao sistema. || Não corrige o erro. || Não muda desempenho; ajuda a diagnosticar riser ou slot com problema. || Auto.
+E: Enables detailed PCIe error reporting to the system. || It does not fix the error. || It does not change performance; it helps diagnose a bad riser or slot. || Auto.
+S: Habilita el informe detallado de errores PCIe al sistema. || No corrige el error. || No cambia el rendimiento; ayuda a diagnosticar un riser o ranura defectuosos. || Auto.
+
+@pcie_ltr|P|b|auto|auto|0
+N: PCIe Latency Tolerance Reporting (LTR)
+A: LTR; Latency Tolerance Reporting
+P: Dispositivos informam quanto atraso toleram para economia de energia. || Não é ajuste de desempenho. || Sem efeito mensurável em jogos. || Auto.
+E: Devices report how much delay they tolerate for power saving. || It is not a performance setting. || No measurable effect in games. || Auto.
+S: Los dispositivos informan cuánto retardo toleran para ahorrar energía. || No es un ajuste de rendimiento. || Sin efecto medible en juegos. || Auto.
+
+@pcie_hotplug|P|b|off|auto|0
+N: PCIe Hot-Plug
+A: Hot Plug; PCIe Hot Plug Support
+P: Permite remover e inserir dispositivos PCIe com o sistema ligado. || Não se aplica à maioria dos desktops. || Sem efeito em FPS. || Desligado salvo uso específico.
+E: Allows removing and inserting PCIe devices while powered on. || It does not apply to most desktops. || No FPS effect. || Off unless you need it.
+S: Permite quitar e insertar dispositivos PCIe con el sistema encendido. || No aplica a la mayoría de equipos de escritorio. || Sin efecto en FPS. || Desactivado salvo uso específico.
+
+@pcie_max_payload|P|m|auto|auto|0
+N: PCIe Maximum Payload Size
+A: Max Payload Size; MPS; Max Read Request Size
+P: Tamanho máximo dos pacotes de dados PCIe. || Não aumenta a velocidade do link. || Em desktops Auto já escolhe bem; mexer pode causar instabilidade. || Auto.
+E: Maximum size of PCIe data packets. || It does not raise link speed. || On desktops Auto already chooses well; changing it can cause instability. || Auto.
+S: Tamaño máximo de los paquetes de datos PCIe. || No aumenta la velocidad del enlace. || En equipos de escritorio Auto ya elige bien; cambiarlo puede causar inestabilidad. || Auto.
+
+@aperture_size|M|b|auto|auto|0
+N: Aperture Size
+A: Graphics Aperture Size; AGP Aperture Size; PEG Aperture
+P: Tamanho da janela de memória gráfica visível à CPU (herança do AGP). || Não aumenta VRAM. || Em placas modernas é ignorado ou irrelevante; com ReBAR quem manda é o BAR. || Auto.
+E: Size of the graphics memory window visible to the CPU (AGP legacy). || It does not add VRAM. || On modern boards it is ignored or irrelevant; with ReBAR the BAR rules. || Auto.
+S: Tamaño de la ventana de memoria gráfica visible para la CPU (herencia de AGP). || No aumenta la VRAM. || En placas modernas se ignora o es irrelevante; con ReBAR manda el BAR. || Auto.
+
+@mmio_high_size|M|m|auto|auto|0
+N: MMIO High Size / MMIO High Base
+A: MMIO High Base; MMIO High Size; PCI MMIO Space Size
+P: Reserva espaço de endereços acima de 4 GB para dispositivos PCIe. || Não aumenta a memória da GPU. || Algumas placas pedem valor maior para o Resizable BAR funcionar com GPUs de muita VRAM. || Auto; aumente só se o ReBAR não ligar.
+E: Reserves address space above 4 GB for PCIe devices. || It does not add GPU memory. || Some boards need a larger value for Resizable BAR to work on high-VRAM GPUs. || Auto; raise only if ReBAR will not enable.
+S: Reserva espacio de direcciones por encima de 4 GB para dispositivos PCIe. || No aumenta la memoria de la GPU. || Algunas placas piden un valor mayor para que Resizable BAR funcione con GPUs de mucha VRAM. || Auto; súbalo solo si ReBAR no se activa.
+
+@pcie_native_pm|P|b|auto|auto|0
+N: PCIe Native Power Management
+A: Native PCIE Enable; PCIe Native Control; Native ASPM
+P: Delega ao Windows o gerenciamento de energia dos dispositivos PCIe. || Não é overclock. || Sem ganho de FPS; pode influenciar economia de energia e compatibilidade de ASPM. || Auto.
+E: Hands PCIe device power management over to Windows. || It is not overclocking. || No FPS gain; it may affect power saving and ASPM compatibility. || Auto.
+S: Delega a Windows la gestión de energía de los dispositivos PCIe. || No es overclock. || Sin ganancia de FPS; puede influir en el ahorro de energía y la compatibilidad de ASPM. || Auto.

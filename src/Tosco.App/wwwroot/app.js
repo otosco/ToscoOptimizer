@@ -179,7 +179,8 @@
     kernel: { tk: "view.kernel.title", dk: "view.kernel.desc", cat: "kernel" },
     booster: { tk: "view.booster.title", dk: "view.booster.desc" },
     diag: { tk: "view.diag.title", dk: "view.diag.desc" },
-    extrator: { tk: "view.extrator.title", dk: "view.extrator.desc" }
+    extrator: { tk: "view.extrator.title", dk: "view.extrator.desc" },
+    bios: { tk: "view.bios.title", dk: "view.bios.desc" }
   };
   const vTitle = (k) => t(VIEWS[k].tk);
   const vDesc = (k) => t(VIEWS[k].dk);
@@ -803,6 +804,89 @@
     }
   }
 
+  // ============================================================ guia de BIOS (somente leitura) + referência
+  const BIOS_ST = { ativo: "bios.st.ativo", desativado: "bios.st.desativado", indeterminado: "bios.st.indeterminado", info: "bios.st.info" };
+  const BIOS_ST_CLASS = { ativo: "ok", desativado: "atencao", indeterminado: "info", info: "info" };
+  const BIOS_CLS = { ganho_comprovado: "bios.cls.ganho", marginal: "bios.cls.marginal", placebo: "bios.cls.placebo", risco: "bios.cls.risco" };
+  const BIOS_RISK = { baixo: "bios.risk.baixo", medio: "bios.risk.medio", alto: "bios.risk.alto" };
+  const biosClsCss = (c) => "b-cls-" + (c === "risco" ? "risco_seguranca" : c);
+
+  async function renderBios() {
+    const c = $("#content");
+    clear(c);
+    c.appendChild(h("div", { class: "view-head" }, h("h2", { text: vTitle("bios") }), h("p", { text: vDesc("bios") })));
+    c.appendChild(h("div", { class: "banner info", text: t("bios.readonly") }));
+
+    const secDet = h("div", { class: "panel" }, h("h3", { text: t("bios.detectTitle") }), h("div", { class: "loading", text: t("bios.reading") }));
+    const secRef = h("div", { class: "panel", style: "margin-top:14px" });
+    c.appendChild(secDet); c.appendChild(secRef);
+
+    try {
+      const rep = await call("biosGuia");
+      secDet.replaceChildren(h("h3", { text: t("bios.detectTitle") }), ...rep.itens.map((it) => {
+        const det = h("details", null, h("summary", { class: "muted", text: t("bios.lblMeaning") + " / " + t("bios.lblWhere") }),
+          h("p", { text: t("bios.lblMeaning") + ": " + it.significado }), h("p", { text: t("bios.lblWhere") + ": " + it.onde }),
+          h("p", { text: t("bios.lblGain") + ": " + it.ganho }), h("p", { text: t("bios.lblRisk") + ": " + it.risco }));
+        return h("div", { class: "achado " + (BIOS_ST_CLASS[it.status] || "info") },
+          h("div", { class: "dot" }),
+          h("div", { class: "grow" },
+            h("h4", { text: it.titulo + " - " + t(BIOS_ST[it.status] || "bios.st.info") }),
+            h("p", { text: it.valor }), h("p", { text: it.resumo }), det));
+      }));
+    } catch (e) { secDet.replaceChildren(h("h3", { text: t("bios.detectTitle") }), h("div", { class: "banner bad", text: e.message })); }
+
+    // ---- referência (lista pesquisável + PDF) ----
+    let data = null;
+    try { const r = await fetch("bios/bios_items." + LANG + ".json", { cache: "no-store" }); data = await r.json(); } catch { data = null; }
+    const head = h("h3", { text: t("bios.refTitle") });
+    if (!data) { secRef.replaceChildren(head, h("div", { class: "banner bad", text: t("bios.loadFail") })); return; }
+    const btn = h("button", { class: "btn primary", type: "button" }, t("bios.openPdf"));
+    btn.addEventListener("click", async () => {
+      btn.disabled = true;
+      try {
+        const r = await call("biosAbrirPdf");
+        if (r.ok) { log("ok", t("bios.logOpen", { caminho: r.caminho })); toast(t("bios.pdfOpened"), "ok"); }
+        else { log("warn", r.mensagem); toast(r.mensagem, "warn"); }
+      } catch (e) { toast(t("bios.pdfFail", { msg: e.message }), "err"); }
+      btn.disabled = false;
+    });
+    const busca = h("input", { type: "text", placeholder: t("bios.search"), autocomplete: "off", spellcheck: "false", style: "min-width:280px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--text)" });
+    let fCls = "todos", fCat = "todas";
+    const lista = h("div", { style: "margin-top:12px" });
+    const info = h("p", { class: "muted" });
+    const chips = h("div", { class: "filters" });
+    const catSel = h("select", { class: "lang-select", "aria-label": t("bios.catAll") }, h("option", { value: "todas", text: t("bios.catAll") }), ...data.categorias.map((k) => h("option", { value: k.id, text: k.nome + " (" + k.total + ")" })));
+    catSel.addEventListener("change", () => { fCat = catSel.value; pintar(); });
+    const mkChip = (id, txt, cls) => {
+      const b = h("button", { class: "chip" + (cls ? " chip-cls b-cls " + cls : ""), type: "button", text: txt });
+      b.addEventListener("click", () => { fCls = id; $$(".chip", chips).forEach((x) => x.classList.toggle("on", x === b)); pintar(); });
+      if (id === "todos") b.classList.add("on");
+      return b;
+    };
+    chips.append(mkChip("todos", t("bios.all"), ""), ...Object.keys(BIOS_CLS).map((k) => mkChip(k, t(BIOS_CLS[k]), biosClsCss(k))), catSel);
+    const campo = (rot, txt) => h("div", { class: "row-t" }, h("b", { text: rot + ": " }), txt);
+    function pintar() {
+      const q = norm(busca.value);
+      const itens = data.itens.filter((i) => (fCls === "todos" || i.classificacao === fCls) && (fCat === "todas" || i.categoria === fCat)
+        && (!q || norm(i.nome + " " + i.aliases.join(" ") + " " + i.faz).includes(q)));
+      info.textContent = t("bios.count", { n: itens.length, total: data.total });
+      clear(lista);
+      if (!itens.length) { lista.appendChild(h("div", { class: "empty", text: t("bios.empty") })); return; }
+      for (const i of itens) {
+        lista.appendChild(h("details", { class: "card", style: "margin-bottom:8px;padding:8px 12px" },
+          h("summary", { style: "cursor:pointer" }, h("b", { text: i.nome }), " ", h("span", { class: "badge b-cls " + biosClsCss(i.classificacao), text: t(BIOS_CLS[i.classificacao]) }), " ",
+            h("span", { class: "badge", text: t("bios.lblRisk") + ": " + t(BIOS_RISK[i.risco]) }), i.anticheat ? h("span", { class: "badge b-ac-bad", text: t("bios.fAc") }) : null),
+          h("div", { class: "tx" },
+            campo(t("bios.fAlias"), i.aliases.join(" / ")), campo(t("bios.fDoes"), i.faz), campo(t("bios.fNot"), i.nao_faz), campo(t("bios.fEffect"), i.efeito),
+            campo(t("bios.fRec"), i.recomendado), campo(t("bios.fDef"), i.padrao), campo(t("bios.fWhen"), i.quando))));
+      }
+    }
+    busca.addEventListener("input", pintar);
+    secRef.replaceChildren(head, h("p", { class: "muted", text: t("bios.refText", { n: data.total }) }),
+      h("div", { class: "toolbar" }, btn), h("div", { class: "filters", style: "margin-top:10px" }, busca), chips, info, lista);
+    pintar();
+  }
+
   // ============================================================ navegação
   function navigate(view) {
     if (!VIEWS[view]) return;
@@ -820,6 +904,7 @@
     else if (v === "booster") renderBooster();
     else if (v === "diag") renderDiag();
     else if (v === "extrator") renderExtrator();
+    else if (v === "bios") renderBios();
   }
   function goToTweak(id) {
     const it = findItem(id);

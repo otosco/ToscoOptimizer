@@ -1,0 +1,27 @@
+@hd_audio|P|b|on|on|0
+N: Onboard HD Audio Controller
+A: HD Audio; Azalia; Onboard Audio; Realtek Audio Controller
+P: Liga o áudio da placa-mãe. || Não afeta placas de som USB ou DACs externos. || Desligar só faz sentido com placa de som dedicada; sem ganho de FPS. || Ligado, salvo se usa áudio externo.
+E: Turns on the motherboard audio. || It does not affect USB sound cards or external DACs. || Turning it off only makes sense with a dedicated sound card; no FPS gain. || On unless you use external audio.
+S: Activa el audio de la placa base. || No afecta a tarjetas de sonido USB ni DACs externos. || Desactivarlo solo tiene sentido con una tarjeta de sonido dedicada; sin ganancia de FPS. || Activado salvo que use audio externo.
+
+@front_panel_audio|P|b|auto|auto|0
+N: Front Panel Audio Type (HD Audio / AC97)
+A: Front Panel Type; HD Audio Front Panel; AC97 Front Panel
+P: Define o padrão do conector de áudio frontal. || Não afeta o áudio traseiro. || Escolha errada deixa o fone frontal mudo; nenhum efeito em jogos. || HD Audio.
+E: Defines the front audio connector standard. || It does not affect rear audio. || A wrong choice mutes the front headphone jack; no effect in games. || HD Audio.
+S: Define el estándar del conector de audio frontal. || No afecta al audio trasero. || Una opción errónea deja mudo el conector frontal; sin efecto en juegos. || HD Audio.
+
+@intel_sst|P|m|auto|auto|0
+N: Intel Smart Sound Technology (SST / Audio DSP)
+A: Audio DSP; Intel SST; Smart Sound; DSP Enable
+P: Habilita o DSP de áudio da plataforma Intel. || Não é necessário para áudio comum de placa. || Desligar pode remover o áudio de alguns equipamentos; sem ganho em FPS. || Auto.
+E: Enables the Intel platform's audio DSP. || It is not needed for ordinary board audio. || Turning it off may remove audio on some machines; no FPS gain. || Auto.
+S: Habilita el DSP de audio de la plataforma Intel. || No es necesario para audio común de placa. || Desactivarlo puede quitar el audio en algunos equipos; sin ganancia de FPS. || Auto.
+
+@hdmi_codec_audio|P|b|auto|auto|0
+N: HDMI / DisplayPort Audio Codec
+A: HDMI Audio; iGPU Audio Controller; DP Audio
+P: Habilita o áudio por HDMI/DisplayPort da GPU integrada. || Não é o áudio da GPU dedicada. || Sem efeito em FPS. || Auto.
+E: Enables HDMI/DisplayPort audio from the integrated GPU. || It is not the dedicated GPU audio. || No FPS effect. || Auto.
+S: Habilita el audio HDMI/DisplayPort de la GPU integrada. || No es el audio de la GPU dedicada. || Sin efecto en FPS. || Auto.

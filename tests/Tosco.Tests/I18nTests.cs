@@ -229,7 +229,7 @@ public class I18nTests
         foreach (var l in new[] { "pt-BR", "en", "es" })
         {
             var d = Locale(l);
-            foreach (var cat in new[] { "dashboard", "cpu", "gpu", "network", "input", "debloat", "kernel", "booster", "diag", "extrator" })
+            foreach (var cat in new[] { "dashboard", "cpu", "gpu", "network", "input", "debloat", "kernel", "booster", "diag", "extrator", "bios" })
                 Assert.True(d.ContainsKey($"view.{cat}.title") && d.ContainsKey($"view.{cat}.desc"), $"{l}: view.{cat}");
         }
     }

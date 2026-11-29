@@ -54,7 +54,7 @@ Em inglês: [dashboard](docs/screenshots/dashboard.en.png), [card de ajuste](doc
    ```
    certutil -hashfile Tosco.exe SHA256
    ```
-   SHA256 da v1.0.0: `ab21d2549c3762ba37df653cebbb854f854b741f7df43a0ce576fb0eb51a78f0`
+   SHA256 da v1.0.0: `df3f55a97438b6a39af81d81b9c1538f67ac6cd2e45b1c761e59d6efa17333b9`
 3. Clique com o botão direito em `Tosco.exe` e escolha **Executar como administrador**. O manifesto já pede privilégios de administrador.
 4. O Windows pode mostrar o aviso do **SmartScreen** ("O Windows protegeu o computador"): o executável **não é assinado digitalmente** (certificado de assinatura é pago) e é um arquivo novo, sem reputação. Se você confia na origem e conferiu o hash, use "Mais informações" e "Executar assim mesmo". Se preferir não confiar, compile você mesmo (abaixo).
 
@@ -126,6 +126,16 @@ Tosco.exe --help
 | `%APPDATA%\ToscoOptimizer\backups\factory_backup.json` | Valores originais capturados na primeira alteração (gravação atômica, nunca sobrescrito) |
 | `%APPDATA%\ToscoOptimizer\custom_tweaks.json` | Ajustes exportados pelo Extrator ou escritos à mão (mesmo schema do `tweaks.json`) |
 | `%APPDATA%\ToscoOptimizer\cli.log` | Log do modo CLI |
+
+### Guia de BIOS e referência de BIOS (PDF)
+
+A seção **Guia de BIOS** é **somente leitura**: o Tosco nunca escreve na BIOS/UEFI, não usa SCEWIN nem instala drivers. Ela mostra o que o Windows consegue ver e o que conferir na BIOS:
+
+- **XMP/EXPO/DOCP**: compara a velocidade configurada com a nominal dos módulos e diz "provavelmente ativo", "provavelmente desativado" ou "não foi possível determinar" (o Windows não distingue um perfil JEDEC de um XMP em todos os casos).
+- **Resizable BAR**: lê a janela BAR1 contra a VRAM em GPUs NVIDIA (via `nvidia-smi -q`, só leitura); em outras GPUs diz que não é detectável pelo Windows e onde conferir.
+- Versão/data/fabricante da BIOS e modelo da placa (sem número de série), UEFI x Legacy, Secure Boot, TPM, virtualização, CPU e GPU.
+
+A **referência de BIOS** tem 251 opções (o que fazem, o que não fazem, ganho honesto em jogos, risco, valor recomendado e padrão), escritas pelo projeto, em PDF nos três idiomas (`docs/bios/BIOS_Reference.pt-BR.pdf`, `.en.pdf`, `.es.pdf`) e também pesquisáveis na própria seção. O botão **Abrir referência de BIOS (PDF)** extrai o PDF do idioma atual para `%TEMP%\ToscoOptimizer\bios` e abre no visualizador padrão (com fallback para o Edge e, se nada abrir, mostra o caminho). Para regenerar: `node tools/bios/build_bios.js` (usa o Edge em modo headless).
 
 ### Limites honestos
 

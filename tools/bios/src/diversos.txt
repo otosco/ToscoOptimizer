@@ -1,0 +1,48 @@
+@bios_update|G|a|info|na|0
+N: BIOS / UEFI Update (EZ Flash / M-Flash / Q-Flash / Instant Flash)
+A: EZ Flash; M-Flash; Q-Flash; Instant Flash; USB BIOS Flashback; BIOS Update
+P: Grava uma nova versão do firmware na placa. || Não é uma opção que se liga ou desliga, e não é garantia de FPS. || Pode trazer microcódigo, correções de estabilidade, suporte a memória e CPUs e correção de fTPM/EXPO (ex.: Ryzen 7000X3D); é o ajuste de BIOS com mais ganho prático junto de XMP/EXPO. || Atualize quando houver correção relevante, com no-break e sem pressa.
+E: Writes a new firmware version to the board. || It is not an option you toggle, and it is not a guaranteed FPS gain. || It can bring microcode, stability fixes, memory and CPU support and fTPM/EXPO fixes (e.g. Ryzen 7000X3D); it is the BIOS change with the most practical gain next to XMP/EXPO. || Update when a relevant fix exists, with a UPS and without rushing.
+S: Graba una nueva versión de firmware en la placa. || No es una opción que se active o desactive, ni una ganancia garantizada de FPS. || Puede traer microcódigo, correcciones de estabilidad, soporte de memoria y CPU y correcciones de fTPM/EXPO (p. ej. Ryzen 7000X3D); es el cambio de BIOS con más ganancia práctica junto a XMP/EXPO. || Actualice cuando haya una corrección relevante, con UPS y sin prisa.
+
+@load_defaults|P|b|info|na|0
+N: Load Optimized Defaults
+A: Load Setup Defaults; Load Fail-Safe Defaults; Restore Defaults; Reset to Default
+P: Restaura todos os valores da BIOS ao padrão do fabricante. || Não apaga a senha da BIOS nem atualiza o firmware. || Sem ganho, mas é o caminho mais seguro de volta quando algo dá errado; apaga seu XMP/EXPO e perfis. || Use ao ter instabilidade e anote antes.
+E: Restores every BIOS value to the maker's default. || It does not erase the BIOS password or update the firmware. || No gain, but it is the safest way back when something goes wrong; it clears your XMP/EXPO and profiles. || Use when unstable, and write things down first.
+S: Restaura todos los valores de la BIOS al predeterminado del fabricante. || No borra la contraseña de la BIOS ni actualiza el firmware. || Sin ganancia, pero es el camino más seguro de vuelta cuando algo sale mal; borra su XMP/EXPO y perfiles. || Úselo ante inestabilidad y anote antes.
+
+@oc_profiles|P|b|info|na|0
+N: BIOS Profiles (Save / Load)
+A: OC Profile; Save Profile; Load Profile; User Profile; Memory Profile Save
+P: Salva e carrega conjuntos de configurações da BIOS. || Não protege contra firmware novo (alguns apagam perfis). || Sem ganho; facilita testar e voltar. || Salve um perfil antes de qualquer mudança.
+E: Saves and loads sets of BIOS settings. || It does not survive every firmware update (some wipe profiles). || No gain; makes testing and rolling back easy. || Save a profile before any change.
+S: Guarda y carga conjuntos de ajustes de la BIOS. || No sobrevive a toda actualización de firmware (algunas borran perfiles). || Sin ganancia; facilita probar y volver atrás. || Guarde un perfil antes de cualquier cambio.
+
+@hpet|P|b|keep|on|0
+N: HPET (High Precision Event Timer)
+A: High Precision Event Timer; HPET Support; HPET Mode
+P: Habilita o timer de eventos de alta precisão da placa. || Não é o contador usado pelo Windows para medir tempo em jogos (QPC usa TSC). || Desligar na BIOS não traz ganho confiável; o Windows moderno já escolhe o melhor relógio. Resultados são mistos. || Mantenha ligado/padrão.
+E: Enables the board's high precision event timer. || It is not the counter Windows uses to time games (QPC uses TSC). || Turning it off in the BIOS gives no reliable gain; modern Windows already picks the best clock. Results are mixed. || Keep on/default.
+S: Habilita el temporizador de eventos de alta precisión de la placa. || No es el contador que usa Windows para medir el tiempo en juegos (QPC usa TSC). || Desactivarlo en la BIOS no da una ganancia fiable; Windows moderno ya elige el mejor reloj. Los resultados son mixtos. || Manténgalo activado/por defecto.
+
+@x2apic|P|m|keep|auto|0
+N: APIC Mode (xAPIC / x2APIC)
+A: x2APIC; Local APIC Mode; Extended APIC; APIC ID Mode
+P: Escolhe o modo do controlador de interrupção local. || Não é um ajuste de desempenho em jogos. || Necessário em CPUs com muitos threads; trocar sem necessidade pode causar falhas de boot. || Auto.
+E: Chooses the local interrupt controller mode. || It is not a game performance setting. || Needed on CPUs with many threads; switching needlessly can cause boot failures. || Auto.
+S: Elige el modo del controlador de interrupciones local. || No es un ajuste de rendimiento en juegos. || Necesario en CPUs con muchos hilos; cambiarlo sin necesidad puede causar fallos de arranque. || Auto.
+
+@ioapic_entries|P|b|auto|auto|0
+N: IOAPIC 24-119 Entries
+A: IOAPIC Entries; I/O APIC Mode; IOAPIC 24-119
+P: Habilita mais linhas de interrupção do chipset AMD. || Não aumenta FPS. || Necessário em algumas plataformas; sem ganho em jogos. || Auto.
+E: Enables more chipset interrupt lines on AMD. || It does not raise FPS. || Needed on some platforms; no gain in games. || Auto.
+S: Habilita más líneas de interrupción del chipset AMD. || No aumenta los FPS. || Necesario en algunas plataformas; sin ganancia en juegos. || Auto.
+
+@rgb_led|P|b|off|on|0
+N: RGB / LED Lighting Control
+A: Aura Lighting; Mystic Light; RGB Fusion; LED in Sleep/Standby; Stealth Mode; Onboard LED
+P: Liga, desliga ou muda a iluminação da placa e de periféricos RGB. || Não afeta o desempenho. || Sem efeito em FPS; "modo discreto" apaga LEDs para PC no quarto. || Conforme sua preferência.
+E: Turns the board and RGB peripheral lighting on, off or changes it. || It does not affect performance. || No FPS effect; "stealth mode" turns LEDs off for bedroom PCs. || Your preference.
+S: Enciende, apaga o cambia la iluminación de la placa y los periféricos RGB. || No afecta el rendimiento. || Sin efecto en FPS; el "modo sigilo" apaga los LED para PCs en el dormitorio. || Según su preferencia.

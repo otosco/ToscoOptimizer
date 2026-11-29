@@ -3,6 +3,7 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using Tosco.Core;
 using Tosco.Core.Backup;
+using Tosco.Core.Bios;
 using Tosco.Core.Engine;
 using Tosco.Core.Hardware;
 using Tosco.Core.Models;
@@ -75,6 +76,32 @@ public sealed class Bridge
     /// <summary>Ao fechar o app: encerra a sessão do Game Booster (restaura prioridades e devolve o timer).</summary>
     public void EncerrarSessao() { lock (_lock) _service?.EncerrarTudo(); }
 
+    /// <summary>Extrai a referência de BIOS (PDF embutido) do idioma atual para %TEMP%\ToscoOptimizer e abre no visualizador padrão.</summary>
+    private static object AbrirPdfBios()
+    {
+        var nome = $"BIOS_Reference.{Loc.Lang}.pdf";
+        var bytes = TryReadEmbeddedBytes("bios/" + nome);
+        if (bytes is null) return new { ok = false, caminho = "", mensagem = Loc.T("Referência de BIOS indisponível neste idioma.") };
+        var dir = Path.Combine(Path.GetTempPath(), "ToscoOptimizer", "bios");
+        Directory.CreateDirectory(dir);
+        var caminho = Path.Combine(dir, nome);
+        File.WriteAllBytes(caminho, bytes);
+        try
+        {
+            using var p = System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(caminho) { UseShellExecute = true });
+            return new { ok = true, caminho, mensagem = "" };
+        }
+        catch
+        {
+            try
+            {
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("msedge.exe", "\"" + caminho + "\"") { UseShellExecute = true });
+                return new { ok = true, caminho, mensagem = "" };
+            }
+            catch { return new { ok = false, caminho, mensagem = Loc.T("Nenhum visualizador de PDF abriu o arquivo. Abra manualmente: {0}", caminho) }; }
+        }
+    }
+
     private object? Dispatch(string cmd, JsonElement args)
     {
         string Str(string prop) => args.ValueKind == JsonValueKind.Object && args.TryGetProperty(prop, out var v) ? v.GetString() ?? "" : "";
@@ -126,6 +153,8 @@ public sealed class Bridge
                 var r = Service.Perfis.Aplicar(perfil);
                 return new { ok = r.Ok, perfil = r.Perfil, aplicados = r.Aplicados, revertidos = r.Revertidos, ignorados = r.Ignorados, requer_reinicio = r.RequerReinicio, detalhes = r.Detalhes, erros = r.Erros };
             }
+            case "biosGuia": return BiosGuide.Analisar(new WmiBiosSource());
+            case "biosAbrirPdf": return AbrirPdfBios();
             case "boosterPlanejar": return Service.BoosterPlanejar();
             case "boosterExecutar":
             {

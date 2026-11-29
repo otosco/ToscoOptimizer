@@ -1,0 +1,27 @@
+@igpu_multi_monitor|P|b|auto|auto|0
+N: iGPU Multi-Monitor
+A: Integrated Graphics; iGPU Multi-Monitor; IGD Multi-Monitor; Internal Graphics
+P: Mantém a GPU integrada ativa mesmo com placa de vídeo dedicada. || Não soma poder gráfico ao jogo. || Permite usar saídas da placa-mãe; liga a iGPU e reserva um pouco de RAM. Sem ganho de FPS; Quick Sync pode ajudar em transmissão. || Desligado se não precisa; ligado se usa Quick Sync ou 2º monitor na placa-mãe.
+E: Keeps the integrated GPU active even with a dedicated graphics card. || It does not add graphics power to the game. || Lets you use motherboard outputs; it enables the iGPU and reserves a bit of RAM. No FPS gain; Quick Sync may help streaming. || Off if unneeded; on if you use Quick Sync or a second monitor on the board.
+S: Mantiene activa la GPU integrada incluso con tarjeta gráfica dedicada. || No suma potencia gráfica al juego. || Permite usar salidas de la placa; activa la iGPU y reserva algo de RAM. Sin ganancia de FPS; Quick Sync puede ayudar al hacer streaming. || Desactivado si no lo necesita; activado si usa Quick Sync o un 2.º monitor en la placa.
+
+@primary_display|P|b|keep|auto|0
+N: Initial Display Output / Primary Display
+A: Primary Display; Initial Display Output; VGA Boot Device; Primary Video Adapter
+P: Escolhe qual GPU mostra a imagem da BIOS e do boot (PCIe ou iGPU). || Não muda qual GPU renderiza jogos. || Sem efeito em FPS; escolha errada deixa a tela preta. || PCIe/PEG para placa dedicada.
+E: Chooses which GPU displays the BIOS and boot screens (PCIe or iGPU). || It does not change which GPU renders games. || No FPS effect; a wrong choice leaves a black screen. || PCIe/PEG for a dedicated card.
+S: Elige qué GPU muestra la BIOS y el arranque (PCIe o iGPU). || No cambia qué GPU renderiza los juegos. || Sin efecto en FPS; una opción errónea deja la pantalla negra. || PCIe/PEG para tarjeta dedicada.
+
+@igpu_memory|P|b|auto|auto|0
+N: UMA Frame Buffer Size / DVMT Pre-Allocated
+A: iGPU Memory; DVMT Pre-Allocated; UMA Frame Buffer Size; DVMT Total Gfx Mem
+P: Reserva RAM do sistema para a GPU integrada. || Não afeta GPU dedicada. || Em PCs com GPU dedicada, valor alto só retira RAM do sistema; em APUs, valor maior pode ajudar. || Auto.
+E: Reserves system RAM for the integrated GPU. || It does not affect a dedicated GPU. || On PCs with a dedicated GPU, a high value only takes system RAM; on APUs a larger value may help. || Auto.
+S: Reserva RAM del sistema para la GPU integrada. || No afecta a la GPU dedicada. || En PCs con GPU dedicada un valor alto solo quita RAM al sistema; en APUs un valor mayor puede ayudar. || Auto.
+
+@igpu_rc6|P|b|auto|auto|0
+N: Render Standby (RC6)
+A: RC6; GT RC6; Render Standby
+P: Coloca a iGPU Intel em baixo consumo quando ociosa. || Não afeta GPU dedicada. || Sem efeito em FPS de jogos. || Auto.
+E: Puts the Intel iGPU in low power when idle. || It does not affect a dedicated GPU. || No in-game FPS effect. || Auto.
+S: Pone la iGPU Intel en bajo consumo cuando está inactiva. || No afecta a la GPU dedicada. || Sin efecto en FPS en juegos. || Auto.

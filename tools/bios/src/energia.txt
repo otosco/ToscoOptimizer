@@ -1,0 +1,174 @@
+@global_cstate|M|b|auto|auto|0
+N: Global C-State Control (AMD)
+A: Global C-state Control; AMD Cool'n'Quiet C-states; C-State Control
+P: Permite que núcleos Ryzen ociosos entrem em estados de baixo consumo (C-states). || Não afeta o desempenho dos núcleos ativos. || Desligar pode estabilizar uma CPU com instabilidade em idle, mas aumenta consumo e calor e pode tirar boost de outros núcleos. || Auto; desligue só como teste de instabilidade.
+E: Lets idle Ryzen cores enter low-power states (C-states). || It does not affect active cores. || Turning it off can steady a CPU unstable at idle but raises power and heat and can reduce boost on other cores. || Auto; turn off only as an instability test.
+S: Permite que los núcleos Ryzen inactivos entren en estados de bajo consumo (C-states). || No afecta a los núcleos activos. || Desactivarlo puede estabilizar una CPU inestable en reposo, pero aumenta consumo y calor y puede reducir el boost de otros núcleos. || Auto; desactívelo solo como prueba de inestabilidad.
+
+@cc6|M|b|auto|auto|0
+N: Core C6 State (CC6)
+A: CC6; Core Cstate C6; C6 Mode
+P: Deixa núcleos ociosos desligarem a alimentação. || Não é igual a Package C6. || Reduz consumo; acordar de C6 tem uma latência pequena, sem efeito prático em jogos. || Auto.
+E: Lets idle cores power-gate. || It is not the same as Package C6. || Saves power; waking from C6 adds small latency with no practical effect in games. || Auto.
+S: Permite que los núcleos inactivos corten su alimentación. || No es igual a Package C6. || Ahorra energía; despertar de C6 añade una pequeña latencia sin efecto práctico en juegos. || Auto.
+
+@pc6|M|b|auto|auto|0
+N: Package C6 State
+A: Package C-State C6; PC6; Package Cstate
+P: Permite desligar a CPU inteira em repouso profundo. || Não ocorre sob carga. || Economia de energia em idle; não afeta FPS. || Auto.
+E: Lets the whole CPU power down in deep idle. || It does not happen under load. || Idle power saving; it does not affect FPS. || Auto.
+S: Permite apagar toda la CPU en reposo profundo. || No ocurre bajo carga. || Ahorro de energía en reposo; no afecta los FPS. || Auto.
+
+@pkg_cstate_limit|M|b|auto|auto|0
+N: Package C State Limit
+A: CPU Package C-state Limit; C-State Limit; Max Package C-State
+P: Define o estado de economia mais profundo que a CPU Intel pode usar. || Não limita o turbo. || Limitar a C0/C1 retira latência de despertar e pode estabilizar certos sistemas, ao custo de energia. || Auto.
+E: Sets the deepest saving state an Intel CPU may use. || It does not limit turbo. || Limiting to C0/C1 removes wake-up latency and may steady some systems at the cost of power. || Auto.
+S: Define el estado de ahorro más profundo que puede usar una CPU Intel. || No limita el turbo. || Limitarlo a C0/C1 elimina latencia de despertar y puede estabilizar algunos sistemas, a costa de energía. || Auto.
+
+@c1e|P|b|auto|on|0
+N: Enhanced Halt State (C1E)
+A: C1E; Enhanced Halt (C1E); C1E Support
+P: Reduz clock e tensão quando o núcleo está parado. || Não afeta núcleos ativos. || Sem diferença mensurável em FPS; desligar só aumenta o consumo. || Auto.
+E: Lowers clock and voltage when a core is halted. || It does not affect active cores. || No measurable FPS difference; turning it off only raises power. || Auto.
+S: Reduce reloj y voltaje cuando el núcleo está detenido. || No afecta a los núcleos activos. || Sin diferencia medible en FPS; desactivarlo solo aumenta el consumo. || Auto.
+
+@c3_state|P|b|auto|auto|0
+N: C3 State Support
+A: C3 Report; CPU C3 Report; ACPI C3
+P: Habilita o estado C3 na lista de estados que o Windows pode usar. || Não é usado sob carga. || Sem efeito em jogos. || Auto.
+E: Enables C3 in the list of states Windows may use. || It is not used under load. || No effect in games. || Auto.
+S: Habilita C3 en la lista de estados que Windows puede usar. || No se usa bajo carga. || Sin efecto en juegos. || Auto.
+
+@c6c7_state|P|b|auto|auto|0
+N: C6/C7 State Support
+A: CPU C6 Report; C7 State; Deep C-states
+P: Habilita estados profundos C6 e C7 no relatório ACPI. || Não é uma configuração de desempenho. || Sem efeito mensurável em jogos; desligar só eleva o consumo. || Auto.
+E: Enables deep C6 and C7 states in the ACPI report. || It is not a performance setting. || No measurable effect in games; turning it off only raises power. || Auto.
+S: Habilita los estados profundos C6 y C7 en el informe ACPI. || No es un ajuste de rendimiento. || Sin efecto medible en juegos; desactivarlo solo eleva el consumo. || Auto.
+
+@cstate_autodemotion|P|b|auto|auto|0
+N: C-State Auto Demotion / Un-demotion
+A: C1 Auto Demotion; C3 Auto Demotion; C-state Un-demotion
+P: Faz a CPU baixar para estados mais rasos quando detecta despertares frequentes. || Não é recurso de overclock. || Sem efeito mensurável em jogos. || Auto.
+E: Makes the CPU drop to shallower states when it detects frequent wake-ups. || It is not an overclocking feature. || No measurable effect in games. || Auto.
+S: Hace que la CPU baje a estados menos profundos al detectar despertares frecuentes. || No es una función de overclock. || Sin efecto medible en juegos. || Auto.
+
+@cstate_prewake|P|b|auto|auto|0
+N: C-State Pre-Wake
+A: C State Pre-Wake; Package C State Pre-wake
+P: Acorda a CPU um pouco antes de o trabalho chegar. || Não afeta o desempenho sob carga. || Sem efeito mensurável. || Auto.
+E: Wakes the CPU slightly before work arrives. || It does not affect performance under load. || No measurable effect. || Auto.
+S: Despierta la CPU un poco antes de que llegue el trabajo. || No afecta el rendimiento bajo carga. || Sin efecto medible. || Auto.
+
+@df_cstates|M|b|auto|auto|0
+N: DF C-States (Data Fabric)
+A: DF Cstate; Data Fabric C-state Control; SoC C-states
+P: Permite ao Infinity Fabric do Ryzen reduzir energia quando ocioso. || Não afeta a velocidade da RAM. || Desligar pode reduzir pequenos engasgos de latência no despertar, ao custo de consumo em idle. || Auto.
+E: Lets the Ryzen Infinity Fabric save power when idle. || It does not affect RAM speed. || Turning it off can trim small wake-up latency hitches at the cost of idle power. || Auto.
+S: Permite que el Infinity Fabric de Ryzen ahorre energía en reposo. || No afecta la velocidad de la RAM. || Desactivarlo puede reducir pequeños saltos de latencia al despertar, a costa del consumo en reposo. || Auto.
+
+@apbdis|M|b|auto|auto|0
+N: APBDIS / Fixed SoC P-State
+A: APBDIS; Fixed SOC Pstate; Algorithm Performance Boost Disable; NBIO APBDIS
+P: Impede o fabric do Ryzen de trocar de estado de energia dinamicamente. || Não aumenta o clock da CPU. || Remove trocas de estado do fabric; em comunidades de ajuste dá latência mais constante, mas o ganho medido é pequeno. || Auto; teste somente se já otimiza a RAM.
+E: Stops the Ryzen fabric from switching power states dynamically. || It does not raise CPU clock. || Removes fabric state switching; tuning communities report steadier latency, but the measured gain is small. || Auto; test only if you already optimize RAM.
+S: Impide que el fabric de Ryzen cambie dinámicamente de estado de energía. || No aumenta el reloj de la CPU. || Elimina cambios de estado del fabric; en comunidades de ajuste da una latencia más constante, pero la ganancia medida es pequeña. || Auto; pruébelo solo si ya optimiza la RAM.
+
+@psu_idle_control|M|b|auto|auto|0
+N: Power Supply Idle Control
+A: Typical Current Idle; Low Current Idle; PSU Idle Control
+P: Informa à CPU Ryzen quanto de corrente mínima a fonte entrega em idle. || Não altera desempenho sob carga. || Typical Current Idle corrige travamentos em idle de fontes antigas; sem efeito em FPS. || Auto; Typical se houver instabilidade em idle.
+E: Tells the Ryzen CPU how much minimum current the PSU delivers at idle. || It does not change performance under load. || Typical Current Idle fixes idle freezes with older PSUs; no FPS effect. || Auto; Typical if idle instability appears.
+S: Informa a la CPU Ryzen cuánta corriente mínima entrega la fuente en reposo. || No cambia el rendimiento bajo carga. || Typical Current Idle corrige cuelgues en reposo con fuentes antiguas; sin efecto en FPS. || Auto; Typical si aparece inestabilidad en reposo.
+
+@erp|P|b|off|off|0
+N: ErP Ready (EuP)
+A: ErP; EuP; ErP Lot 3; Energy-related Products
+P: Corta quase toda energia de periféricos com o PC desligado. || Não afeta o desempenho em uso. || Sem ganho em jogos; ligado desativa carregamento USB e Wake on LAN com o PC desligado. || Desligado, a não ser que precise economizar energia em standby.
+E: Cuts almost all peripheral power while the PC is off. || It does not affect performance in use. || No gain in games; on, it disables USB charging and Wake-on-LAN while off. || Off unless you need standby savings.
+S: Corta casi toda la energía de los periféricos con el PC apagado. || No afecta el rendimiento en uso. || Sin ganancia en juegos; activado desactiva la carga USB y Wake-on-LAN con el PC apagado. || Desactivado salvo que necesite ahorrar energía en standby.
+
+@pcie_aspm|P|b|off|auto|0
+N: PCIe ASPM (Active State Power Management)
+A: ASPM; Native ASPM; PEG ASPM; PCH ASPM
+P: Reduz energia dos links PCIe quando ociosos (L0s/L1). || Não afeta links em uso intenso. || Pode somar microlatência ao despertar de links ociosos (GPU/NVMe); sem efeito prático medido em FPS. || Desligado se quiser eliminar a variável; Auto também serve.
+E: Lowers PCIe link power when idle (L0s/L1). || It does not affect links in heavy use. || May add micro-latency when waking idle links (GPU/NVMe); no practical measured FPS effect. || Off if you want to remove the variable; Auto is fine too.
+S: Reduce la energía de los enlaces PCIe cuando están inactivos (L0s/L1). || No afecta a los enlaces con uso intenso. || Puede sumar microlatencia al despertar enlaces inactivos (GPU/NVMe); sin efecto práctico medido en FPS. || Desactivado si quiere eliminar la variable; Auto también sirve.
+
+@restore_ac_loss|P|b|auto|off|0
+N: Restore on AC Power Loss
+A: Power On After Power Failure; AC Back; After G3; State After G3
+P: Define se o PC liga sozinho quando a energia volta após uma queda. || Não afeta desempenho. || Sem relação com jogos. || Conforme sua preferência.
+E: Defines whether the PC powers on by itself when power returns after an outage. || It does not affect performance. || Unrelated to games. || Your preference.
+S: Define si el PC se enciende solo cuando vuelve la energía tras un corte. || No afecta el rendimiento. || Sin relación con juegos. || Según su preferencia.
+
+@rtc_wake|P|b|off|off|0
+N: Power On By RTC Alarm
+A: RTC Alarm; Resume By Alarm; Wake on RTC
+P: Liga o PC em data e hora programadas. || Não é agendador do Windows. || Sem relação com jogos. || Desligado.
+E: Powers on the PC at a scheduled date and time. || It is not the Windows scheduler. || Unrelated to games. || Off.
+S: Enciende el PC en una fecha y hora programadas. || No es el programador de Windows. || Sin relación con juegos. || Desactivado.
+
+@pme_wake|P|b|off|off|0
+N: Power On By PCI-E / PME
+A: Wake on PCIe; PME Event Wake Up; Power On By PCIE Devices
+P: Permite que um dispositivo PCIe (placa de rede, por exemplo) ligue o PC. || Não é Wake on LAN do Windows por si. || Sem ganho em jogos; pode causar ligamentos indesejados. || Desligado, a menos que use.
+E: Lets a PCIe device (a network card, for example) power the PC on. || It is not Windows Wake-on-LAN by itself. || No gain in games; may cause unwanted power-ons. || Off unless you use it.
+S: Permite que un dispositivo PCIe (una tarjeta de red, por ejemplo) encienda el PC. || No es Wake-on-LAN de Windows por sí solo. || Sin ganancia en juegos; puede causar encendidos no deseados. || Desactivado salvo que lo use.
+
+@ps2_wake|P|b|off|off|0
+N: Power On By PS/2 Keyboard/Mouse
+A: Wake on PS/2; PS/2 Keyboard Power On; Keyboard Power On
+P: Liga o PC por tecla ou clique em dispositivo PS/2. || Não funciona com USB. || Sem relação com jogos. || Conforme sua preferência.
+E: Powers on the PC from a key or click on a PS/2 device. || It does not work with USB. || Unrelated to games. || Your preference.
+S: Enciende el PC con una tecla o clic en un dispositivo PS/2. || No funciona con USB. || Sin relación con juegos. || Según su preferencia.
+
+@s3_s0ix|P|m|keep|varies|0
+N: ACPI Sleep State (S3 / Modern Standby S0ix)
+A: Suspend Mode; S3 Sleep; Modern Standby; ACPI Suspend Type
+P: Define como o PC dorme: S3 (RAM) ou espera moderna (S0ix). || Não influi no desempenho em jogo. || Sem efeito em FPS; trocar pode quebrar o suspender/acordar. || Mantenha o padrão da placa.
+E: Defines how the PC sleeps: S3 (RAM) or Modern Standby (S0ix). || It does not influence in-game performance. || No FPS effect; switching can break sleep/wake. || Keep the board default.
+S: Define cómo duerme el PC: S3 (RAM) o espera moderna (S0ix). || No influye en el rendimiento en juego. || Sin efecto en FPS; cambiarlo puede romper suspender/reanudar. || Mantenga el valor de la placa.
+
+@deep_sx|P|b|off|off|0
+N: Deep Sx Power Policies
+A: Deep S4/S5; Deep Sleep; Deep Sx
+P: Desliga ainda mais o hardware em S4/S5 para economizar energia. || Não afeta o sistema ligado. || Sem ganho em jogos; desliga Wake on LAN/USB. || Desligado.
+E: Powers down more hardware in S4/S5 to save energy. || It does not affect a running system. || No gain in games; it disables Wake-on-LAN/USB. || Off.
+S: Apaga aún más hardware en S4/S5 para ahorrar energía. || No afecta a un sistema encendido. || Sin ganancia en juegos; desactiva Wake-on-LAN/USB. || Desactivado.
+
+@eet|P|b|auto|auto|0
+N: Energy Efficient Turbo (EET)
+A: EET; Energy Efficient Turbo
+P: Limita o turbo quando o ganho de desempenho é pequeno. || Não é um limite térmico. || Desligar pode subir clocks levemente em cargas curtas; efeito medido pequeno. || Auto.
+E: Limits turbo when the performance gain is small. || It is not a thermal limit. || Turning it off may slightly raise clocks in short loads; measured effect is small. || Auto.
+S: Limita el turbo cuando la ganancia de rendimiento es pequeña. || No es un límite térmico. || Desactivarlo puede subir levemente los relojes en cargas cortas; el efecto medido es pequeño. || Auto.
+
+@epb|M|b|auto|auto|0
+N: Energy Performance Bias (EPB)
+A: Energy Performance Preference; EPP; Energy Bias
+P: Dica de equilíbrio entre desempenho e economia que a CPU usa. || Não altera limites de potência. || Em Performance a CPU reage mais rápido; efeito sutil. || Auto/Performance.
+E: Hint balancing performance and saving that the CPU uses. || It does not change power limits. || On Performance the CPU reacts faster; subtle effect. || Auto/Performance.
+S: Pista de equilibrio entre rendimiento y ahorro que usa la CPU. || No cambia los límites de potencia. || En Performance la CPU reacciona más rápido; efecto sutil. || Auto/Performance.
+
+@amd_eco_mode|M|b|auto|off|0
+N: Eco Mode / cTDP Control (AMD)
+A: Eco Mode; TDP Control; cTDP; Configurable TDP; 65W Mode
+P: Limita o consumo do Ryzen a uma faixa menor de TDP (ex.: 105 W para 65 W). || Não aumenta desempenho. || Reduz calor e consumo; perde algum desempenho em cargas pesadas. || Desligado para desempenho; ligado para PC silencioso.
+E: Limits Ryzen power to a lower TDP bracket (e.g. 105 W to 65 W). || It does not raise performance. || Lowers heat and power; loses some performance in heavy loads. || Off for performance; on for a quiet PC.
+S: Limita el consumo de Ryzen a un TDP menor (p. ej. de 105 W a 65 W). || No aumenta el rendimiento. || Reduce calor y consumo; pierde algo de rendimiento en cargas pesadas. || Desactivado para rendimiento; activado para un PC silencioso.
+
+@dptf|P|b|keep|on|0
+N: Intel Dynamic Platform and Thermal Framework (DPTF)
+A: DPTF; Intel Dynamic Tuning; Dynamic Tuning Technology
+P: Coordena limites térmicos e de energia entre CPU, GPU e chassi (muito em notebooks). || Não se aplica em desktops comuns. || Em notebooks protege a temperatura; desligar pode causar calor excessivo. || Mantenha o padrão.
+E: Coordinates thermal and power limits among CPU, GPU and chassis (mostly laptops). || It does not apply on ordinary desktops. || On laptops it protects temperature; turning it off can cause excess heat. || Keep default.
+S: Coordina los límites térmicos y de energía entre CPU, GPU y chasis (sobre todo portátiles). || No aplica en equipos de escritorio comunes. || En portátiles protege la temperatura; desactivarlo puede causar calor excesivo. || Mantenga el valor por defecto.
+
+@acpi_pstates|P|b|auto|auto|0
+N: ACPI _PSS Support (AMD PSS)
+A: PSS Support; ACPI P-States; _PSS Objects
+P: Exporta ao Windows a tabela de P-states da CPU. || Não é CPPC. || Sem efeito mensurável em jogos. || Auto.
+E: Exports the CPU P-state table to Windows. || It is not CPPC. || No measurable effect in games. || Auto.
+S: Exporta a Windows la tabla de P-states de la CPU. || No es CPPC. || Sin efecto medible en juegos. || Auto.

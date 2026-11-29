@@ -54,7 +54,7 @@ Some screenshots are in Portuguese (the default language); see also the [Portugu
    ```
    certutil -hashfile Tosco.exe SHA256
    ```
-   SHA256 of v1.0.0: `ab21d2549c3762ba37df653cebbb854f854b741f7df43a0ce576fb0eb51a78f0`
+   SHA256 of v1.0.0: `df3f55a97438b6a39af81d81b9c1538f67ac6cd2e45b1c761e59d6efa17333b9`
 3. Right-click `Tosco.exe` and choose **Run as administrator**. The manifest already requests administrator privileges.
 4. Windows may show a **SmartScreen** warning ("Windows protected your PC"): the executable is **not code-signed** (a signing certificate costs money) and it is a new file without reputation. If you trust the source and checked the hash, use "More info" and "Run anyway". If you would rather not, build it yourself (below).
 
@@ -126,6 +126,16 @@ Tosco.exe --help
 | `%APPDATA%\ToscoOptimizer\backups\factory_backup.json` | Original values captured at the first change (atomic write, never overwritten) |
 | `%APPDATA%\ToscoOptimizer\custom_tweaks.json` | Tweaks exported by the Extractor or written by hand (same schema as `tweaks.json`) |
 | `%APPDATA%\ToscoOptimizer\cli.log` | CLI mode log |
+
+### BIOS Guide and BIOS reference (PDF)
+
+The **BIOS Guide** section is **read-only**: Tosco never writes to the BIOS/UEFI, does not use SCEWIN and installs no drivers. It shows what Windows can see and what to check in the BIOS:
+
+- **XMP/EXPO/DOCP**: compares the configured speed with the modules' rated one and says "probably active", "probably disabled" or "could not determine" (Windows cannot always tell a JEDEC profile from XMP).
+- **Resizable BAR**: reads the BAR1 window against VRAM on NVIDIA GPUs (via `nvidia-smi -q`, read-only); on other GPUs it says it is not detectable by Windows and where to check.
+- BIOS version/date/vendor and board model (no serial number), UEFI vs Legacy, Secure Boot, TPM, virtualization, CPU and GPU.
+
+The **BIOS reference** has 251 options (what they do, what they do not, honest gaming gain, risk, recommended and default value), written by the project, as PDFs in three languages (`docs/bios/BIOS_Reference.pt-BR.pdf`, `.en.pdf`, `.es.pdf`) and also searchable inside the section. The **Open BIOS reference (PDF)** button extracts the PDF for the current language to `%TEMP%\ToscoOptimizer\bios` and opens it in the default viewer (falling back to Edge, and showing the path if nothing opens). To regenerate: `node tools/bios/build_bios.js` (uses headless Edge).
 
 ### Honest limits
 

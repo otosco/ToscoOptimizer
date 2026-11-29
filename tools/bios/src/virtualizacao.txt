@@ -1,0 +1,34 @@
+@intel_vtx|P|b|on|varies|0
+N: Intel Virtualization Technology (VT-x)
+A: VT-x; Intel VT; Virtualization Technology; Intel Virtualization
+P: Habilita instruções de virtualização da CPU Intel. || Não aumenta FPS. || Necessário para WSL2, Hyper-V, emuladores Android e Memory Integrity (HVCI). Com VBS ativo no Windows, alguns jogos perdem poucos por cento de FPS. || Ligado se usa esses recursos.
+E: Enables Intel CPU virtualization instructions. || It does not raise FPS. || Needed for WSL2, Hyper-V, Android emulators and Memory Integrity (HVCI). With VBS on in Windows, some games lose a few percent of FPS. || On if you use those features.
+S: Habilita las instrucciones de virtualización de la CPU Intel. || No aumenta los FPS. || Necesario para WSL2, Hyper-V, emuladores Android e integridad de memoria (HVCI). Con VBS activo en Windows, algunos juegos pierden unos pocos puntos de FPS. || Activado si usa esas funciones.
+
+@intel_vtd|P|b|on|varies|1
+N: Intel VT-d (Directed I/O)
+A: VT-d; Intel Virtualization Technology for Directed I/O; DMA Remapping
+P: Remapeia o acesso DMA dos dispositivos, base do isolamento. || Não é necessário para jogar. || Sem efeito mensurável em FPS; necessário para Kernel DMA Protection e algumas funções de segurança. || Ligado se usa segurança por isolamento.
+E: Remaps device DMA access, the basis of isolation. || It is not needed to play. || No measurable FPS effect; needed for Kernel DMA Protection and some security features. || On if you use isolation-based security.
+S: Reasigna el acceso DMA de los dispositivos, base del aislamiento. || No es necesario para jugar. || Sin efecto medible en FPS; necesario para Kernel DMA Protection y algunas funciones de seguridad. || Activado si usa seguridad por aislamiento.
+
+@amd_svm|P|b|on|varies|0
+N: AMD SVM Mode (AMD-V)
+A: SVM; AMD-V; Secure Virtual Machine; SVM Mode
+P: Habilita instruções de virtualização do Ryzen. || Não aumenta FPS. || Necessário para WSL2, Hyper-V, emuladores e Memory Integrity; sem efeito se não usa. || Ligado se usa esses recursos.
+E: Enables Ryzen virtualization instructions. || It does not raise FPS. || Needed for WSL2, Hyper-V, emulators and Memory Integrity; no effect if unused. || On if you use those features.
+S: Habilita las instrucciones de virtualización de Ryzen. || No aumenta los FPS. || Necesario para WSL2, Hyper-V, emuladores e integridad de memoria; sin efecto si no se usa. || Activado si usa esas funciones.
+
+@amd_iommu|P|b|on|varies|1
+N: AMD IOMMU
+A: IOMMU; AMD-Vi; IOMMU Support
+P: Remapeia o DMA de dispositivos em Ryzen. || Não é necessário para jogar. || Sem efeito mensurável em FPS; base do Kernel DMA Protection. || Ligado se disponível.
+E: Remaps device DMA on Ryzen. || It is not needed to play. || No measurable FPS effect; the basis of Kernel DMA Protection. || On if available.
+S: Reasigna el DMA de los dispositivos en Ryzen. || No es necesario para jugar. || Sin efecto medible en FPS; base de Kernel DMA Protection. || Activado si está disponible.
+
+@sriov|P|b|off|off|0
+N: SR-IOV Support
+A: SR-IOV; Single Root I/O Virtualization
+P: Permite dividir um dispositivo PCIe em funções virtuais. || Não é usado em jogos. || Sem efeito em FPS. || Desligado se não usa VMs com GPU/NIC compartilhada.
+E: Allows splitting a PCIe device into virtual functions. || It is not used in games. || No FPS effect. || Off unless you run VMs with shared GPU/NIC.
+S: Permite dividir un dispositivo PCIe en funciones virtuales. || No se usa en juegos. || Sin efecto en FPS. || Desactivado si no usa VMs con GPU/NIC compartida.

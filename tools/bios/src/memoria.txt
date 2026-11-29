@@ -1,0 +1,349 @@
+@xmp_expo|G|b|on|off|0
+N: XMP / EXPO / DOCP Memory Profile
+A: Intel XMP; AMD EXPO; ASUS DOCP / D.O.C.P.; A-XMP; Memory Profile; AI Overclock Tuner
+P: Carrega o perfil de velocidade, timings e tensão gravado no módulo pelo fabricante. || Sem ele a RAM roda na velocidade segura JEDEC, não na anunciada na caixa. Não é overclock de CPU. || A mudança de BIOS com melhor retorno: melhora 1% lows e FPS, principalmente em Ryzen e em jogos limitados por CPU. || Ative sempre e confirme a velocidade no Windows.
+E: Loads the speed, timings and voltage profile stored in the module by its maker. || Without it RAM runs at safe JEDEC speed, not the one on the box. It is not CPU overclocking. || The best-return BIOS change: improves 1% lows and FPS, mostly on Ryzen and CPU-bound games. || Always enable it and confirm the speed in Windows.
+S: Carga el perfil de velocidad, timings y voltaje grabado en el módulo por su fabricante. || Sin él la RAM funciona a velocidad JEDEC segura, no la de la caja. No es overclock de CPU. || El cambio de BIOS con mejor retorno: mejora 1% lows y FPS, sobre todo en Ryzen y juegos limitados por CPU. || Actívelo siempre y confirme la velocidad en Windows.
+
+@dram_freq|G|m|on|auto|0
+N: DRAM Frequency
+A: Memory Frequency; DRAM Speed; Memory Clock; Memory Speed
+P: Define a velocidade da RAM manualmente. || Não ajusta timings nem tensão sozinho. || Frequência maior ajuda enquanto a CPU acompanha (FCLK/Gear); acima do ponto estável gera erros e travamentos. || Use o perfil XMP/EXPO; manual só para quem testa estabilidade.
+E: Sets RAM speed manually. || It does not adjust timings or voltage by itself. || Higher frequency helps while the CPU keeps up (FCLK/Gear); beyond the stable point it causes errors and crashes. || Use the XMP/EXPO profile; manual only for those who test stability.
+S: Define manualmente la velocidad de la RAM. || No ajusta timings ni voltaje por sí sola. || Mayor frecuencia ayuda mientras la CPU lo acompañe (FCLK/Gear); más allá del punto estable causa errores y cuelgues. || Use el perfil XMP/EXPO; manual solo para quien prueba estabilidad.
+
+@gear_mode|G|m|auto|auto|0
+N: Memory Gear Mode (Gear 1 / Gear 2 / Gear 4)
+A: Gear Down; DRAM Gear; Memory Controller Gear; Gear
+P: Define a razão entre o clock do controlador de memória e o da RAM (Intel). || Não altera a capacidade. || Gear 1 tem latência menor e vence quando é estável; em DDR5 de alta velocidade Gear 2 é normal. || Auto; Gear 1 só se testado como estável.
+E: Sets the ratio between the memory controller clock and RAM clock (Intel). || It does not change capacity. || Gear 1 has lower latency and wins when stable; with fast DDR5, Gear 2 is normal. || Auto; Gear 1 only if tested as stable.
+S: Define la relación entre el reloj del controlador de memoria y el de la RAM (Intel). || No cambia la capacidad. || Gear 1 tiene menor latencia y gana cuando es estable; con DDR5 rápida, Gear 2 es lo normal. || Auto; Gear 1 solo si se probó estable.
+
+@cmd_rate|M|m|auto|auto|0
+N: Command Rate (1T / 2T)
+A: CR; Memory Command Rate; 1N/2N Mode; Command Timing
+P: Quantos ciclos o controlador usa para enviar cada comando à RAM. || Não muda a velocidade da RAM. || 1T tem pequena vantagem de latência quando é estável; 2T é mais seguro com 4 pentes. || Auto (da XMP).
+E: How many cycles the controller uses to send each command to RAM. || It does not change RAM speed. || 1T has a small latency edge when stable; 2T is safer with four sticks. || Auto (from XMP).
+S: Cuántos ciclos usa el controlador para enviar cada comando a la RAM. || No cambia la velocidad de la RAM. || 1T tiene una pequeña ventaja de latencia cuando es estable; 2T es más seguro con cuatro módulos. || Auto (del XMP).
+
+@tcl|G|m|tune|auto|0
+N: tCL (CAS Latency)
+A: CL; CAS Latency; CAS Latency Timing
+P: Ciclos entre o comando de leitura e a chegada do dado. || Isoladamente não define a latência real (depende também do clock). || Reduzir melhora latência de memória de forma mensurável; muito baixo causa instabilidade. || Mantenha o do perfil; ajuste só com testes (TestMem5, OCCT).
+E: Cycles between the read command and the data arriving. || Alone it does not set real latency (the clock matters too). || Lowering it measurably improves memory latency; too low causes instability. || Keep the profile value; adjust only with testing (TestMem5, OCCT).
+S: Ciclos entre el comando de lectura y la llegada del dato. || Por sí solo no define la latencia real (también influye el reloj). || Reducirlo mejora de forma medible la latencia de memoria; demasiado bajo causa inestabilidad. || Mantenga el del perfil; ajuste solo con pruebas (TestMem5, OCCT).
+
+@trcd|G|m|tune|auto|0
+N: tRCD (RAS to CAS Delay)
+A: tRCDRD; tRCDWR; RAS to CAS
+P: Ciclos entre abrir uma linha e acessar a coluna. || Não altera o clock. || Está entre os timings primários que mais mexem em latência quando reduzidos com segurança. || Perfil XMP/EXPO; ajuste fino só com testes.
+E: Cycles between opening a row and accessing the column. || It does not change the clock. || One of the primary timings that moves latency most when safely lowered. || XMP/EXPO profile; fine tune only with testing.
+S: Ciclos entre abrir una fila y acceder a la columna. || No cambia el reloj. || Es uno de los timings primarios que más mueve la latencia al reducirse con seguridad. || Perfil XMP/EXPO; ajuste fino solo con pruebas.
+
+@trp|G|m|tune|auto|0
+N: tRP (Row Precharge)
+A: RAS Precharge; tRP; Row Precharge Time
+P: Ciclos para fechar uma linha antes de abrir outra. || Não define sozinho a velocidade. || Reduzir ajuda a latência em acessos a linhas diferentes; ganho pequeno por si. || Perfil XMP/EXPO.
+E: Cycles to close a row before opening another. || It does not set speed by itself. || Lowering it helps latency on accesses to different rows; small gain alone. || XMP/EXPO profile.
+S: Ciclos para cerrar una fila antes de abrir otra. || No define la velocidad por sí solo. || Reducirlo ayuda a la latencia en accesos a filas distintas; ganancia pequeña por sí solo. || Perfil XMP/EXPO.
+
+@tras|M|m|tune|auto|0
+N: tRAS (Row Active Time)
+A: RAS Active Time; Active to Precharge Delay
+P: Tempo mínimo que uma linha precisa ficar aberta. || Não melhora a velocidade se for reduzido demais (gera erros). || Pouco impacto direto; valores muito baixos causam instabilidade. || Perfil XMP/EXPO.
+E: Minimum time a row must stay open. || It does not improve speed if cut too far (it causes errors). || Little direct impact; very low values cause instability. || XMP/EXPO profile.
+S: Tiempo mínimo que una fila debe permanecer abierta. || No mejora la velocidad si se reduce demasiado (genera errores). || Poco impacto directo; valores muy bajos causan inestabilidad. || Perfil XMP/EXPO.
+
+@trc|M|m|auto|auto|0
+N: tRC (Row Cycle Time)
+A: Row Cycle; tRC (Ryzen)
+P: Tempo total de um ciclo de linha (tRAS + tRP). || Não é independente dos demais. || Ajuste coerente com tRAS/tRP dá ganhos mínimos. || Auto.
+E: Total time of a row cycle (tRAS + tRP). || It is not independent of the others. || A value consistent with tRAS/tRP gives minimal gains. || Auto.
+S: Tiempo total de un ciclo de fila (tRAS + tRP). || No es independiente de los demás. || Un valor coherente con tRAS/tRP da ganancias mínimas. || Auto.
+
+@trfc|G|m|tune|auto|0
+N: tRFC (Refresh Cycle Time)
+A: Refresh Cycle Time; tRFC1; tRFC2; tRFC4
+P: Tempo que a RAM fica ocupada em cada refresh. || Não deve ser reduzido sem testar (perde dados se for curto). || Reduzir tRFC é um dos ajustes de memória com ganho mais real de latência e banda; exige estabilidade e temperatura boa. || Perfil; ajuste só quem testa.
+E: Time the RAM is busy on each refresh. || It must not be cut without testing (a value too short loses data). || Lowering tRFC is one of the memory tweaks with the most real latency and bandwidth gain; needs stability and good temperatures. || Profile; adjust only if you test.
+S: Tiempo que la RAM está ocupada en cada refresco. || No debe reducirse sin probar (un valor demasiado corto pierde datos). || Reducir tRFC es uno de los ajustes de memoria con ganancia más real de latencia y ancho de banda; exige estabilidad y buena temperatura. || Perfil; ajuste solo quien prueba.
+
+@trefi|G|a|tune|auto|0
+N: tREFI (Refresh Interval)
+A: Refresh Interval; Average Refresh Interval; Refresh Rate
+P: Intervalo entre refreshes da RAM. || Intervalo maior não é grátis: em calor a RAM perde dados. || Aumentar costuma dar ganho claro de banda e latência, porém é sensível a temperatura. || Perfil; ajuste só com refrigeração e testes longos.
+E: Interval between RAM refreshes. || A longer interval is not free: when hot, RAM loses data. || Raising it often gives a clear bandwidth and latency gain, but it is temperature sensitive. || Profile; adjust only with cooling and long tests.
+S: Intervalo entre refrescos de la RAM. || Un intervalo mayor no es gratis: con calor la RAM pierde datos. || Subirlo suele dar una ganancia clara de ancho de banda y latencia, pero es sensible a la temperatura. || Perfil; ajuste solo con refrigeración y pruebas largas.
+
+@tfaw|M|m|auto|auto|0
+N: tFAW (Four Activate Window)
+A: Four Activate Window
+P: Janela mínima para quatro ativações de linha. || Não se ajusta isolado de tRRD. || Efeito pequeno quando ajustado junto com tRRD. || Auto.
+E: Minimum window for four row activations. || It is not tuned apart from tRRD. || Small effect when tuned together with tRRD. || Auto.
+S: Ventana mínima para cuatro activaciones de fila. || No se ajusta aislado de tRRD. || Efecto pequeño cuando se ajusta junto con tRRD. || Auto.
+
+@trrd_s|M|m|auto|auto|0
+N: tRRD_S (Row to Row Delay, different bank group)
+A: tRRD_S; tRRDS
+P: Atraso entre ativações em grupos de banco diferentes. || Não afeta capacidade. || Ganho pequeno e dependente de tFAW. || Auto.
+E: Delay between activations in different bank groups. || It does not affect capacity. || Small gain, tied to tFAW. || Auto.
+S: Retardo entre activaciones en grupos de banco distintos. || No afecta la capacidad. || Ganancia pequeña, ligada a tFAW. || Auto.
+
+@trrd_l|M|m|auto|auto|0
+N: tRRD_L (Row to Row Delay, same bank group)
+A: tRRD_L; tRRDL
+P: Atraso entre ativações no mesmo grupo de banco. || Não é mais importante que tRCD. || Ganho pequeno, dependente de tFAW. || Auto.
+E: Delay between activations in the same bank group. || It is not more important than tRCD. || Small gain, tied to tFAW. || Auto.
+S: Retardo entre activaciones en el mismo grupo de banco. || No es más importante que tRCD. || Ganancia pequeña, ligada a tFAW. || Auto.
+
+@twr|M|m|auto|auto|0
+N: tWR (Write Recovery)
+A: Write Recovery Time
+P: Tempo para concluir uma escrita antes de fechar a linha. || Não afeta leituras. || Ajuste fino com ganho mínimo. || Auto.
+E: Time to finish a write before closing the row. || It does not affect reads. || Fine tuning with minimal gain. || Auto.
+S: Tiempo para terminar una escritura antes de cerrar la fila. || No afecta las lecturas. || Ajuste fino con ganancia mínima. || Auto.
+
+@twtr_s|M|m|auto|auto|0
+N: tWTR_S (Write to Read, different bank group)
+A: tWTR_S
+P: Atraso para ler após escrever em grupos de banco diferentes. || Não é timing primário. || Ganho pequeno. || Auto.
+E: Delay to read after writing in different bank groups. || It is not a primary timing. || Small gain. || Auto.
+S: Retardo para leer tras escribir en grupos de banco distintos. || No es un timing primario. || Ganancia pequeña. || Auto.
+
+@twtr_l|M|m|auto|auto|0
+N: tWTR_L (Write to Read, same bank group)
+A: tWTR_L
+P: Atraso para ler após escrever no mesmo grupo de banco. || Não é timing primário. || Ganho pequeno. || Auto.
+E: Delay to read after writing in the same bank group. || It is not a primary timing. || Small gain. || Auto.
+S: Retardo para leer tras escribir en el mismo grupo de banco. || No es un timing primario. || Ganancia pequeña. || Auto.
+
+@trtp|M|m|auto|auto|0
+N: tRTP (Read to Precharge)
+A: Read to Precharge Time
+P: Tempo entre uma leitura e o precharge da linha. || Não influi na velocidade de transferência. || Ganho pequeno. || Auto.
+E: Time between a read and the row precharge. || It does not affect transfer speed. || Small gain. || Auto.
+S: Tiempo entre una lectura y el precharge de la fila. || No influye en la velocidad de transferencia. || Ganancia pequeña. || Auto.
+
+@tcwl|M|m|auto|auto|0
+N: tCWL (CAS Write Latency)
+A: CWL; CAS Write Latency
+P: Latência de escrita da RAM. || Não afeta leituras. || Costuma acompanhar o tCL; ganho pequeno. || Auto.
+E: RAM write latency. || It does not affect reads. || Usually tracks tCL; small gain. || Auto.
+S: Latencia de escritura de la RAM. || No afecta las lecturas. || Suele acompañar a tCL; ganancia pequeña. || Auto.
+
+@trdrd_sg|M|m|auto|auto|0
+N: tRDRD_sg (Read to Read, same group)
+A: tRDRD_SG; tRDRD_SCL
+P: Atraso entre duas leituras consecutivas no mesmo grupo de banco. || Não é ajuste primário. || Ganho pequeno em banda. || Auto.
+E: Delay between two consecutive reads in the same bank group. || It is not a primary setting. || Small bandwidth gain. || Auto.
+S: Retardo entre dos lecturas consecutivas en el mismo grupo de banco. || No es un ajuste primario. || Ganancia pequeña de ancho de banda. || Auto.
+
+@trdrd_dg|M|m|auto|auto|0
+N: tRDRD_dg (Read to Read, different group)
+A: tRDRD_DG
+P: Atraso entre leituras em grupos de banco diferentes. || Não é ajuste primário. || Ganho pequeno em banda. || Auto.
+E: Delay between reads in different bank groups. || It is not a primary setting. || Small bandwidth gain. || Auto.
+S: Retardo entre lecturas en grupos de banco distintos. || No es un ajuste primario. || Ganancia pequeña de ancho de banda. || Auto.
+
+@twrwr_sg|M|m|auto|auto|0
+N: tWRWR_sg (Write to Write, same group)
+A: tWRWR_SG; tWRWR_SCL
+P: Atraso entre duas escritas no mesmo grupo. || Não é ajuste primário. || Ganho pequeno. || Auto.
+E: Delay between two writes in the same group. || It is not a primary setting. || Small gain. || Auto.
+S: Retardo entre dos escrituras en el mismo grupo. || No es un ajuste primario. || Ganancia pequeña. || Auto.
+
+@twrwr_dg|M|m|auto|auto|0
+N: tWRWR_dg (Write to Write, different group)
+A: tWRWR_DG
+P: Atraso entre escritas em grupos diferentes. || Não é ajuste primário. || Ganho pequeno. || Auto.
+E: Delay between writes in different groups. || It is not a primary setting. || Small gain. || Auto.
+S: Retardo entre escrituras en grupos distintos. || No es un ajuste primario. || Ganancia pequeña. || Auto.
+
+@trdwr|M|m|auto|auto|0
+N: tRDWR (Read to Write)
+A: tRDWR
+P: Atraso na troca de leitura para escrita. || Não é timing primário. || Ganho pequeno. || Auto.
+E: Delay when switching from read to write. || It is not a primary timing. || Small gain. || Auto.
+S: Retardo al pasar de lectura a escritura. || No es un timing primario. || Ganancia pequeña. || Auto.
+
+@twrrd|M|m|auto|auto|0
+N: tWRRD (Write to Read)
+A: tWRRD
+P: Atraso na troca de escrita para leitura. || Não é timing primário. || Ganho pequeno. || Auto.
+E: Delay when switching from write to read. || It is not a primary timing. || Small gain. || Auto.
+S: Retardo al pasar de escritura a lectura. || No es un timing primario. || Ganancia pequeña. || Auto.
+
+@tcke|P|m|auto|auto|0
+N: tCKE (Clock Enable Delay)
+A: tCKE; CKE Min Pulse Width
+P: Tempo mínimo do sinal de clock enable. || Não afeta o desempenho típico. || Sem ganho percebível. || Auto.
+E: Minimum clock-enable pulse time. || It does not affect typical performance. || No noticeable gain. || Auto.
+S: Tiempo mínimo de la señal clock enable. || No afecta el rendimiento típico. || Sin ganancia perceptible. || Auto.
+
+@txp|P|m|auto|auto|0
+N: tXP (Exit Power Down)
+A: tXP; Power Down Exit Delay
+P: Tempo para a RAM sair do modo power down. || Só importa se Power Down Mode estiver ligado. || Sem ganho percebível. || Auto.
+E: Time for RAM to exit power down mode. || It only matters if Power Down Mode is on. || No noticeable gain. || Auto.
+S: Tiempo para que la RAM salga del modo power down. || Solo importa si Power Down Mode está activado. || Sin ganancia perceptible. || Auto.
+
+@gdm|M|m|auto|on|0
+N: Gear Down Mode (GDM)
+A: GDM; Gear Down Mode (AMD)
+P: Em Ryzen, executa comandos em metade da velocidade do clock para ganhar estabilidade. || Não é o mesmo que Gear Mode de Intel. || Desligar permite CL ímpar e Command Rate 1T, com ganho pequeno de latência e risco de instabilidade. || Auto; desligue só com testes de estabilidade.
+E: On Ryzen, it runs commands at half the clock for stability. || It is not the same as Intel's Gear Mode. || Turning it off allows odd CL and Command Rate 1T, with a small latency gain and instability risk. || Auto; turn off only with stability testing.
+S: En Ryzen ejecuta comandos a la mitad del reloj para ganar estabilidad. || No es lo mismo que el Gear Mode de Intel. || Desactivarlo permite CL impar y Command Rate 1T, con una pequeña ganancia de latencia y riesgo de inestabilidad. || Auto; desactívelo solo con pruebas de estabilidad.
+
+@power_down|M|b|off|auto|0
+N: Power Down Mode
+A: Memory Power Down; DRAM Power Down; CKE Power Down
+P: Coloca a RAM em modo de baixo consumo quando ociosa. || Não afeta a RAM sob carga. || Desligar elimina uma pequena latência ao acordar, ao custo de um pouco mais de consumo. || Desligado para o menor atraso; Auto serve.
+E: Puts RAM in low-power mode when idle. || It does not affect RAM under load. || Turning it off removes a small wake-up latency at the cost of slightly more power. || Off for the lowest delay; Auto is fine.
+S: Pone la RAM en modo de bajo consumo cuando está inactiva. || No afecta la RAM bajo carga. || Desactivarlo elimina una pequeña latencia al despertar a cambio de un poco más de consumo. || Desactivado para el menor retardo; Auto sirve.
+
+@mem_context_restore|P|b|on|auto|0
+N: Memory Context Restore
+A: MCR; Memory Context Restore (AMD); Fast Boot Memory Restore
+P: Guarda o treinamento da memória para acelerar o boot. || Não melhora FPS. || Só reduz o tempo de boot; desligar ajuda a diagnosticar instabilidade de memória após mudar timings. || Ligado no uso normal; desligue enquanto estiver ajustando RAM.
+E: Saves memory training to speed up boot. || It does not improve FPS. || It only shortens boot time; turning it off helps diagnose memory instability after changing timings. || On for normal use; off while tuning RAM.
+S: Guarda el entrenamiento de memoria para acelerar el arranque. || No mejora los FPS. || Solo acorta el tiempo de arranque; desactivarlo ayuda a diagnosticar inestabilidad tras cambiar timings. || Activado en uso normal; desactivado mientras ajusta la RAM.
+
+@mem_fast_boot|P|b|on|on|0
+N: Memory Fast Boot
+A: DRAM Fast Boot; Fast Memory Boot; Memory Training Skip
+P: Pula o treinamento completo da RAM em boots seguintes. || Não afeta o desempenho em jogos. || Só encurta o boot; se mudar timings pode precisar de um boot completo. || Deixe no padrão.
+E: Skips full RAM training on later boots. || It does not affect in-game performance. || It only shortens boot; after timing changes a full boot may be needed. || Leave at default.
+S: Omite el entrenamiento completo de la RAM en arranques posteriores. || No afecta el rendimiento en juegos. || Solo acorta el arranque; tras cambiar timings puede hacer falta un arranque completo. || Déjelo por defecto.
+
+@ecc|P|m|off|off|0
+N: ECC (Error Correction) Mode
+A: DRAM ECC Enable; ECC Support; Memory ECC
+P: Habilita correção de erro na RAM compatível (UDIMM ECC). || Não adiciona proteção em RAM comum. || Em desktop comum não faz nada e reduz levemente a performance quando ligado. || Só se você usa módulos ECC.
+E: Enables error correction on compatible RAM (ECC UDIMMs). || It adds no protection on ordinary RAM. || On a normal desktop it does nothing and lightly lowers performance when on. || Only if you use ECC modules.
+S: Habilita la corrección de errores en RAM compatible (UDIMM ECC). || No añade protección a la RAM común. || En un equipo normal no hace nada y reduce levemente el rendimiento si está activado. || Solo si usa módulos ECC.
+
+@bgs|M|m|auto|auto|0
+N: BankGroupSwap (BGS)
+A: BGS; BGS Alternate; Bank Group Swap Alt
+P: Ajusta o mapeamento de bancos de memória em Ryzen. || Não aumenta banda por si. || Em Zen 3 e anteriores o modo alternativo alterou latência levemente; em DDR5 vem por padrão. || Auto.
+E: Adjusts the memory bank mapping on Ryzen. || It does not add bandwidth by itself. || On Zen 3 and earlier the alternate mode shifted latency slightly; on DDR5 it is the default. || Auto.
+S: Ajusta el mapeo de bancos de memoria en Ryzen. || No aumenta el ancho de banda por sí solo. || En Zen 3 y anteriores el modo alternativo cambió levemente la latencia; en DDR5 viene por defecto. || Auto.
+
+@data_scrambling|P|b|auto|auto|0
+N: Data Scrambling / Memory Scrambler
+A: DRAM Scrambling; Data Scramble; Memory Data Scrambling
+P: Embaralha padrões elétricos dos dados na RAM. || Não é criptografia. || Sem ganho em jogos. || Auto.
+E: Scrambles electrical data patterns in RAM. || It is not encryption. || No gain in games. || Auto.
+S: Mezcla los patrones eléctricos de los datos en la RAM. || No es cifrado. || Sin ganancia en juegos. || Auto.
+
+@refresh_fgr|M|m|auto|auto|0
+N: Fine Granularity Refresh (FGR)
+A: Refresh Mode; FGR Mode; 2x/4x Refresh
+P: Escolhe como a RAM DDR4/DDR5 faz o refresh em modos mais finos. || Não é recomendado forçar manualmente. || Efeito pequeno, relacionado a tRFC. || Auto.
+E: Chooses how DDR4/DDR5 RAM refreshes in finer modes. || Forcing it manually is not recommended. || Small effect, tied to tRFC. || Auto.
+S: Elige cómo la RAM DDR4/DDR5 hace el refresco en modos más finos. || No se recomienda forzarlo manualmente. || Efecto pequeño, ligado a tRFC. || Auto.
+
+@trr|P|m|auto|on|0
+N: Row Hammer Mitigation (TRR / pTRR / RFM)
+A: Target Row Refresh; pTRR; RFM; Row Hammer Protection
+P: Protege a RAM de ataques que corrompem linhas vizinhas. || Não é proteção contra malware em geral. || Efeito mínimo no desempenho. || Deixe no padrão.
+E: Protects RAM from attacks that corrupt neighboring rows. || It is not general malware protection. || Minimal performance effect. || Leave at default.
+S: Protege la RAM de ataques que corrompen filas vecinas. || No es protección general contra malware. || Efecto mínimo en el rendimiento. || Déjelo por defecto.
+
+@mem_interleave|M|m|auto|auto|0
+N: Memory Interleaving (Channel / Bank)
+A: Channel Interleaving; Bank Interleaving; Rank Interleaving
+P: Distribui acessos entre canais, bancos ou ranks. || Não cria canais que a plataforma não tem. || Auto já escolhe o melhor modo; forçar quase nunca ajuda. || Auto.
+E: Spreads accesses across channels, banks or ranks. || It does not create channels the platform lacks. || Auto already picks the best mode; forcing it almost never helps. || Auto.
+S: Distribuye accesos entre canales, bancos o ranks. || No crea canales que la plataforma no tiene. || Auto ya elige el mejor modo; forzarlo casi nunca ayuda. || Auto.
+
+@vdimm|R|a|keep|auto|0
+N: DRAM Voltage (VDD / VDIMM)
+A: DRAM Voltage; VDIMM; Memory Voltage; VDD
+P: Tensão aplicada aos módulos de RAM. || Mais tensão não garante estabilidade e reduz a vida útil. || Só é necessário em overclock; excesso aquece e pode danificar módulos. || Use o valor do perfil; não passe do que o fabricante do kit indica.
+E: Voltage applied to RAM modules. || More voltage does not guarantee stability and shortens lifespan. || Only needed for overclocking; too much heats and can damage modules. || Use the profile value; do not exceed what the kit maker lists.
+S: Voltaje aplicado a los módulos de RAM. || Más voltaje no garantiza estabilidad y reduce la vida útil. || Solo hace falta en overclock; en exceso calienta y puede dañar los módulos. || Use el valor del perfil; no supere lo que indica el fabricante del kit.
+
+@vddq|R|a|keep|auto|0
+N: DRAM VDDQ Voltage
+A: VDDQ; VDDQ TX; Memory VDDQ
+P: Tensão da interface de dados da RAM (DDR5). || Não é a mesma que VDD. || Só para overclock; excesso arrisca os módulos e o controlador. || Auto/perfil.
+E: Voltage of the RAM data interface (DDR5). || It is not the same as VDD. || Overclocking only; excess risks the modules and the controller. || Auto/profile.
+S: Voltaje de la interfaz de datos de la RAM (DDR5). || No es lo mismo que VDD. || Solo para overclock; el exceso arriesga los módulos y el controlador. || Auto/perfil.
+
+@vpp|R|a|keep|auto|0
+N: DRAM VPP Voltage
+A: VPP; DRAM VPP; Memory VPP
+P: Tensão auxiliar de ativação de linha. || Não deve ser aumentada à toa. || Só aparece em overclock extremo; sem ganho para uso comum. || Auto.
+E: Auxiliary row-activation voltage. || It should not be raised casually. || Only in extreme overclocking; no gain for normal use. || Auto.
+S: Voltaje auxiliar de activación de fila. || No debe subirse sin motivo. || Solo en overclock extremo; sin ganancia para uso normal. || Auto.
+
+@vddio_mem|R|a|keep|auto|0
+N: VDDIO MEM Voltage
+A: VDDIO_MEM; MEM VDDIO; Memory Controller Voltage (AMD)
+P: Tensão de I/O da memória em Ryzen com DDR5. || Não substitui a tensão da RAM. || Para overclock; excesso estressa o controlador. || Auto/perfil EXPO.
+E: Memory I/O voltage on DDR5 Ryzen. || It does not replace the RAM voltage. || For overclocking; excess stresses the controller. || Auto/EXPO profile.
+S: Voltaje de E/S de la memoria en Ryzen con DDR5. || No sustituye el voltaje de la RAM. || Para overclock; el exceso estresa el controlador. || Auto/perfil EXPO.
+
+@fclk|G|m|auto|auto|0
+N: Infinity Fabric Frequency (FCLK)
+A: FCLK; Infinity Fabric Clock; FCLK Frequency
+P: Clock do barramento interno do Ryzen. || Não é o clock da RAM, embora trabalhe junto. || Acompanhar o FCLK com a RAM (em geral 1:1) dá a menor latência; fora disso perde. || Auto/perfil; manual só com testes.
+E: Clock of the Ryzen internal fabric. || It is not the RAM clock, although they work together. || Matching FCLK with RAM (normally 1:1) gives the lowest latency; otherwise it loses. || Auto/profile; manual only with testing.
+S: Reloj del bus interno de Ryzen. || No es el reloj de la RAM, aunque trabajan juntos. || Igualar FCLK con la RAM (normalmente 1:1) da la menor latencia; si no, pierde. || Auto/perfil; manual solo con pruebas.
+
+@uclk_div|G|m|auto|auto|0
+N: UCLK DIV1 MODE
+A: UCLK Divider; MCLK:UCLK; Memory Controller Clock Mode
+P: Define se o controlador de memória roda na mesma frequência que a RAM. || Não muda a frequência da RAM. || DIV1 reduz latência; em DDR5 alta é difícil de manter estável. || Auto.
+E: Sets whether the memory controller runs at the same frequency as RAM. || It does not change RAM frequency. || DIV1 lowers latency; with fast DDR5 it is hard to keep stable. || Auto.
+S: Define si el controlador de memoria funciona a la misma frecuencia que la RAM. || No cambia la frecuencia de la RAM. || DIV1 reduce la latencia; con DDR5 rápida cuesta mantenerlo estable. || Auto.
+
+@vsoc|R|a|keep|auto|0
+N: SoC Voltage (VSOC)
+A: VDD_SOC; SOC Voltage; CPU VDDCR SOC
+P: Tensão do bloco SoC do Ryzen (controlador de memória e fabric). || Excesso danifica o chip. || Em 2023 houve casos de dano em Ryzen 7000X3D por tensão SoC alta; atualize a BIOS e fique em Auto/seguro. || Auto/perfil EXPO; nunca acima do limite da AMD.
+E: Voltage of the Ryzen SoC block (memory controller and fabric). || Excess damages the chip. || In 2023 Ryzen 7000X3D chips were damaged by high SoC voltage; update the BIOS and stay on safe/Auto. || Auto/EXPO profile; never above AMD's limit.
+S: Voltaje del bloque SoC de Ryzen (controlador de memoria y fabric). || El exceso daña el chip. || En 2023 hubo Ryzen 7000X3D dañados por voltaje SoC alto; actualice la BIOS y use Auto/seguro. || Auto/perfil EXPO; nunca por encima del límite de AMD.
+
+@mem_ref_clock|R|a|keep|auto|0
+N: Memory Reference Clock (100 / 133 MHz)
+A: DRAM Ref Clock; Memory Ref Clock; BCLK Ratio
+P: Escolhe a base de clock usada pela RAM. || Não muda a RAM sem alterar multiplicadores. || Usado para chegar a velocidades específicas em overclock; sem ganho para uso comum. || Auto.
+E: Chooses the clock base used by RAM. || It does not change RAM without changing multipliers. || Used to reach specific speeds when overclocking; no gain for normal use. || Auto.
+S: Elige la base de reloj que usa la RAM. || No cambia la RAM sin cambiar multiplicadores. || Se usa para llegar a velocidades concretas en overclock; sin ganancia para uso normal. || Auto.
+
+@rtl_iol|M|m|auto|auto|0
+N: Round Trip Latency (RTL) / IO-L
+A: RTL; IO-L; Round Trip Latencies
+P: Parâmetros de calibração da latência de ida e volta entre CPU e RAM. || Não são ajustes de timing. || Mexer sem saber causa erros; ganho pequeno quando afinado por especialistas. || Auto.
+E: Calibration parameters of the round-trip latency between CPU and RAM. || They are not timing settings. || Touching them blindly causes errors; small gain when tuned by experts. || Auto.
+S: Parámetros de calibración de la latencia de ida y vuelta entre CPU y RAM. || No son ajustes de timing. || Tocarlos sin saber causa errores; ganancia pequeña si lo afinan expertos. || Auto.
+
+@odt|M|a|auto|auto|0
+N: ODT (RTT_WR / RTT_NOM / RTT_PARK / ProcODT)
+A: On-Die Termination; ProcODT; RTT_NOM; RTT_WR; RTT_PARK
+P: Resistências de terminação do sinal entre CPU e RAM. || Não são para o usuário comum. || Ajuste correto estabiliza overclock; ajuste errado causa erros. || Auto.
+E: Termination resistances for the signal between CPU and RAM. || They are not for ordinary users. || A correct value stabilizes overclocks; a wrong one causes errors. || Auto.
+S: Resistencias de terminación de la señal entre CPU y RAM. || No son para el usuario común. || Un valor correcto estabiliza overclocks; uno erróneo causa errores. || Auto.
+
+@drive_strength|M|a|auto|auto|0
+N: Drive Strength (CAD_BUS / Memory Signal Drive)
+A: CAD_BUS Drive Strength; CS/ODT Drive Strength; Data Drive Strength
+P: Intensidade do sinal elétrico entre controlador e RAM. || Não aumenta velocidade. || Estabiliza overclock extremo; no uso normal não há ganho. || Auto.
+E: Electrical signal strength between controller and RAM. || It does not raise speed. || Stabilizes extreme overclocks; no gain in normal use. || Auto.
+S: Intensidad de la señal eléctrica entre controlador y RAM. || No aumenta la velocidad. || Estabiliza overclocks extremos; en uso normal no hay ganancia. || Auto.
+
+@memory_try_it|M|b|auto|auto|0
+N: Memory Try It!
+A: Try It; Memory Presets; ASUS Memory Try It
+P: Presets prontos de timings oferecidos pelas placas ASUS. || Não garante estabilidade com todos os kits. || Pode melhorar um pouco a RAM sem ajuste manual, mas precisa de teste. || Use só depois do XMP/EXPO e teste a estabilidade.
+E: Ready-made timing presets offered by ASUS boards. || It does not guarantee stability with every kit. || It can improve RAM a little without manual tuning, but needs testing. || Use only after XMP/EXPO and test stability.
+S: Presets de timings listos que ofrecen las placas ASUS. || No garantiza estabilidad con todos los kits. || Puede mejorar un poco la RAM sin ajuste manual, pero requiere pruebas. || Úselo solo tras XMP/EXPO y pruebe la estabilidad.
+
+@memory_remap|P|b|on|on|0
+N: Memory Remap Feature
+A: Memory Remapping; Memory Hole Remapping; Memory Remap Above 4G
+P: Remapeia a memória oculta por dispositivos para endereços acima de 4 GB. || Não aumenta a RAM instalada. || Em sistemas 64-bit com mais de 4 GB deve ficar ligado; desligar pode esconder RAM. || Mantenha ligado.
+E: Remaps memory hidden by devices to addresses above 4 GB. || It does not add installed RAM. || On 64-bit systems with more than 4 GB it should stay on; turning it off can hide RAM. || Keep on.
+S: Reasigna la memoria oculta por dispositivos a direcciones por encima de 4 GB. || No aumenta la RAM instalada. || En sistemas de 64 bits con más de 4 GB debe quedar activado; desactivarlo puede ocultar RAM. || Manténgalo activado.

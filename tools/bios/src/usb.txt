@@ -1,0 +1,69 @@
+@xhci_handoff|P|b|on|on|0
+N: XHCI Hand-off
+A: XHCI Handoff; USB 3.0 Hand-off; XHCI Pre-Boot Driver
+P: Passa o controle do USB 3.x da BIOS para o sistema operacional. || Não aumenta velocidade. || Windows moderno exige o hand-off para USB; desligar não ajuda em polling ou latência. || Ligado/Enabled.
+E: Hands USB 3.x control from the BIOS to the operating system. || It does not increase speed. || Modern Windows expects the hand-off; turning it off does not help polling or latency. || On/Enabled.
+S: Pasa el control de USB 3.x de la BIOS al sistema operativo. || No aumenta la velocidad. || Windows moderno espera el hand-off; desactivarlo no ayuda con el polling ni la latencia. || Activado/Enabled.
+
+@ehci_handoff|P|b|on|off|0
+N: EHCI Hand-off
+A: EHCI Handoff; USB 2.0 Hand-off
+P: Passa o controle do USB 2.0 da BIOS ao sistema. || Quase obsoleto. || Sem efeito em jogos. || Deixe no padrão.
+E: Hands USB 2.0 control from the BIOS to the OS. || Nearly obsolete. || No effect in games. || Leave at default.
+S: Pasa el control de USB 2.0 de la BIOS al sistema. || Casi obsoleto. || Sin efecto en juegos. || Déjelo por defecto.
+
+@legacy_usb|P|b|on|on|0
+N: Legacy USB Support
+A: USB Legacy Support; Legacy USB Support; USB Keyboard/Mouse Support
+P: Permite usar teclado e mouse USB na BIOS e em ambientes antes do Windows. || Não afeta o polling do mouse no Windows. || Desligar pode deixar o teclado inutilizável na BIOS; não reduz latência no Windows. || Mantenha ligado.
+E: Allows USB keyboard and mouse in the BIOS and pre-Windows environments. || It does not affect mouse polling in Windows. || Turning it off can leave the keyboard unusable in the BIOS; it does not lower latency in Windows. || Keep on.
+S: Permite usar teclado y ratón USB en la BIOS y entornos previos a Windows. || No afecta el polling del ratón en Windows. || Desactivarlo puede dejar el teclado inutilizable en la BIOS; no reduce la latencia en Windows. || Manténgalo activado.
+
+@xhci_mode|P|m|auto|auto|0
+N: XHCI Mode
+A: USB 3.0 Mode; xHCI Mode (Smart Auto/Auto/Enabled/Disabled); USB 3.0 Support
+P: Escolhe como o controlador USB 3.x aparece antes do Windows. || Não aumenta a taxa de polling. || Sem efeito em jogos; Disabled pode deixar USB 3 em modo lento. || Auto.
+E: Chooses how the USB 3.x controller appears before Windows. || It does not raise the polling rate. || No effect in games; Disabled can leave USB 3 in slow mode. || Auto.
+S: Elige cómo aparece el controlador USB 3.x antes de Windows. || No aumenta la tasa de polling. || Sin efecto en juegos; Disabled puede dejar USB 3 en modo lento. || Auto.
+
+@usb_s5_power|P|b|off|off|0
+N: USB Power Delivery in Soft Off State (S5)
+A: USB Charging in S5; ErP USB Standby Power; Always-on USB Power
+P: Mantém a energia das portas USB com o PC desligado. || Não afeta o PC ligado. || Sem relação com jogos; útil para carregar o celular. || Conforme sua preferência.
+E: Keeps USB port power on while the PC is off. || It does not affect the PC when on. || Unrelated to games; handy for charging a phone. || Your preference.
+S: Mantiene la energía de los puertos USB con el PC apagado. || No afecta al PC encendido. || Sin relación con juegos; útil para cargar el móvil. || Según su preferencia.
+
+@usb_port_disable|P|b|on|on|0
+N: Per-Port USB Enable/Disable
+A: USB Port Control; Rear/Front USB Ports; USB Single Port Control
+P: Liga ou desliga portas USB individualmente. || Não melhora a latência das portas restantes. || Sem efeito em FPS; serve para segurança ou diagnóstico. || Ligado nas que usa.
+E: Turns individual USB ports on or off. || It does not improve latency on the remaining ports. || No FPS effect; used for security or diagnosis. || On for the ones you use.
+S: Activa o desactiva puertos USB individualmente. || No mejora la latencia de los puertos restantes. || Sin efecto en FPS; sirve para seguridad o diagnóstico. || Activado en los que use.
+
+@ps2_emulation|P|b|auto|auto|0
+N: PS/2 Keyboard and Mouse Emulation
+A: PS/2 Emulation; Port 60/64 Emulation; USB Keyboard PS/2 Emulation
+P: Faz o teclado USB parecer PS/2 para sistemas antigos. || Não se aplica ao Windows moderno. || Sem efeito em jogos. || Auto.
+E: Makes a USB keyboard look like PS/2 to old systems. || It does not apply to modern Windows. || No effect in games. || Auto.
+S: Hace que un teclado USB parezca PS/2 para sistemas antiguos. || No aplica a Windows moderno. || Sin efecto en juegos. || Auto.
+
+@usb_mass_storage|P|b|on|on|0
+N: USB Mass Storage Driver Support
+A: Mass Storage Devices; USB Storage Support
+P: Permite à BIOS usar pendrives e discos USB (boot e atualização). || Não afeta pendrives dentro do Windows. || Sem efeito em jogos. || Ligado.
+E: Lets the BIOS use USB sticks and drives (boot and flashing). || It does not affect USB drives inside Windows. || No effect in games. || On.
+S: Permite que la BIOS use memorias y discos USB (arranque y actualización). || No afecta a las memorias USB dentro de Windows. || Sin efecto en juegos. || Activado.
+
+@thunderbolt|M|m|auto|auto|0
+N: Thunderbolt / USB4 Support and Security Level
+A: Thunderbolt Security Level; USB4 PCIe Tunneling; Thunderbolt Pre-Boot ACL
+P: Controla o suporte a Thunderbolt/USB4 e o nível de autorização de dispositivos. || Não aumenta desempenho em jogos. || Desligar quando não se usa elimina um controlador, com ganho prático nulo. Segurança melhor com autorização de dispositivos. || Auto.
+E: Controls Thunderbolt/USB4 support and the device authorization level. || It does not raise game performance. || Turning it off when unused removes a controller with zero practical gain. Security is better with device authorization. || Auto.
+S: Controla el soporte Thunderbolt/USB4 y el nivel de autorización de dispositivos. || No aumenta el rendimiento en juegos. || Desactivarlo si no se usa elimina un controlador con ganancia práctica nula. La seguridad mejora con la autorización de dispositivos. || Auto.
+
+@xhci_idle_l1|P|b|auto|auto|0
+N: XHCI Idle L1
+A: USB Idle L1; XHCI L1 Idle Power
+P: Permite ao controlador USB 3 entrar em baixo consumo. || Não altera a taxa de polling configurada. || Em relatos raros causa desconexão de periféricos; sem ganho em FPS. || Auto.
+E: Lets the USB 3 controller enter low power. || It does not change the configured polling rate. || In rare reports it causes peripheral disconnects; no FPS gain. || Auto.
+S: Permite que el controlador USB 3 entre en bajo consumo. || No cambia la tasa de polling configurada. || En casos raros causa desconexiones de periféricos; sin ganancia de FPS. || Auto.

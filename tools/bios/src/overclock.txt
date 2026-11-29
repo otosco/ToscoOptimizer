@@ -1,0 +1,244 @@
+@pbo|G|m|tune|auto|0
+N: Precision Boost Overdrive (PBO)
+A: PBO; PBO2; Precision Boost Overdrive Advanced
+P: Afrouxa os limites de potência, corrente e temperatura do boost automático do Ryzen. || Não é overclock fixo e não é garantido. || Ganho real em cargas multi-thread e em manter boost; em jogos o ganho costuma ser pequeno e traz mais calor. O uso pode afetar garantia. || Auto ou Enabled com cooler bom; teste estabilidade.
+E: Loosens the power, current and temperature limits of Ryzen automatic boost. || It is not a fixed overclock and is not guaranteed. || Real gain in multi-threaded loads and in holding boost; in games the gain is usually small and adds heat. It can affect warranty. || Auto or Enabled with a good cooler; test stability.
+S: Relaja los límites de potencia, corriente y temperatura del boost automático de Ryzen. || No es un overclock fijo y no está garantizado. || Ganancia real en cargas multihilo y al mantener el boost; en juegos suele ser pequeña y añade calor. Puede afectar la garantía. || Auto o Enabled con buen cooler; pruebe la estabilidad.
+
+@curve_optimizer|G|m|tune|off|0
+N: Curve Optimizer (All Core / Per Core)
+A: PBO Curve Optimizer; Curve Optimizer Magnitude; Negative Offset
+P: Aplica um desconto de tensão por núcleo no Ryzen (undervolt). || Não é overclock direto; a CPU decide o boost. || Offset negativo bem testado reduz temperatura e libera mais boost, com ganho mensurável. Offset agressivo causa reinicializações aleatórias, muitas vezes em idle (WHEA). || Comece com -10 a -15 em todos os núcleos e teste muito.
+E: Applies a per-core voltage discount on Ryzen (undervolt). || It is not a direct overclock; the CPU decides the boost. || A well-tested negative offset lowers temperature and frees more boost, with measurable gain. An aggressive offset causes random reboots, often at idle (WHEA). || Start at -10 to -15 on all cores and test heavily.
+S: Aplica un descuento de voltaje por núcleo en Ryzen (undervolt). || No es un overclock directo; la CPU decide el boost. || Un offset negativo bien probado reduce la temperatura y libera más boost, con ganancia medible. Un offset agresivo causa reinicios aleatorios, a menudo en reposo (WHEA). || Empiece con -10 a -15 en todos los núcleos y pruebe mucho.
+
+@pbo_scalar|M|m|auto|auto|0
+N: PBO Scalar
+A: Precision Boost Overdrive Scalar; PBO Scalar Control
+P: Escala quanto tempo e em que grau a CPU fica em tensões de boost. || Não aumenta o clock máximo. || Valores altos aumentam calor e tensão; ganho pequeno. || Auto.
+E: Scales how long and how far the CPU stays at boost voltages. || It does not raise the maximum clock. || High values raise heat and voltage; small gain. || Auto.
+S: Escala cuánto tiempo y hasta qué punto la CPU permanece en voltajes de boost. || No aumenta el reloj máximo. || Valores altos aumentan calor y voltaje; ganancia pequeña. || Auto.
+
+@max_boost_override|M|m|auto|auto|0
+N: Max CPU Boost Clock Override
+A: Boost Clock Override; CPU Boost Clock Override (+MHz); Max Boost Clock Offset
+P: Adiciona até +200 MHz (ou valor da plataforma) ao teto de boost do Ryzen. || Não garante que a CPU chegue a esse clock. || Ganho pequeno e dependente da refrigeração; mais calor. || Auto ou 0.
+E: Adds up to +200 MHz (or platform value) to the Ryzen boost ceiling. || It does not guarantee the CPU reaches that clock. || Small, cooling-dependent gain; more heat. || Auto or 0.
+S: Añade hasta +200 MHz (o el valor de la plataforma) al techo de boost de Ryzen. || No garantiza que la CPU alcance ese reloj. || Ganancia pequeña, dependiente de la refrigeración; más calor. || Auto o 0.
+
+@ppt|M|m|auto|auto|0
+N: PPT Limit (Package Power Tracking)
+A: PPT; Package Power Limit (AMD); PPT Limit [W]
+P: Limite total de potência do soquete AMD. || Não é limite de temperatura. || Aumentar libera boost em cargas pesadas; jogos raramente chegam ao PPT padrão. || Auto.
+E: Total socket power limit on AMD. || It is not a temperature limit. || Raising it frees boost in heavy loads; games rarely reach the stock PPT. || Auto.
+S: Límite total de potencia del socket AMD. || No es un límite de temperatura. || Subirlo libera boost en cargas pesadas; los juegos rara vez alcanzan el PPT de serie. || Auto.
+
+@tdc|M|m|auto|auto|0
+N: TDC Limit (Thermal Design Current)
+A: TDC; TDC Limit [A]; Thermal Design Current
+P: Limite de corrente sustentada do Ryzen. || Não é limite térmico. || Aumentar libera boost quando a CPU é limitada por corrente; ganho pequeno. || Auto.
+E: Ryzen's sustained current limit. || It is not a thermal limit. || Raising it frees boost when the CPU is current-limited; small gain. || Auto.
+S: Límite de corriente sostenida de Ryzen. || No es un límite térmico. || Subirlo libera boost cuando la CPU está limitada por corriente; ganancia pequeña. || Auto.
+
+@edc|M|m|auto|auto|0
+N: EDC Limit (Electrical Design Current)
+A: EDC; EDC Limit [A]; Electrical Design Current
+P: Limite de corrente de pico do Ryzen. || Não é limite térmico. || Aumentar libera picos de boost; ganho pequeno e depende da VRM. || Auto.
+E: Ryzen's peak current limit. || It is not a thermal limit. || Raising it frees boost peaks; small gain, VRM dependent. || Auto.
+S: Límite de corriente pico de Ryzen. || No es un límite térmico. || Subirlo libera picos de boost; ganancia pequeña y depende de los VRM. || Auto.
+
+@platform_thermal_limit|M|m|auto|auto|0
+N: Platform Thermal Throttle Limit
+A: PBO Thermal Limit; Platform Thermal Throttle Limit (°C); Tctl Limit
+P: Define a temperatura a partir da qual o Ryzen reduz o boost. || Não desliga o desligamento de segurança. || Reduzir a temperatura-limite mantém a CPU mais fria e ligeiramente mais lenta; subir não é recomendado. || Auto.
+E: Defines the temperature at which Ryzen lowers boost. || It does not disable the safety shutdown. || Lowering the limit keeps the CPU cooler and slightly slower; raising it is not recommended. || Auto.
+S: Define la temperatura a partir de la cual Ryzen reduce el boost. || No desactiva el apagado de seguridad. || Bajar el límite mantiene la CPU más fría y algo más lenta; subirlo no se recomienda. || Auto.
+
+@curve_shaper|M|m|auto|auto|0
+N: Curve Shaper
+A: PBO Curve Shaper; Curve Optimizer Curve Shaper
+P: Ajusta o desconto de tensão por faixa de temperatura e carga (Zen 5). || Não é para iniciantes. || Pode melhorar eficiência com ajuste cuidadoso; instabilidade se exagerar. || Auto.
+E: Adjusts the voltage discount by temperature and load band (Zen 5). || It is not for beginners. || It can improve efficiency with careful tuning; instability if overdone. || Auto.
+S: Ajusta el descuento de voltaje por rango de temperatura y carga (Zen 5). || No es para principiantes. || Puede mejorar la eficiencia con un ajuste cuidadoso; inestabilidad si se exagera. || Auto.
+
+@cpu_ratio|R|a|keep|auto|0
+N: CPU Core Ratio (Manual Overclock)
+A: CPU Ratio; Sync All Cores; All-Core Ratio; CPU Clock Ratio; Core Frequency
+P: Fixa o multiplicador da CPU manualmente. || Não é seguro sem controle de tensão e temperatura. || Em CPUs modernas o boost automático já chega ao teto; overclock fixo costuma perder clock de poucos núcleos e esquentar mais. || Auto.
+E: Pins the CPU multiplier manually. || It is not safe without voltage and temperature control. || On modern CPUs automatic boost already reaches the ceiling; a fixed overclock often loses single-core clock and runs hotter. || Auto.
+S: Fija manualmente el multiplicador de la CPU. || No es seguro sin control de voltaje y temperatura. || En CPUs modernas el boost automático ya alcanza el techo; un overclock fijo suele perder reloj en pocos núcleos y calienta más. || Auto.
+
+@ring_ratio|M|m|auto|auto|0
+N: Ring / Cache Ratio (Uncore)
+A: Cache Ratio; Ring Ratio; Uncore Ratio; Ring Down Bin
+P: Frequência do anel interno e da cache L3 da CPU Intel. || Não é o clock dos núcleos. || Ring maior reduz latência da cache e dá ganho pequeno em jogos, exige mais tensão. || Auto.
+E: Frequency of the ring and L3 cache on Intel CPUs. || It is not the core clock. || A higher ring lowers cache latency and gives a small game gain, needing more voltage. || Auto.
+S: Frecuencia del anillo y la caché L3 de la CPU Intel. || No es el reloj de los núcleos. || Un ring mayor reduce la latencia de la caché y da ganancia pequeña en juegos, requiere más voltaje. || Auto.
+
+@vcore_mode|R|a|auto|auto|0
+N: CPU Core Voltage Mode (Adaptive / Override / Offset)
+A: Vcore Mode; CPU Core Voltage; Vcore; CPU Voltage Mode
+P: Escolhe como a tensão da CPU é definida: automática, adaptativa, fixa ou com offset. || Não é um ajuste de desempenho por si. || Tensão fixa alta degrada o chip e sobreaquece; sem ganho se a CPU já bate o boost. || Auto.
+E: Chooses how CPU voltage is set: automatic, adaptive, fixed or offset. || It is not a performance setting by itself. || High fixed voltage degrades the chip and overheats it; no gain if the CPU already hits boost. || Auto.
+S: Elige cómo se fija el voltaje de la CPU: automático, adaptativo, fijo o con offset. || No es un ajuste de rendimiento por sí mismo. || Un voltaje fijo alto degrada el chip y lo sobrecalienta; sin ganancia si la CPU ya alcanza el boost. || Auto.
+
+@vcore_offset|M|m|tune|auto|0
+N: CPU Core Voltage Offset (Undervolt)
+A: Vcore Offset; Offset Mode; Negative Voltage Offset; Core Voltage Offset
+P: Soma ou subtrai uma tensão fixa da curva da CPU. || Não é seguro sem testes. || Offset negativo pequeno reduz calor e pode manter boost; valores grandes causam travamentos. || Auto ou offset negativo pequeno com testes.
+E: Adds or subtracts a fixed voltage from the CPU curve. || It is not safe without testing. || A small negative offset lowers heat and can hold boost; large values cause crashes. || Auto or a small negative offset with testing.
+S: Suma o resta un voltaje fijo a la curva de la CPU. || No es seguro sin pruebas. || Un offset negativo pequeño reduce el calor y puede mantener el boost; valores grandes causan cuelgues. || Auto o un offset negativo pequeño con pruebas.
+
+@llc|R|m|auto|auto|0
+N: Load-Line Calibration (LLC)
+A: LLC; CPU Load-line Calibration; Vdroop Control; CPU Loadline Calibration
+P: Controla quanto a tensão cai (Vdroop) sob carga. || Não é um recurso de desempenho. || LLC agressivo dá picos de tensão e degrada a CPU; sem benefício em uso normal. || Auto.
+E: Controls how much voltage drops (Vdroop) under load. || It is not a performance feature. || Aggressive LLC gives voltage spikes and degrades the CPU; no benefit in normal use. || Auto.
+S: Controla cuánto cae el voltaje (Vdroop) bajo carga. || No es una función de rendimiento. || Un LLC agresivo da picos de voltaje y degrada la CPU; sin beneficio en uso normal. || Auto.
+
+@ac_dc_loadline|R|a|auto|auto|0
+N: AC / DC Loadline (IA)
+A: AC Loadline; DC Loadline; IA AC DC Load Line; CPU Load Line
+P: Parâmetros que dizem à CPU qual a resistência da placa para estimar a tensão. || Não são para o usuário comum. || Valores errados provocam tensão excessiva ou instabilidade. || Auto.
+E: Parameters that tell the CPU the board's resistance to estimate voltage. || They are not for ordinary users. || Wrong values cause excess voltage or instability. || Auto.
+S: Parámetros que indican a la CPU la resistencia de la placa para estimar el voltaje. || No son para el usuario común. || Valores erróneos causan voltaje excesivo o inestabilidad. || Auto.
+
+@vccsa|R|a|auto|auto|0
+N: System Agent Voltage (VCCSA)
+A: VCCSA; System Agent Voltage; CPU System Agent Voltage; VNNAON
+P: Tensão do agente de sistema (controlador de memória) em CPUs Intel. || Não é um ajuste geral. || Alta tensão degrada o controlador de memória; necessário só em overclock extremo de RAM. || Auto.
+E: Voltage of the system agent (memory controller) on Intel CPUs. || It is not a general setting. || High voltage degrades the memory controller; needed only in extreme RAM overclocks. || Auto.
+S: Voltaje del agente de sistema (controlador de memoria) en CPUs Intel. || No es un ajuste general. || Un voltaje alto degrada el controlador de memoria; necesario solo en overclock extremo de RAM. || Auto.
+
+@vccio|R|a|auto|auto|0
+N: CPU I/O Voltage (VCCIO / IMC)
+A: VCCIO; CPU IO Voltage; IMC Voltage; Memory Controller Voltage
+P: Tensão de E/S do controlador de memória Intel. || Não é a tensão da RAM. || Excesso degrada o controlador; só para overclock de RAM. || Auto.
+E: I/O voltage of the Intel memory controller. || It is not the RAM voltage. || Excess degrades the controller; for RAM overclocking only. || Auto.
+S: Voltaje de E/S del controlador de memoria Intel. || No es el voltaje de la RAM. || El exceso degrada el controlador; solo para overclock de RAM. || Auto.
+
+@cpu_pll|R|a|auto|auto|0
+N: CPU PLL Voltage
+A: CPU PLL; VCCPLL; CPU PLL 1.8V; PLL Termination Voltage
+P: Tensão do gerador de clock interno da CPU. || Não afeta o clock por si. || Raramente exige ajuste; excesso causa dano. || Auto.
+E: Voltage of the CPU's internal clock generator. || It does not affect the clock by itself. || It rarely needs adjusting; excess causes damage. || Auto.
+S: Voltaje del generador de reloj interno de la CPU. || No afecta el reloj por sí solo. || Rara vez requiere ajuste; el exceso causa daño. || Auto.
+
+@vccin|R|a|auto|auto|0
+N: CPU Input Voltage (VCCIN / VCCIN_AUX)
+A: VCCIN; CPU Input Voltage; CPU VRM Voltage; VCCIN AUX
+P: Tensão de entrada da VRM da CPU Intel. || Não é a tensão do núcleo. || Excesso esquenta as VRMs e danifica o chip. || Auto.
+E: Input voltage of the Intel CPU's VRM. || It is not the core voltage. || Excess heats the VRMs and damages the chip. || Auto.
+S: Voltaje de entrada del VRM de la CPU Intel. || No es el voltaje del núcleo. || El exceso calienta los VRM y daña el chip. || Auto.
+
+@vddg|R|a|auto|auto|0
+N: VDDG CCD / VDDG IOD Voltage
+A: VDDG; VDDG CCD; VDDG IOD; CPU VDDG
+P: Tensão do link interno entre chiplets do Ryzen. || Não é a tensão do núcleo. || Só para overclock extremo de FCLK; excesso degrada. || Auto.
+E: Voltage of the internal link between Ryzen chiplets. || It is not the core voltage. || Only for extreme FCLK overclocks; excess degrades. || Auto.
+S: Voltaje del enlace interno entre chiplets de Ryzen. || No es el voltaje del núcleo. || Solo para overclock extremo de FCLK; el exceso degrada. || Auto.
+
+@vddp_cldo|R|a|auto|auto|0
+N: CLDO_VDDP / VDDP Voltage
+A: CLDO_VDDP; VDDP; CPU VDDP; DDR VDDP
+P: Tensão de PHY de memória DDR do Ryzen. || Não é a tensão da RAM. || Pode ajudar a estabilizar DDR5 rápida; ajuste só com guia e cautela. || Auto.
+E: Ryzen DDR memory PHY voltage. || It is not the RAM voltage. || It can help stabilize fast DDR5; adjust only with a guide and caution. || Auto.
+S: Voltaje del PHY de memoria DDR de Ryzen. || No es el voltaje de la RAM. || Puede ayudar a estabilizar DDR5 rápida; ajuste solo con guía y cautela. || Auto.
+
+@bclk|R|a|keep|auto|0
+N: BCLK (Base Clock) Frequency
+A: BCLK; Base Clock; CPU Base Clock; Reference Clock; FSB
+P: Frequência base de onde derivam CPU, RAM e barramentos. || Não é overclock seguro em geral. || Mudar pode corromper dados de armazenamento e causar instabilidade; ganho pequeno. || Mantenha 100 MHz.
+E: Base frequency from which CPU, RAM and buses derive. || It is not generally safe overclocking. || Changing it can corrupt storage data and cause instability; small gain. || Keep 100 MHz.
+S: Frecuencia base de la que derivan CPU, RAM y buses. || No es un overclock seguro en general. || Cambiarla puede corromper datos de almacenamiento y causar inestabilidad; ganancia pequeña. || Mantenga 100 MHz.
+
+@spread_cpu|P|b|auto|auto|0
+N: CPU Spread Spectrum
+A: Spread Spectrum; CPU Clock Spread Spectrum; SSC
+P: Modula levemente o clock base da CPU para reduzir EMI. || Não afeta a frequência média de modo apreciável. || Desligar pode estabilizar overclock; sem efeito em FPS. || Auto.
+E: Slightly modulates the CPU base clock to reduce EMI. || It does not noticeably affect average frequency. || Turning it off may stabilize overclocks; no FPS effect. || Auto.
+S: Modula ligeramente el reloj base de la CPU para reducir EMI. || No afecta de modo apreciable la frecuencia media. || Desactivarlo puede estabilizar overclocks; sin efecto en FPS. || Auto.
+
+@vrm_freq|M|m|auto|auto|0
+N: VRM Switching Frequency
+A: CPU VRM Switching Frequency; VRM Frequency; Switching Frequency
+P: Frequência de chaveamento do regulador de tensão da CPU. || Não altera o clock da CPU. || Frequência maior reduz ripple e pode ajudar overclock, mas aquece mais as VRMs; ganho nulo para uso normal. || Auto.
+E: Switching frequency of the CPU voltage regulator. || It does not change the CPU clock. || Higher frequency lowers ripple and may help overclocking but heats the VRMs; no gain for normal use. || Auto.
+S: Frecuencia de conmutación del regulador de voltaje de la CPU. || No cambia el reloj de la CPU. || Mayor frecuencia reduce el ripple y puede ayudar al overclock, pero calienta los VRM; sin ganancia en uso normal. || Auto.
+
+@vrm_spread|P|b|auto|auto|0
+N: VRM Spread Spectrum
+A: CPU VRM Spread Spectrum; Spread Spectrum (VRM)
+P: Varia levemente a frequência do VRM para reduzir EMI. || Não muda a tensão média. || Desligar pode reduzir ruído elétrico em overclock extremo; sem efeito em FPS. || Auto.
+E: Slightly varies VRM frequency to reduce EMI. || It does not change average voltage. || Turning it off may reduce electrical noise in extreme overclocks; no FPS effect. || Auto.
+S: Varía ligeramente la frecuencia del VRM para reducir EMI. || No cambia el voltaje medio. || Desactivarlo puede reducir el ruido eléctrico en overclock extremo; sin efecto en FPS. || Auto.
+
+@cpu_current_capability|M|m|auto|auto|0
+N: CPU Current Capability
+A: CPU Current Limit; Current Capability (%); VRM Current Limit
+P: Define o limite de corrente do VRM da placa. || Não dá mais corrente à CPU do que ela precisa. || Valores altos evitam throttle da VRM em overclock; sem ganho no uso normal. || Auto.
+E: Sets the board VRM's current limit. || It does not give the CPU more current than it needs. || High values avoid VRM throttling when overclocking; no gain in normal use. || Auto.
+S: Define el límite de corriente del VRM de la placa. || No da más corriente a la CPU de la que necesita. || Valores altos evitan el throttling del VRM en overclock; sin ganancia en uso normal. || Auto.
+
+@power_phase|P|b|auto|auto|0
+N: CPU Power Phase Control
+A: Power Phase Control; Phase Control; CPU Power Phase Response
+P: Controla quantas fases da VRM ficam ativas. || Não altera clock. || Mais fases reduzem ripple; economia em idle com poucas fases; sem efeito em FPS. || Auto.
+E: Controls how many VRM phases stay active. || It does not change clock. || More phases reduce ripple; fewer saves idle power; no FPS effect. || Auto.
+S: Controla cuántas fases del VRM quedan activas. || No cambia el reloj. || Más fases reducen el ripple; menos ahorran energía en reposo; sin efecto en FPS. || Auto.
+
+@power_duty|P|b|auto|auto|0
+N: VRM Power Duty Control
+A: CPU Power Duty Control; T.Probe; Extreme; Duty Control
+P: Equilibra a corrente ou a temperatura entre fases da VRM. || Não aumenta o clock. || Efeito mínimo; serve para distribuir calor. || Auto/T.Probe.
+E: Balances current or temperature across VRM phases. || It does not raise the clock. || Minimal effect; it spreads heat. || Auto/T.Probe.
+S: Equilibra la corriente o la temperatura entre fases del VRM. || No aumenta el reloj. || Efecto mínimo; reparte el calor. || Auto/T.Probe.
+
+@ocp|R|a|keep|on|0
+N: Over Current Protection (OCP)
+A: CPU OCP; VRM Over Current Protection; Extreme OC Mode; OCP Level
+P: Corta a energia da VRM quando a corrente passa do limite. || Não deve ser desligada em uso normal. || Desligar remove uma proteção do hardware e pode destruir CPU ou placa. || Mantenha ligado.
+E: Cuts VRM power when current exceeds the limit. || It must not be turned off in normal use. || Turning it off removes a hardware protection and can destroy the CPU or board. || Keep on.
+S: Corta la energía del VRM cuando la corriente supera el límite. || No debe desactivarse en uso normal. || Desactivarlo quita una protección de hardware y puede destruir la CPU o la placa. || Manténgalo activado.
+
+@ovp|R|a|keep|on|0
+N: Over Voltage Protection (OVP)
+A: CPU OVP; Voltage Protection; Over Voltage Protection Level
+P: Protege a CPU contra tensão excessiva. || Não pode ser compensada por software. || Desligar arrisca dano permanente. || Mantenha ligado.
+E: Protects the CPU against excessive voltage. || It cannot be compensated by software. || Turning it off risks permanent damage. || Keep on.
+S: Protege la CPU contra voltaje excesivo. || No puede compensarse por software. || Desactivarlo arriesga daño permanente. || Manténgalo activado.
+
+@cep|R|a|keep|on|0
+N: Current Excursion Protection (CEP / IA CEP)
+A: IA CEP Support; CEP Support; GT CEP Support
+P: Recurso Intel que reduz clock em picos de corrente perigosos. || Não é limite térmico. || Desligar elimina a proteção e pode dar ganho pequeno em overclock extremo, com risco de dano. || Mantenha ligado.
+E: Intel feature that lowers clock on dangerous current spikes. || It is not a thermal limit. || Turning it off removes the protection and may give a small gain in extreme overclocks, with damage risk. || Keep on.
+S: Función de Intel que reduce el reloj ante picos peligrosos de corriente. || No es un límite térmico. || Desactivarlo quita la protección y puede dar una ganancia pequeña en overclock extremo, con riesgo de daño. || Manténgalo activado.
+
+@svid|M|m|auto|auto|0
+N: SVID Behavior / SVID Support
+A: SVID Support; SVID Behavior; Intel Fast Vcore
+P: Controla como a CPU Intel negocia a tensão com o VRM. || Não é um ajuste comum. || Desabilitar SVID fixa a tensão e é usado em overclock extremo; sem ganho em jogos. || Auto.
+E: Controls how the Intel CPU negotiates voltage with the VRM. || It is not a common setting. || Disabling SVID pins the voltage and is used in extreme overclocks; no gain in games. || Auto.
+S: Controla cómo la CPU Intel negocia el voltaje con el VRM. || No es un ajuste común. || Desactivar SVID fija el voltaje y se usa en overclock extremo; sin ganancia en juegos. || Auto.
+
+@ai_overclock_tuner|M|m|auto|auto|0
+N: AI Overclock Tuner (ASUS)
+A: Ai Overclock Tuner; AI Tweaker Mode; Manual / XMP / DOCP / EXPO
+P: Menu da ASUS que escolhe entre Auto, Manual e perfis de memória. || Não faz overclock por si; escolhe o modo. || Com XMP/EXPO/DOCP carrega o perfil de RAM; com Manual libera os ajustes. || XMP/EXPO para RAM; Auto para o resto.
+E: ASUS menu that picks between Auto, Manual and memory profiles. || It does not overclock by itself; it selects the mode. || With XMP/EXPO/DOCP it loads the RAM profile; Manual unlocks the settings. || XMP/EXPO for RAM; Auto for the rest.
+S: Menú de ASUS que elige entre Auto, Manual y perfiles de memoria. || No hace overclock por sí solo; elige el modo. || Con XMP/EXPO/DOCP carga el perfil de RAM; con Manual libera los ajustes. || XMP/EXPO para la RAM; Auto para el resto.
+
+@auto_oc_presets|R|m|off|off|0
+N: Auto Overclock Presets (OC Genie / Game Boost / AI OC)
+A: OC Genie; MSI Game Boost; ASUS AI Overclocking; Gigabyte CPU Upgrade; Performance Enhancement
+P: Botões de overclock automático dos fabricantes de placa. || Não são garantidos nem validados para seu cooler e chip. || Elevam tensão e calor sem teste; ganho pequeno; podem afetar garantia. || Desligado; prefira XMP/EXPO e PBO.
+E: One-click automatic overclock buttons from board makers. || They are not guaranteed or validated for your cooler and chip. || They raise voltage and heat untested; small gain; may affect warranty. || Off; prefer XMP/EXPO and PBO.
+S: Botones de overclock automático de los fabricantes de placas. || No están garantizados ni validados para su cooler y chip. || Elevan voltaje y calor sin pruebas; ganancia pequeña; pueden afectar la garantía. || Desactivado; prefiera XMP/EXPO y PBO.
+
+@oc_lock|M|m|auto|auto|0
+N: Overclocking Lock / Overclock Feature
+A: Overclocking Lock; CPU Lock; Overclocking Enable
+P: Trava ou libera ajustes de overclock da CPU Intel. || Não é overclock por si. || Só liberar quando for ajustar; sem efeito em FPS por si. || Auto.
+E: Locks or unlocks Intel CPU overclock settings. || It is not overclocking by itself. || Only unlock when you will tune; no FPS effect by itself. || Auto.
+S: Bloquea o desbloquea los ajustes de overclock de la CPU Intel. || No es overclock por sí mismo. || Desbloquéelo solo cuando vaya a ajustar; sin efecto en FPS por sí solo. || Auto.

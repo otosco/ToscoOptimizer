@@ -1,0 +1,118 @@
+@secure_boot|P|b|on|off|1
+N: Secure Boot
+A: Secure Boot Control; Secure Boot State; OS Type (Windows UEFI Mode)
+P: Só deixa iniciar carregadores de sistema assinados. || Não é antivírus e não acelera nada. || Sem efeito em FPS. O Vanguard (Valorant) no Windows 11 exige ligado; exige UEFI e CSM desligado. || Ligado.
+E: Only lets signed bootloaders start. || It is not antivirus and speeds up nothing. || No FPS effect. Vanguard (Valorant) on Windows 11 requires it on; needs UEFI and CSM off. || On.
+S: Solo permite iniciar cargadores de arranque firmados. || No es un antivirus y no acelera nada. || Sin efecto en FPS. Vanguard (Valorant) en Windows 11 lo exige activado; requiere UEFI y CSM desactivado. || Activado.
+
+@secure_boot_mode|P|m|keep|auto|1
+N: Secure Boot Mode (Standard / Custom)
+A: Secure Boot Mode; Standard Mode; Custom Mode
+P: Standard usa as chaves do fabricante e Microsoft; Custom permite gerenciar chaves. || Não é necessário mexer para o Windows. || Custom é para quem usa outros sistemas ou chaves próprias; mexer mal pode impedir o boot. || Standard.
+E: Standard uses the maker's and Microsoft's keys; Custom lets you manage keys. || You do not need to touch it for Windows. || Custom is for other systems or your own keys; mishandling can prevent booting. || Standard.
+S: Standard usa las claves del fabricante y Microsoft; Custom permite gestionar claves. || No hace falta tocarlo para Windows. || Custom es para otros sistemas o claves propias; un mal manejo puede impedir el arranque. || Standard.
+
+@secure_boot_keys|R|a|keep|auto|1
+N: Secure Boot Key Management (PK / KEK / db)
+A: Key Management; Install Default Secure Boot Keys; Clear Secure Boot Keys; Delete PK
+P: Gerencia as chaves de assinatura do firmware. || Não é uma otimização. || Apagar a Platform Key coloca o Secure Boot em modo de configuração (desligado) e pode quebrar Vanguard; reinstalar as chaves padrão resolve. || Não mexer; use "Install Default Keys" só para restaurar.
+E: Manages the firmware signing keys. || It is not an optimization. || Deleting the Platform Key puts Secure Boot in setup mode (off) and can break Vanguard; reinstalling default keys fixes it. || Leave alone; use "Install Default Keys" only to restore.
+S: Gestiona las claves de firma del firmware. || No es una optimización. || Borrar la Platform Key deja Secure Boot en modo de configuración (desactivado) y puede romper Vanguard; reinstalar las claves por defecto lo arregla. || No tocar; use "Install Default Keys" solo para restaurar.
+
+@intel_ptt|P|b|on|varies|1
+N: Intel PTT (Platform Trust Technology)
+A: PTT; Intel Platform Trust Technology; Security Device Support (Intel fTPM); TPM Device Selection: Firmware
+P: TPM 2.0 implementado em firmware nas CPUs Intel. || Não é um TPM de hardware dedicado. || Sem efeito em FPS. O Windows 11 e o Vanguard exigem TPM 2.0; limpar o TPM apaga chaves do BitLocker. || Ligado.
+E: TPM 2.0 implemented in firmware on Intel CPUs. || It is not a dedicated hardware TPM. || No FPS effect. Windows 11 and Vanguard require TPM 2.0; clearing the TPM erases BitLocker keys. || On.
+S: TPM 2.0 implementado en firmware en CPUs Intel. || No es un TPM de hardware dedicado. || Sin efecto en FPS. Windows 11 y Vanguard exigen TPM 2.0; borrar el TPM elimina claves de BitLocker. || Activado.
+
+@amd_ftpm|P|b|on|varies|1
+N: AMD fTPM (Firmware TPM)
+A: AMD fTPM Switch; fTPM; TPM Device Selection: AMD CPU fTPM; PSP fTPM
+P: TPM 2.0 em firmware nas CPUs Ryzen. || Não é um chip dedicado. || Sem efeito em FPS; versões antigas de AGESA (2022-2023) tiveram engasgos periódicos por fTPM, corrigidos por atualização de BIOS. O Windows 11 e o Vanguard exigem TPM 2.0. || Ligado e com BIOS atualizada.
+E: TPM 2.0 in firmware on Ryzen CPUs. || It is not a dedicated chip. || No FPS effect; older AGESA versions (2022-2023) caused periodic stutters from fTPM, fixed by a BIOS update. Windows 11 and Vanguard require TPM 2.0. || On, with an updated BIOS.
+S: TPM 2.0 en firmware en CPUs Ryzen. || No es un chip dedicado. || Sin efecto en FPS; versiones antiguas de AGESA (2022-2023) tuvieron tirones periódicos por fTPM, corregidos con una actualización de BIOS. Windows 11 y Vanguard exigen TPM 2.0. || Activado y con BIOS actualizada.
+
+@tpm_device_select|P|m|keep|auto|1
+N: TPM Device Selection (discrete / firmware)
+A: Security Device Support; TPM Device Selection; TPM 2.0 Device Mode; Discrete TPM
+P: Escolhe entre TPM firmware (PTT/fTPM) e um módulo TPM discreto. || Não é para quem não tem módulo TPM. || Trocar de tipo muda as chaves e pode pedir a recuperação do BitLocker. || Mantenha o tipo atual.
+E: Chooses between firmware TPM (PTT/fTPM) and a discrete TPM module. || It is not for those without a TPM module. || Switching type changes keys and may ask for BitLocker recovery. || Keep the current type.
+S: Elige entre TPM de firmware (PTT/fTPM) y un módulo TPM discreto. || No es para quien no tiene módulo TPM. || Cambiar de tipo cambia las claves y puede pedir la recuperación de BitLocker. || Mantenga el tipo actual.
+
+@tpm_clear|R|a|keep|off|1
+N: TPM Clear / Pending Operation
+A: Clear TPM; TPM Pending Operation; TPM Reset; Erase TPM
+P: Apaga todas as chaves guardadas no TPM. || Não é manutenção de rotina. || Faz perder o acesso ao BitLocker e a credenciais; sem ganho em jogos. || Não use sem ter a chave de recuperação.
+E: Erases all keys stored in the TPM. || It is not routine maintenance. || Loses BitLocker access and credentials; no gain in games. || Do not use without the recovery key.
+S: Borra todas las claves guardadas en el TPM. || No es mantenimiento rutinario. || Pierde el acceso a BitLocker y credenciales; sin ganancia en juegos. || No lo use sin la clave de recuperación.
+
+@intel_sgx|P|b|off|off|0
+N: Intel SGX (Software Guard Extensions)
+A: SGX; Software Guard Extensions Control
+P: Cria enclaves de memória protegida para aplicações compatíveis. || Quase nenhum jogo usa. || Sem efeito em FPS. || Desligado/Auto.
+E: Creates protected memory enclaves for compatible applications. || Almost no game uses it. || No FPS effect. || Off/Auto.
+S: Crea enclaves de memoria protegida para aplicaciones compatibles. || Casi ningún juego lo usa. || Sin efecto en FPS. || Desactivado/Auto.
+
+@intel_txt|P|m|off|off|0
+N: Intel TXT (Trusted Execution Technology)
+A: TXT; Trusted Execution
+P: Verificação criptográfica da cadeia de boot, voltada a empresas. || Não é necessária em PC de jogos. || Exige VT-x e VT-d e pode atrapalhar o boot; sem efeito em FPS. || Desligado.
+E: Cryptographic verification of the boot chain, aimed at enterprises. || It is not needed on a gaming PC. || Needs VT-x and VT-d and can get in the way of boot; no FPS effect. || Off.
+S: Verificación criptográfica de la cadena de arranque, orientada a empresas. || No hace falta en un PC de juegos. || Requiere VT-x y VT-d y puede estorbar el arranque; sin efecto en FPS. || Desactivado.
+
+@tme_sme|M|b|off|off|0
+N: Memory Encryption (Intel TME / AMD SME / TSME)
+A: TME; SME; Transparent SME; Secure Memory Encryption; Memory Guard
+P: Criptografa o conteúdo da RAM. || Não protege contra malware dentro do Windows. || Pode custar pequeno desempenho de memória; sem benefício prático em PC de jogos. || Desligado.
+E: Encrypts RAM contents. || It does not protect against malware inside Windows. || May cost a little memory performance; no practical benefit on a gaming PC. || Off.
+S: Cifra el contenido de la RAM. || No protege contra malware dentro de Windows. || Puede costar un poco de rendimiento de memoria; sin beneficio práctico en un PC de juegos. || Desactivado.
+
+@bios_password|P|m|off|off|0
+N: BIOS Administrator / User Password
+A: Setup Password; Administrator Password; User Password; Supervisor Password
+P: Exige senha para entrar na BIOS ou para ligar. || Não impede acesso ao disco. || Esquecer a senha pode exigir limpar a CMOS; sem efeito em FPS. || Só se precisa; anote a senha.
+E: Requires a password to enter the BIOS or boot. || It does not stop access to the disk. || Forgetting it may require clearing CMOS; no FPS effect. || Only if you need it; write the password down.
+S: Exige contraseña para entrar en la BIOS o arrancar. || No impide el acceso al disco. || Olvidarla puede obligar a borrar la CMOS; sin efecto en FPS. || Solo si lo necesita; anote la contraseña.
+
+@hdd_password|R|a|off|off|0
+N: HDD / SSD Password (ATA Security)
+A: Drive Password; HDD Security; ATA Password; Set User Password (storage)
+P: Bloqueia o disco com senha em nível de firmware do disco. || Não é o BitLocker. || Esquecer a senha pode tornar o disco permanentemente inacessível. || Evite; use criptografia do sistema.
+E: Locks the disk with a password at disk firmware level. || It is not BitLocker. || Forgetting the password can make the disk permanently inaccessible. || Avoid; use OS encryption.
+S: Bloquea el disco con contraseña a nivel de firmware del disco. || No es BitLocker. || Olvidar la contraseña puede dejar el disco permanentemente inaccesible. || Evítelo; use el cifrado del sistema.
+
+@nx_bit|R|m|on|on|0
+N: Execute Disable Bit (NX / XD)
+A: XD Bit; NX Mode; No-Execute Memory Protection; EDB
+P: Marca áreas de memória como não executáveis (base do DEP). || Não é um antivírus. || Desligar remove proteção e não dá FPS; alguns recursos do Windows 11 deixam de funcionar. || Mantenha ligado.
+E: Marks memory areas as non-executable (the basis of DEP). || It is not antivirus. || Turning it off removes protection and gives no FPS; some Windows 11 features stop working. || Keep on.
+S: Marca áreas de memoria como no ejecutables (base de DEP). || No es un antivirus. || Desactivarlo quita protección y no da FPS; algunas funciones de Windows 11 dejan de funcionar. || Manténgalo activado.
+
+@dma_protection|P|b|on|varies|1
+N: Pre-boot DMA Protection / Kernel DMA Protection
+A: Kernel DMA Protection; DMA Control Guarantee; Pre-Boot DMA Protection
+P: Bloqueia acesso DMA de periféricos externos antes do Windows carregar. || Não depende de antivírus. || Sem efeito em FPS; exige VT-d/IOMMU. Alguns anti-cheats (por exemplo FACEIT) podem pedir IOMMU: confira os requisitos atuais. || Ligado, se disponível.
+E: Blocks DMA access from external peripherals before Windows loads. || It does not depend on antivirus. || No FPS effect; needs VT-d/IOMMU. Some anti-cheats (for example FACEIT) may ask for IOMMU: check current requirements. || On, if available.
+S: Bloquea el acceso DMA de periféricos externos antes de que cargue Windows. || No depende del antivirus. || Sin efecto en FPS; requiere VT-d/IOMMU. Algunos anti-cheats (por ejemplo FACEIT) pueden pedir IOMMU: revise los requisitos actuales. || Activado, si está disponible.
+
+@bios_lock|P|m|on|on|0
+N: BIOS Lock / SPI Flash Protection
+A: BIOS Lock Enable; Flash Protection; SPI Protected Ranges
+P: Impede gravação da BIOS por software dentro do sistema operacional. || Não impede atualização pelo utilitário da própria BIOS. || Protege contra malware de firmware; desligar não dá nenhum ganho. || Ligado.
+E: Blocks software from writing the BIOS from inside the operating system. || It does not stop updates from the BIOS' own utility. || Protects against firmware malware; turning it off gives no gain. || On.
+S: Impide que el software escriba la BIOS desde el sistema operativo. || No impide actualizar desde la utilidad de la propia BIOS. || Protege contra malware de firmware; desactivarlo no da ninguna ganancia. || Activado.
+
+@intel_dci|P|b|off|off|0
+N: Direct Connect Interface (DCI)
+A: DCI Enable; Intel DCI; Debug Interface
+P: Interface de depuração de hardware Intel via USB. || Não é para uso comum. || Sem ganho; ligada aumenta superfície de ataque física. || Desligado.
+E: Intel hardware debug interface over USB. || It is not for ordinary use. || No gain; on, it enlarges the physical attack surface. || Off.
+S: Interfaz de depuración de hardware Intel por USB. || No es de uso común. || Sin ganancia; activada amplía la superficie de ataque física. || Desactivado.
+
+@chassis_intrusion|P|b|off|off|0
+N: Chassis Intrusion Detection
+A: Case Open Warning; Chassis Intrusion; Case Open
+P: Avisa se o gabinete foi aberto. || Não evita nada. || Sem efeito em jogos. || Conforme sua preferência.
+E: Warns if the case was opened. || It prevents nothing. || No effect in games. || Your preference.
+S: Avisa si se abrió el gabinete. || No evita nada. || Sin efecto en juegos. || Según su preferencia.

@@ -38,5 +38,11 @@
     <EmbeddedResource Include="wwwroot\i18n\pt-BR.json" LogicalName="wwwroot/i18n/pt-BR.json" />
     <EmbeddedResource Include="wwwroot\i18n\en.json" WithCulture="false" LogicalName="wwwroot/i18n/en.json" />
     <EmbeddedResource Include="wwwroot\i18n\es.json" WithCulture="false" LogicalName="wwwroot/i18n/es.json" />
+    <EmbeddedResource Include="..\..\docs\bios\BIOS_Reference.pt-BR.pdf" WithCulture="false" LogicalName="bios/BIOS_Reference.pt-BR.pdf" />
+    <EmbeddedResource Include="..\..\docs\bios\bios_items.pt-BR.json" WithCulture="false" LogicalName="wwwroot/bios/bios_items.pt-BR.json" />
+    <EmbeddedResource Include="..\..\docs\bios\BIOS_Reference.en.pdf" WithCulture="false" LogicalName="bios/BIOS_Reference.en.pdf" />
+    <EmbeddedResource Include="..\..\docs\bios\bios_items.en.json" WithCulture="false" LogicalName="wwwroot/bios/bios_items.en.json" />
+    <EmbeddedResource Include="..\..\docs\bios\BIOS_Reference.es.pdf" WithCulture="false" LogicalName="bios/BIOS_Reference.es.pdf" />
+    <EmbeddedResource Include="..\..\docs\bios\bios_items.es.json" WithCulture="false" LogicalName="wwwroot/bios/bios_items.es.json" />
   </ItemGroup>
 </Project>
