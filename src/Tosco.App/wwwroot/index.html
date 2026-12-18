@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>Tosco - Windows Latency &amp; Performance Suite</title>
+<title>Tosco OptmZDebloatW11</title>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -12,10 +12,10 @@
 
 <header class="topbar" id="topbar">
   <div class="brand">
-    <div class="logo" aria-hidden="true">T</div>
+    <svg class="logo" viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16213a"/><stop offset="1" stop-color="#090e19"/></linearGradient><linearGradient id="lg-g" x1="50" y1="0" x2="206" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a3e635"/></linearGradient></defs><rect x="4" y="4" width="248" height="248" rx="56" fill="url(#lg-bg)"/><path d="M62.95 199.05A92 92 0 1 1 193.05 199.05" fill="none" stroke="#fff" stroke-opacity=".14" stroke-width="30" stroke-linecap="round"/><path d="M62.95 199.05A92 92 0 1 1 193.05 199.05" pathLength="100" stroke-dasharray="78 100" fill="none" stroke="url(#lg-g)" stroke-width="30" stroke-linecap="round"/><path d="M92 134 119 161 168 108" fill="none" stroke="url(#lg-g)" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div class="brand-text">
-      <h1>TOSCO</h1>
-      <p data-i18n="brand.tagline">Latência e desempenho sem promessa mágica</p>
+      <h1>TOSCO <span class="brand-sub">OptmZDebloatW11</span></h1>
+      <p data-i18n="brand.tagline">Otimizador transparente: só o que a medição prova</p>
     </div>
   </div>
   <button class="searchbox" id="btn-search" type="button" data-i18n-title="header.searchTitle" title="Busca global (Ctrl+K)">
@@ -69,6 +69,8 @@
     <button class="nav-item" data-view="diag" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.7 6.3 3 3-9.4 9.4-4.3 1.3 1.3-4.3z"/><path d="m13 8 3 3"/></svg><span class="lbl" data-i18n="view.diag.title">Diagnóstico / Limpeza</span></button>
     <button class="nav-item" data-view="bios" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span class="lbl" data-i18n="view.bios.title">Guia de BIOS</span></button>
     <button class="nav-item" data-view="extrator" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v12m0 0a3 3 0 1 0 0 4 3 3 0 0 0 0-4zM17 20V8m0 0a3 3 0 1 0 0-4 3 3 0 0 0 0 4zM13 8h-2a3 3 0 0 0-3 3"/></svg><span class="lbl" data-i18n="view.extrator.title">Extrator (Snapshot)</span></button>
+    <div class="nav-group" data-i18n="nav.group.project">Projeto</div>
+    <button class="nav-item" data-view="sobre" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></svg><span class="lbl" data-i18n="view.sobre.title">Sobre</span></button>
   </nav>
   <main class="content" id="content" tabindex="-1"></main>
   <aside class="detail" id="detail" role="dialog" aria-modal="false" aria-hidden="true" data-i18n-aria="detail.aria" aria-label="Detalhes do ajuste"></aside>

@@ -2,7 +2,7 @@
    NAO faz parte do app: e injetada em tempo de execucao pelo serve-and-shoot.mjs.
    Todos os dados de hardware, caches e snapshot abaixo sao FICTICIOS (demonstracao).
    O catalogo de tweaks e o REAL (src/Tosco.App/Data/tweaks.json + traducoes).
-   Parametros da URL: ?lang=pt-BR|en|es  &shot=dashboard|catalog|filter|card|detail|apps|analise|medicao|privacy|light|cache|extractor|profiles */
+   Parametros da URL: ?lang=pt-BR|en|es  &shot=dashboard|catalog|filter|card|detail|apps|analise|medicao|privacy|light|cache|extractor|profiles|about */
 (() => {
   const qs = new URLSearchParams(location.search);
   const lang = qs.get("lang") || "pt-BR";
@@ -164,6 +164,8 @@
         itens: [ { nome: T("Latência do agendador", "Scheduler latency", "Latencia del planificador"), descricao: "", unidade: "us", antes: 74.9, depois: 61.2, delta: -13.7, deltaPct: -18.3, margem: 1.6, veredito: "melhorou" },
                  { nome: T("Atraso de DPC", "DPC delay", "Retraso de DPC"), descricao: "", unidade: "us", antes: 18.7, depois: 15.3, delta: -3.4, deltaPct: -18.2, margem: 0.6, veredito: "melhorou" } ] } };
     },
+    async sobre() { return { versao: "1.4.1" }; },
+    async abrirLink() { return { ok: true }; },
     async boosterJogos() { return []; },
     async boosterSessaoStatus() { return { ativa: false }; }
   };
@@ -214,6 +216,8 @@
       nav("diag"); await wait(1200);
       const h3 = [...document.querySelectorAll("#content h3")].find((e) => /Limpeza de caches|cache cleanup/i.test(e.textContent));
       if (h3) h3.scrollIntoView({ block: "start" }); /* sem efeito se a janela e alta o bastante */
+    } else if (shot === "about") {
+      nav("sobre"); await wait(900);
     } else if (shot === "extractor") {
       nav("extrator"); await wait(500);
       const bs = document.querySelectorAll("#content .toolbar .btn"); click(bs[0]); await wait(600); click(bs[1]); await wait(800);

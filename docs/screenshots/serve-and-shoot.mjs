@@ -30,7 +30,7 @@ const only = process.env.ONLY;
 const shots0 = [
   ["dashboard", "pt-BR", 1440, 900], ["catalog", "pt-BR", 1440, 1100], ["filter", "pt-BR", 1440, 1000], ["card", "pt-BR", 1440, 1000],
   ["detail", "pt-BR", 1440, 1000], ["apps", "pt-BR", 1440, 1200], ["analise", "pt-BR", 1440, 1000], ["medicao", "pt-BR", 1440, 1200], ["light", "pt-BR", 1440, 1000],
-  ["cache", "pt-BR", 1440, 1000], ["extractor", "pt-BR", 1440, 1100], ["profiles", "pt-BR", 1440, 1350],
+  ["cache", "pt-BR", 1440, 1000], ["about", "pt-BR", 1440, 1580], ["about", "en", 1440, 1580], ["about", "es", 1440, 1580], ["extractor", "pt-BR", 1440, 1100], ["profiles", "pt-BR", 1440, 1350],
   ["dashboard", "en", 1440, 900], ["card", "en", 1440, 1000], ["filter", "en", 1440, 1000], ["extractor", "en", 1440, 1100], ["apps", "en", 1440, 1200],
   ["dashboard", "es", 1440, 900], ["apps", "es", 1440, 1200]
 ];

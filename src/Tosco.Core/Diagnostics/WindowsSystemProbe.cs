@@ -18,7 +18,7 @@ public sealed class WindowsSystemProbe : ISystemProbe
 
     private static readonly HashSet<string> IgnorarProcessos = new(StringComparer.OrdinalIgnoreCase)
     {
-        "Idle", "System", "Registry", "Memory Compression", "Secure System", "Tosco", "msedgewebview2"
+        "Idle", "System", "Registry", "Memory Compression", "Secure System", "Tosco", "ToscoOptmZDebloatW11", "msedgewebview2"
     };
 
     private readonly RegistryAccessor _reg;

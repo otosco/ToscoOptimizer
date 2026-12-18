@@ -90,6 +90,23 @@ public sealed class Bridge
         return new { ok = true, cancelado = false, nome = r.Nome, descricao = r.Descricao, validos = r.Validos, desconhecidos = r.Desconhecidos, incompativeis = r.Incompativeis };
     }
 
+    /// <summary>Links da tela Sobre: a SPA envia só uma chave; as URLs fixas ficam aqui (a SPA não consegue abrir endereços arbitrários).</summary>
+    private static readonly Dictionary<string, string> LinksSobre = new(StringComparer.Ordinal)
+    {
+        ["github"] = "https://github.com/otosco/ToscoOptmZDebloatW11",
+        ["licenca"] = "https://github.com/otosco/ToscoOptmZDebloatW11/blob/main/LICENSE",
+        ["win11debloat"] = "https://github.com/Raphire/Win11Debloat",
+        ["winutil"] = "https://github.com/ChrisTitusTech/winutil",
+        ["atlas"] = "https://github.com/Atlas-OS/Atlas"
+    };
+
+    private object AbrirLink(string chave)
+    {
+        if (!LinksSobre.TryGetValue(chave, out var url) || AbrirUrlLoja is null) return new { ok = false };
+        try { AbrirUrlLoja(url); return new { ok = true }; }
+        catch { return new { ok = false }; }
+    }
+
     private object AppsLoja(string pacote)
     {
         var familia = AppsSvc.FamiliaRemovida(pacote);
@@ -130,7 +147,7 @@ public sealed class Bridge
             object? data;
             // Medição, exportação e seletor de pasta não entram na trava global: o teste dura ~10 s e o diálogo espera o usuário.
             if (cmd is "medirLatencia" or "exportarRelatorio" or "escolherPasta" or "perfilExportar" or "perfilImportar"
-                or "appsListar" or "appsPrevisualizar" or "appsRemover" or "appsReinstalar" or "appsLoja" or "appsEsquecer") data = Dispatch(cmd, args);
+                or "appsListar" or "appsPrevisualizar" or "appsRemover" or "appsReinstalar" or "appsLoja" or "appsEsquecer" or "abrirLink") data = Dispatch(cmd, args);
             else lock (_lock) data = Dispatch(cmd, args);
             return JsonSerializer.Serialize(new { id, ok = true, data }, JsonOut);
         }
@@ -232,6 +249,8 @@ public sealed class Bridge
                 return new { ok = op.Ok, erro = op.Erro };
             }
             case "appsLoja": return AppsLoja(Str("pacote"));
+            case "sobre": return new { versao = VersaoApp };
+            case "abrirLink": return AbrirLink(Str("chave"));
             case "appsEsquecer": AppsSvc.EsquecerRemocao(Str("pacote")); return new { ok = true };
             case "diagnosticoSistema": return Service.DiagnosticoSistema(_modoSeguro);
             case "medirLatencia":

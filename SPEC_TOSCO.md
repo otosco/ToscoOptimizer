@@ -82,7 +82,7 @@ Implementar em `Tosco.Core` e testar em `Tosco.Tests`:
 
 4. **Perfis & Modo CLI (`ProfileService.cs`):**
    - Perfis prontos: **"Competitivo Máximo"**, **"Equilibrado (Anti-Cheat Safe)"** e **"Padrão Windows (Reverter Tudo)"**.
-   - Suporte CLI no `Program.cs`: `Tosco.exe --apply <arquivo.json> --silent` e `Tosco.exe --revert-all`.
+   - Suporte CLI no `Program.cs`: `ToscoOptmZDebloatW11.exe --apply <arquivo.json> --silent` e `ToscoOptmZDebloatW11.exe --revert-all`.
 
 ---
 
@@ -103,6 +103,6 @@ Construir a SPA completa em `src/Tosco.App/wwwroot/` (`index.html`, `styles.css`
 
 ## FASE 5 — EMPACOTAMENTO E VERIFICAÇÃO FINAL
 
-1. Configurar e executar publicação `Release` self-contained single-file (`win-x64`) gerando `publish/Tosco.exe` com manifesto de Administrador (`requireAdministrator`).
+1. Configurar e executar publicação `Release` self-contained single-file (`win-x64`) gerando `publish/ToscoOptmZDebloatW11.exe` com manifesto de Administrador (`requireAdministrator`).
 2. Executar `dotnet test -v q --nologo` e garantir 100% de aprovação em todos os testes.
 3. Gerar `README.md` técnico documentando os perfis, linha de comando (CLI), adição de tweaks customizados e uso do Extrator de Snapshots.

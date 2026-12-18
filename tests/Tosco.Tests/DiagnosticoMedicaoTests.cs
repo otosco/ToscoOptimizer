@@ -548,7 +548,7 @@ public class RelatorioExportTests
     public void Markdown_TemTabelasEMesmoSaneamento()
     {
         var md = RelatorioExporter.Markdown(Dados(out _, out _), Segredos);
-        Assert.StartsWith("# Tosco - Relatório de diagnóstico", md);
+        Assert.StartsWith("# Tosco OptmZDebloatW11 - Relatório de diagnóstico", md);
         Assert.Contains("| --- |", md);
         Assert.Contains("dentro da margem de erro", md); // MemTaxa +0,05%
         Assert.Contains("melhorou", md);                 // jitter 5,2 -> 1,1
@@ -558,9 +558,9 @@ public class RelatorioExportTests
     }
 
     [Theory]
-    [InlineData("pt-BR", "Tosco - Relatório de diagnóstico", "Ambiente", "melhorou")]
-    [InlineData("en", "Tosco - Diagnostic report", "Environment", "improved")]
-    [InlineData("es", "Tosco - Informe de diagnóstico", "Entorno", "mejoró")]
+    [InlineData("pt-BR", "Tosco OptmZDebloatW11 - Relatório de diagnóstico", "Ambiente", "melhorou")]
+    [InlineData("en", "Tosco OptmZDebloatW11 - Diagnostic report", "Environment", "improved")]
+    [InlineData("es", "Tosco OptmZDebloatW11 - Informe de diagnóstico", "Entorno", "mejoró")]
     public void Relatorio_NosTresIdiomas(string lang, string titulo, string secao, string melhorou)
     {
         var antigo = Loc.Lang;

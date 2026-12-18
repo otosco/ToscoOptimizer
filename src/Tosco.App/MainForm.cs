@@ -13,7 +13,7 @@ public sealed class MainForm : Form
 
     public MainForm()
     {
-        Text = "Tosco - Windows Latency & Performance Suite";
+        Text = "Tosco OptmZDebloatW11";
         Width = 1280;
         Height = 820;
         MinimumSize = new Size(980, 640);
@@ -90,6 +90,8 @@ public sealed class MainForm : Form
                 if (!e.Uri.StartsWith(Host, StringComparison.OrdinalIgnoreCase)) e.Cancel = true; // SPA não navega para fora
             };
             core.NewWindowRequested += (_, e) => e.Handled = true;
+            // O título da janela acompanha o idioma da SPA (document.title).
+            core.DocumentTitleChanged += (_, _) => { var tt = core.DocumentTitle; if (!string.IsNullOrWhiteSpace(tt)) Text = tt; };
             core.Navigate(Host + "index.html");
         }
         catch (Exception ex)
@@ -97,7 +99,7 @@ public sealed class MainForm : Form
             MessageBox.Show(
                 "Não foi possível iniciar o WebView2 Runtime (necessário no Windows 10/11).\n\n" + ex.Message +
                 "\n\nInstale em: https://developer.microsoft.com/microsoft-edge/webview2/",
-                "Tosco", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                "Tosco OptmZDebloatW11", MessageBoxButtons.OK, MessageBoxIcon.Error);
             Close();
         }
     }

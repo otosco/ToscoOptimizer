@@ -35,7 +35,7 @@ public static class RelatorioExporter
         string E(string s) => WebUtility.HtmlEncode(s);
         sb.AppendLine("<!DOCTYPE html>");
         sb.AppendLine($"<html lang=\"{E(Loc.Lang)}\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">");
-        sb.AppendLine($"<title>{E(Loc.T("Tosco - Relatório de diagnóstico"))}</title>");
+        sb.AppendLine($"<title>{E(Loc.T("Tosco OptmZDebloatW11 - Relatório de diagnóstico"))}</title>");
         sb.AppendLine("<style>" + Css + "</style></head><body><main>");
         foreach (var b in blocos)
         {
@@ -101,8 +101,8 @@ public static class RelatorioExporter
         var b = new List<Bloco>();
         var dx = d.Diagnostico;
 
-        b.Add(new("h", 1, Loc.T("Tosco - Relatório de diagnóstico")));
-        b.Add(new("p", Texto: Loc.T("Gerado em {0} (UTC) pelo Tosco {1}.", dx.DataUtc.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture), L(d.Versao))));
+        b.Add(new("h", 1, Loc.T("Tosco OptmZDebloatW11 - Relatório de diagnóstico")));
+        b.Add(new("p", Texto: Loc.T("Gerado em {0} (UTC) pelo Tosco OptmZDebloatW11 {1}.", dx.DataUtc.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture), L(d.Versao))));
         b.Add(new("nota", Texto: Loc.T("Este relatório não contém nome de usuário, nome do computador, serial nem caminhos de arquivos. Ele mede a latência do sistema, não o FPS: para FPS e frametime use CapFrameX ou PresentMon.")));
 
         var amb = dx.Ambiente;

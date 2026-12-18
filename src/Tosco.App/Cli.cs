@@ -6,7 +6,7 @@ using Tosco.Core.Profiles;
 
 namespace Tosco.App;
 
-/// <summary>Modo linha de comando: <c>Tosco.exe --apply &lt;arquivo.json|perfil&gt; [--silent]</c>, <c>--revert-all</c>, <c>--list-profiles</c>.</summary>
+/// <summary>Modo linha de comando: <c>ToscoOptmZDebloatW11.exe --apply &lt;arquivo.json|perfil&gt; [--silent]</c>, <c>--revert-all</c>, <c>--list-profiles</c>.</summary>
 internal static class Cli
 {
     [DllImport("kernel32.dll")] private static extern bool AttachConsole(int pid);
@@ -138,11 +138,11 @@ internal static class Cli
     private static void Ajuda(Action<string> p)
     {
         p(Loc.T("Uso:"));
-        p(Loc.T("  Tosco.exe --apply <arquivo.json | competitivo_maximo | equilibrado | so_ganho | padrao_windows> [--silent] [--lang pt|en|es]"));
-        p(Loc.T("  Tosco.exe --revert-all [--silent] [--lang pt|en|es]"));
-        p(Loc.T("  Tosco.exe --list-profiles [--lang pt|en|es]"));
-        p(Loc.T("  Tosco.exe --diagnose [--lang pt|en|es]   (diagnóstico somente leitura)"));
-        p(Loc.T("  Tosco.exe --measure [--label texto] [--no-save] [--lang pt|en|es]   (teste rápido de latência, somente leitura)"));
+        p(Loc.T("  ToscoOptmZDebloatW11.exe --apply <arquivo.json | competitivo_maximo | equilibrado | so_ganho | padrao_windows> [--silent] [--lang pt|en|es]"));
+        p(Loc.T("  ToscoOptmZDebloatW11.exe --revert-all [--silent] [--lang pt|en|es]"));
+        p(Loc.T("  ToscoOptmZDebloatW11.exe --list-profiles [--lang pt|en|es]"));
+        p(Loc.T("  ToscoOptmZDebloatW11.exe --diagnose [--lang pt|en|es]   (diagnóstico somente leitura)"));
+        p(Loc.T("  ToscoOptmZDebloatW11.exe --measure [--label texto] [--no-save] [--lang pt|en|es]   (teste rápido de latência, somente leitura)"));
         p(Loc.T("Formato do arquivo: {\"nome\":\"...\",\"modo_seguro_anticheat\":true,\"aplicar\":[\"id\"],\"reverter\":[\"id\"],\"reverter_tudo\":false}"));
         p(Loc.T("Códigos de saída: 0 ok, 1 erros ao aplicar, 2 argumentos/perfil inválidos. Log em %APPDATA%/ToscoOptimizer/cli.log"));
     }

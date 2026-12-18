@@ -186,7 +186,8 @@
     medicao: { tk: "view.medicao.title", dk: "view.medicao.desc" },
     diag: { tk: "view.diag.title", dk: "view.diag.desc" },
     extrator: { tk: "view.extrator.title", dk: "view.extrator.desc" },
-    bios: { tk: "view.bios.title", dk: "view.bios.desc" }
+    bios: { tk: "view.bios.title", dk: "view.bios.desc" },
+    sobre: { tk: "view.sobre.title", dk: "view.sobre.desc" }
   };
   const vTitle = (k) => t(VIEWS[k].tk);
   const vDesc = (k) => t(VIEWS[k].dk);
@@ -1503,6 +1504,43 @@
     await recarregar();
   }
 
+  // ============================================================ sobre
+  async function renderSobre() {
+    const c = $("#content");
+    clear(c);
+    c.appendChild(h("div", { class: "view-head" }, h("h2", { text: vTitle("sobre") }), h("p", { text: vDesc("sobre") })));
+    let versao = "";
+    try { versao = (await call("sobre")).versao || ""; } catch { versao = ""; }
+    if (S.view !== "sobre") return;
+    // o logo do cabeçalho é markup estático do próprio index.html; o clone reaproveita os mesmos gradientes
+    const logoSrc = $(".brand .logo");
+    const logo = logoSrc ? logoSrc.cloneNode(true) : null;
+    if (logo) logo.setAttribute("class", "logo about-logo");
+    c.appendChild(h("div", { class: "panel about-hero" }, logo,
+      h("div", null,
+        h("div", { class: "about-title" }, h("h3", { class: "about-name", text: "Tosco OptmZDebloatW11" }), versao ? h("span", { class: "badge", text: t("about.version", { v: versao }) }) : null),
+        h("p", { class: "about-slogan", text: t("brand.slogan") }))));
+
+    const card = (tk, dk) => h("div", { class: "about-card" }, h("h4", { text: t(tk) }), h("p", { text: t(dk) }));
+    const abrir = async (chave) => {
+      try { const r = await call("abrirLink", { chave }); if (!r.ok) toast(t("about.linkFail"), "warn"); } catch { toast(t("about.linkFail"), "warn"); }
+    };
+    const linkBtn = (chave, txt) => h("button", { class: "btn small", type: "button", onclick: () => abrir(chave) }, txt);
+    const insp = (chave, nome, dk) => h("div", { class: "about-insp" }, h("div", null, h("b", { text: nome }), h("p", { class: "muted", text: t(dk) })), linkBtn(chave, "GitHub"));
+
+    c.appendChild(h("div", { class: "panel" }, h("h3", { text: t("about.purpose.title") }), h("p", { text: t("about.purpose.text") }),
+      h("div", { class: "about-grid" }, card("about.p1.t", "about.p1.d"), card("about.p2.t", "about.p2.d"), card("about.p3.t", "about.p3.d"), card("about.p4.t", "about.p4.d"))));
+    c.appendChild(h("div", { class: "panel" }, h("h3", { text: t("about.uses.title") }),
+      h("div", { class: "about-grid" }, card("about.u1.t", "about.u1.d"), card("about.u2.t", "about.u2.d"), card("about.u3.t", "about.u3.d"),
+        card("about.u4.t", "about.u4.d"), card("about.u5.t", "about.u5.d"), card("about.u6.t", "about.u6.d")),
+      h("div", { class: "banner info about-local" }, h("b", { text: t("about.local.title") + ". " }), t("about.local.text"))));
+    c.appendChild(h("div", { class: "panel" }, h("h3", { text: t("about.insp.title") }), h("p", { class: "muted", text: t("about.insp.text") }),
+      insp("win11debloat", "Win11Debloat", "about.insp.win11debloat"), insp("winutil", "winutil", "about.insp.winutil"), insp("atlas", "Atlas", "about.insp.atlas")));
+    c.appendChild(h("div", { class: "panel" }, h("h3", { text: t("about.license.title") }), h("p", { text: t("about.license.text") }),
+      h("div", { class: "toolbar" }, linkBtn("github", t("about.btn.github")), linkBtn("licenca", t("about.btn.license")))));
+    c.appendChild(h("div", { class: "banner warn" }, h("b", { text: t("about.risk.title") + ". " }), t("about.risk.text")));
+  }
+
   // ============================================================ navegação
   function navigate(view) {
     if (!VIEWS[view]) return;
@@ -1529,6 +1567,7 @@
     else if (v === "diag") renderDiag();
     else if (v === "extrator") renderExtrator();
     else if (v === "bios") renderBios();
+    else if (v === "sobre") renderSobre();
     renderSummary();
   }
   function goToTweak(id) {

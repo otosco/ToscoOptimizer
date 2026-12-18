@@ -1,23 +1,37 @@
 [Português](README.md) | [English](README.en.md) | **Español**
 
 <p align="center">
-  <img src="docs/screenshots/logo.png" alt="Logo de Tosco Optimizer" width="120">
+  <img src="docs/assets/logo.png" alt="Logo de Tosco OptmZDebloatW11" width="128">
 </p>
 
-<h1 align="center">Tosco Optimizer</h1>
+<h1 align="center">Tosco OptmZDebloatW11</h1>
 
-<p align="center"><b>Optimizador de latencia y rendimiento para Windows 10/11, sin promesas mágicas.</b><br>
+<p align="center"><b>Tosco — optimizador transparente para Windows gamer: solo aplica lo que la medición comprueba</b><br>
 Cada ajuste dice qué hace, qué NO hace y cuánta ganancia real esperar. Código abierto (MIT).</p>
 
 <p align="center">
-  <a href="https://github.com/otosco/ToscoOptimizer/releases/latest"><b>Descargar Tosco.exe</b></a> ·
+  <a href="https://github.com/otosco/ToscoOptmZDebloatW11/releases/latest"><b>Descargar ToscoOptmZDebloatW11.exe</b></a> ·
   <a href="docs/ANALISE_CONCORRENTES.md">Análisis de herramientas similares (portugués)</a> ·
   <a href="CONTRIBUTING.md">Contribuir</a>
 </p>
 
-![Panel de Tosco Optimizer](docs/screenshots/dashboard.en.png)
+![Panel de Tosco OptmZDebloatW11](docs/screenshots/dashboard.en.png)
 
 > Las capturas usan datos de demostración ficticios (hardware, rutas, snapshot) mediante un puente falso en `docs/screenshots/mock-bridge.js`. El catálogo de ajustes mostrado es el real. Las capturas están en inglés o portugués.
+
+## Qué usa
+
+Todo es local y sin telemetría: sin cuentas, sin actualización automática, sin scripts remotos y sin dependencias descargadas en tiempo de ejecución.
+
+- **C# / .NET 8** (ejecutable único, autocontenido): motor de ajustes, copia de seguridad, reversión y medición.
+- **WinForms + WebView2**: la ventana aloja la interfaz web incrustada en el ejecutable (HTML, CSS y JavaScript puros, sin CDN).
+- **WMI**: lectura de hardware, Windows y firmware (solo lectura).
+- **NVAPI DRS**: perfil global del controlador NVIDIA mediante la API del propio controlador instalado.
+- **Registro, servicios y tareas de Windows**: donde escriben los ajustes declarativos, siempre con copia del valor original.
+- **PowerShell**: solo para listar/quitar/reinstalar apps Appx y crear el punto de restauración.
+- **Red**: la única actividad es la prueba opcional de ping/jitter de la pestaña Diagnóstico / Limpieza, que inicias tú (ICMP o TCP 443 a servidores públicos); no se envía nada.
+
+La interfaz tiene una pantalla **Acerca de** con estos mismos detalles, la versión y los enlaces.
 
 ## La idea
 
@@ -43,7 +57,14 @@ La mayoría de los "optimizadores" vende cantidad: cientos de ajustes, sin decir
 - **Prueba rápida de latencia** (unos 10 s, solo lectura): jitter del planificador (Sleep 1 ms: media, p95, p99, máximo), resolución efectiva del timer, latencia de llamada al sistema, variación del tiempo de CPU y copia de memoria para detectar throttling. Cada medición se guarda localmente (fecha y etiqueta antes/después, sin datos personales) y dos mediciones se pueden comparar con diferencia, porcentaje y margen de error; la variación dentro del ruido aparece como "dentro del margen de error". Flujo guiado: medir antes, aplicar, medir después, ver el informe (repite 3 veces para más confianza).
 - **Esto NO mide FPS ni frametime.** Para FPS usa CapFrameX o PresentMon.
 - **Exportar informe**: HTML autocontenido y/o Markdown (en 3 idiomas), sin usuario, nombre del equipo, serial ni rutas personales.
-- Línea de comandos: `Tosco.exe --diagnose` y `Tosco.exe --measure [--label antes|despues] [--no-save]`.
+- Línea de comandos: `ToscoOptmZDebloatW11.exe --diagnose` y `ToscoOptmZDebloatW11.exe --measure [--label antes|despues] [--no-save]`.
+
+## Novedades de la v1.4.1
+
+- **Nuevo icono e identidad**: un medidor con visto (medido y comprobado), en cian y verde lima, legible de 16 a 256 px. La interfaz sigue la nueva paleta.
+- **Eslogan** en 3 idiomas: "optimizador transparente para Windows gamer: solo aplica lo que la medición comprueba".
+- **Pantalla Acerca de**: versión, propósito, tecnologías usadas, inspiraciones (Win11Debloat, winutil, Atlas), licencia y aviso de uso.
+- El título de la ventana sigue el idioma elegido.
 
 ## Novedades de la v1.4.0
 
@@ -68,16 +89,17 @@ La mayoría de los "optimizadores" vende cantidad: cientos de ajustes, sin decir
 | ![Pestaña Apps](docs/screenshots/apps.es.png) **Apps: eliminación con grupos y protección** | ![Panel de detalles](docs/screenshots/detail.png) **Panel de detalles del ajuste** |
 | ![Diagnóstico del sistema](docs/screenshots/analise.png) **Diagnóstico** | ![Medición antes/después](docs/screenshots/medicao.png) **Medición antes/después** |
 | ![Tema claro con barra de selección](docs/screenshots/light.png) **Tema claro y barra de selección** | ![Dashboard en español](docs/screenshots/dashboard.es.png) **Español** |
+| ![Pantalla Acerca de](docs/screenshots/about.es.png) **Acerca de: propósito, qué usa y referencias** | ![Dashboard en portugués](docs/screenshots/dashboard.png) **Portugués** |
 
 ## Instalación
 
-1. Abre la pestaña [**Releases**](https://github.com/otosco/ToscoOptimizer/releases/latest) y descarga `Tosco.exe` (versión v1.4.0).
+1. Abre la pestaña [**Releases**](https://github.com/otosco/ToscoOptmZDebloatW11/releases/latest) y descarga `ToscoOptmZDebloatW11.exe` (versión v1.4.1).
 2. Comprueba el hash (opcional, recomendado):
    ```
-   certutil -hashfile Tosco.exe SHA256
+   certutil -hashfile ToscoOptmZDebloatW11.exe SHA256
    ```
-   SHA256 de v1.4.0: `3936abebd2e62d0c82ea0ced4690fd497624821866c1a2b6034d64e14209b4e4`
-3. Haz clic derecho en `Tosco.exe` y elige **Ejecutar como administrador**. El manifiesto ya solicita privilegios de administrador.
+   SHA256 de v1.4.1: `404e17c7b629f78506fde368b7f7fb821b3fc55b67ba2ed45c52ff5ff7ee159c`
+3. Haz clic derecho en `ToscoOptmZDebloatW11.exe` y elige **Ejecutar como administrador**. El manifiesto ya solicita privilegios de administrador.
 4. Windows puede mostrar el aviso de **SmartScreen** ("Windows protegió su PC"): el ejecutable **no está firmado digitalmente** (un certificado de firma es de pago) y es un archivo nuevo, sin reputación. Si confías en el origen y comprobaste el hash, usa "Más información" y "Ejecutar de todas formas". Si prefieres no hacerlo, compílalo tú mismo (abajo).
 
 Requisitos: Windows 10/11 x64 con el runtime WebView2 (incluido en Windows 11 y en la mayoría de Windows 10). No hace falta instalar .NET: el ejecutable es autocontenido.
@@ -110,7 +132,7 @@ dotnet test  -v q --nologo
 dotnet publish src/Tosco.App/Tosco.App.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
 ```
 
-El ejecutable queda en `publish/Tosco.exe`. Las pruebas usan un runner falso para `bcdedit`/`powercfg` y claves temporales en `HKCU\Software\ToscoOptimizerTest_{guid}`, eliminadas al final.
+El ejecutable queda en `publish/ToscoOptmZDebloatW11.exe`. Las pruebas usan un runner falso para `bcdedit`/`powercfg` y claves temporales en `HKCU\Software\ToscoOptimizerTest_{guid}`, eliminadas al final.
 
 Estructura: `src/Tosco.Core` (motor, catálogo, copia de seguridad, perfiles, diagnóstico), `src/Tosco.App` (WinForms + WebView2, SPA en `wwwroot`), `tests/Tosco.Tests`. La especificación está en [SPEC_TOSCO.md](SPEC_TOSCO.md) (portugués).
 
@@ -136,11 +158,11 @@ El validador del catálogo rechaza clasificaciones incoherentes (por ejemplo, un
 ### Línea de comandos
 
 ```
-Tosco.exe --list-profiles
-Tosco.exe --apply competitivo_maximo
-Tosco.exe --apply mi_perfil.json --silent
-Tosco.exe --revert-all
-Tosco.exe --help
+ToscoOptmZDebloatW11.exe --list-profiles
+ToscoOptmZDebloatW11.exe --apply competitivo_maximo
+ToscoOptmZDebloatW11.exe --apply mi_perfil.json --silent
+ToscoOptmZDebloatW11.exe --revert-all
+ToscoOptmZDebloatW11.exe --help
 ```
 
 `--lang pt|en|es` fuerza el idioma. Códigos de salida: `0` éxito; `1` errores al aplicar/revertir; `2` argumentos, perfil o ids no válidos. Registro en `%APPDATA%\ToscoOptimizer\cli.log`.

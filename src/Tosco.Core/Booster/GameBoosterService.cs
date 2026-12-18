@@ -76,7 +76,7 @@ public sealed partial class GameBoosterService : IDisposable
     public static readonly HashSet<string> Protegidos = new(StringComparer.OrdinalIgnoreCase)
     {
         "System", "Idle", "smss", "csrss", "wininit", "winlogon", "services", "lsass", "svchost", "explorer", "dwm",
-        "fontdrvhost", "Registry", "MsMpEng", "Tosco", "vgc", "vgtray", "EasyAntiCheat", "EasyAntiCheat_EOS",
+        "fontdrvhost", "Registry", "MsMpEng", "Tosco", "ToscoOptmZDebloatW11", "vgc", "vgtray", "EasyAntiCheat", "EasyAntiCheat_EOS",
         "FACEIT", "faceitclient", "BEService", "BattlEye", "nvcontainer", "NVDisplay.Container", "audiodg"
     };
 

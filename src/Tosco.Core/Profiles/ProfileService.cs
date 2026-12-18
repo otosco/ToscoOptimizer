@@ -5,7 +5,7 @@ using Tosco.Core.Models;
 
 namespace Tosco.Core.Profiles;
 
-/// <summary>Perfil = lista de tweaks a aplicar e/ou reverter. Formato do arquivo usado por <c>Tosco.exe --apply</c>.</summary>
+/// <summary>Perfil = lista de tweaks a aplicar e/ou reverter. Formato do arquivo usado por <c>ToscoOptmZDebloatW11.exe --apply</c>.</summary>
 public sealed class PerfilDefinicao
 {
     [JsonPropertyName("chave")] public string Chave { get; set; } = "";
@@ -253,6 +253,6 @@ public sealed class ProfileService
         return r;
     }
 
-    /// <summary>Equivale ao perfil Loc.T("Padrão Windows (Reverter Tudo)"): usado por <c>Tosco.exe --revert-all</c>.</summary>
+    /// <summary>Equivale ao perfil Loc.T("Padrão Windows (Reverter Tudo)"): usado por <c>ToscoOptmZDebloatW11.exe --revert-all</c>.</summary>
     public PerfilResultado ReverterTudo() => Aplicar(ProntoPorChave(PadraoWindows)!);
 }
