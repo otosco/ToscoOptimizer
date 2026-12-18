@@ -404,10 +404,11 @@ public class Fase3Tests
         var svc = new ToscoService(catalogo, Perfil(), h.Reg, h.Runner, h.NewBackup());
         var perfis = svc.Perfis.PerfisProntos();
 
-        Assert.Equal(new[] { "competitivo_maximo", "equilibrado", "padrao_windows" }, perfis.Select(p => p.Chave).ToArray());
+        Assert.Equal(new[] { "competitivo_maximo", "equilibrado", "so_ganho", "padrao_windows" }, perfis.Select(p => p.Chave).ToArray());
         Assert.Equal("Competitivo Máximo", perfis[0].Nome);
         Assert.Equal("Equilibrado (Anti-Cheat Safe)", perfis[1].Nome);
-        Assert.Equal("Padrão Windows (Reverter Tudo)", perfis[2].Nome);
+        Assert.Equal("Só o que tem ganho", perfis[2].Nome);
+        Assert.Equal("Padrão Windows (Reverter Tudo)", perfis[3].Nome);
 
         var comp = perfis[0].Aplicar;
         var equi = perfis[1].Aplicar;
@@ -426,8 +427,8 @@ public class Fase3Tests
         Assert.DoesNotContain("cpu_prio_sep_padrao", comp);
         Assert.DoesNotContain("cpu_prio_sep_foreground", comp);
         Assert.All(equi, id => Assert.Equal("seguro", catalogo.Single(x => x.Id == id).Risco));
-        Assert.True(perfis[2].ReverterTudo);
-        Assert.Equal(catalogo.Count, perfis[2].Reverter.Count);
+        Assert.True(perfis[3].ReverterTudo);
+        Assert.Equal(catalogo.Count, perfis[3].Reverter.Count);
         Assert.Empty(svc.Perfis.IdsDesconhecidos(perfis[0]));
     }
 

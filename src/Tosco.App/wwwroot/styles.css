@@ -231,6 +231,19 @@ table.t th { color: var(--muted); font-weight: 600; font-size: 12px; }
 @media (max-width: 1150px) { .brand p { display: none; } .hw-summary { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 
+/* ---------- Diagnóstico / Medição ---------- */
+.achado.problema .dot { background: var(--bad); box-shadow: 0 0 8px var(--bad); }
+.lvl-problema { color: var(--bad); }
+.achado p.valor { color: var(--text); font-weight: 600; }
+ul.det { margin: 6px 0 0; padding-left: 18px; color: var(--muted); font-size: 12.5px; }
+.acoes { margin-top: 8px; display: grid; gap: 6px; }
+.acao { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; background: var(--panel2); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; }
+.acao .grow { min-width: 200px; color: var(--muted); }
+.acao .grow b { color: var(--text); }
+td.v-melhorou { color: var(--ok); font-weight: 600; }
+td.v-piorou { color: var(--bad); font-weight: 600; }
+td.v-dentro_da_margem, td.v-informativo { color: var(--muted); }
+
 .lang-select { background: var(--panel3); border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px; color: inherit; font: inherit; cursor: pointer; }
 .lang-select:hover { border-color: var(--info); }
 .lang-select option { background: var(--panel3); color: inherit; }

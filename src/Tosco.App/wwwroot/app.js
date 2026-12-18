@@ -178,6 +178,8 @@
     debloat: { tk: "view.debloat.title", dk: "view.debloat.desc", cat: "debloat" },
     kernel: { tk: "view.kernel.title", dk: "view.kernel.desc", cat: "kernel" },
     booster: { tk: "view.booster.title", dk: "view.booster.desc" },
+    analise: { tk: "view.analise.title", dk: "view.analise.desc" },
+    medicao: { tk: "view.medicao.title", dk: "view.medicao.desc" },
     diag: { tk: "view.diag.title", dk: "view.diag.desc" },
     extrator: { tk: "view.extrator.title", dk: "view.extrator.desc" },
     bios: { tk: "view.bios.title", dk: "view.bios.desc" }
@@ -426,6 +428,8 @@
     else
       c.appendChild(h("div", { class: "banner warn", style: "margin-top:14px", text: t("dash.acOff") }));
 
+    const secD = h("div", { class: "panel", style: "margin-top:14px" }, h("h3", { text: t("dash.diagTitle") }), h("div", { class: "loading", text: t("dash.diagLoading") }));
+    c.appendChild(secD);
     const secA = h("div", { class: "section" }, h("h3", { text: t("dash.honestTitle") }), h("div", { class: "loading", text: t("dash.analyzing") }));
     c.appendChild(secA);
     const secP = h("div", { class: "section" }, h("h3", { text: t("dash.profilesTitle") }), h("div", { class: "loading", text: t("common.loading") }));
@@ -437,6 +441,14 @@
         h("div", { class: "muted mono", text: s.backup_caminho ? t("dash.backupPath", { caminho: s.backup_caminho }) : "" }))));
 
     const viewAtual = S.view;
+    const linkDiag = h("div", { class: "toolbar" }, h("button", { class: "btn primary", type: "button", onclick: () => navigate("analise") }, t("dash.openDiag")));
+    call("diagnosticoSistema").then((r) => {
+      if (S.view !== viewAtual) return;
+      const n = r && r.resumo ? r.resumo.pontosDeAtencao : 0;
+      secD.replaceChildren(h("h3", { text: t("dash.diagTitle") }), h("p", { text: n > 0 ? t("dash.diagSummary", { n }) : t("dash.diagNone") }), linkDiag);
+    }).catch(() => {
+      if (S.view === viewAtual) secD.replaceChildren(h("h3", { text: t("dash.diagTitle") }), h("p", { class: "muted", text: t("dash.diagFail") }), linkDiag);
+    });
     try {
       const d = await call("dashboard");
       if (S.view !== viewAtual) return;
@@ -469,12 +481,20 @@
       h("h3", { text: p.nome }), h("p", { class: "muted", text: p.descricao }),
       h("div", { class: "badges", style: "margin:8px 0" },
         h("span", { class: "badge b-info", text: p.reverter_tudo ? t("profile.revertsAll") : t("profile.count", { n: qtd }) }),
-        p.modo_seguro_anticheat ? h("span", { class: "badge b-ac-ok", text: t("badge.acSafe") }) : h("span", { class: "badge b-ac-bad", text: t("profile.mayConflict") })),
+        p.modo_seguro_anticheat ? h("span", { class: "badge b-ac-ok", text: t("badge.acSafe") }) : h("span", { class: "badge b-ac-bad", text: t("profile.mayConflict") }),
+        p.chave === "so_ganho" ? h("span", { class: "badge b-seguro", text: t("profile.noPlacebo") }) : null),
       h("button", { class: "btn primary", type: "button", onclick: (ev) => aplicarPerfil(p, ev.currentTarget) }, t("profile.apply")));
   }
 
   async function aplicarPerfil(p, btn) {
-    const ok = await confirmar(t("profile.confirmTitle", { nome: p.nome }), t("profile.confirmText", { descricao: p.descricao }), t("profile.applyConfirm"));
+    // Pré-checagem existente (anti-cheat detectado, notebook, ajuste que reduz segurança): mostra os avisos dos ajustes do perfil antes de confirmar.
+    const avisos = [];
+    (p.aplicar || []).forEach((id) => {
+      const it = findItem(id);
+      if (it && Array.isArray(it.avisos)) it.avisos.forEach((a) => avisos.push("• " + it.tweak.titulo + ": " + a));
+    });
+    const extra = avisos.length ? "\n\n" + t("profile.preChecks") + "\n" + avisos.slice(0, 8).join("\n") + (avisos.length > 8 ? "\n..." : "") : "";
+    const ok = await confirmar(t("profile.confirmTitle", { nome: p.nome }), t("profile.confirmText", { descricao: p.descricao }) + extra, t("profile.applyConfirm"));
     if (!ok) return;
     btn.disabled = true;
     log("info", t("profile.applyingLog", { nome: p.nome }));
@@ -490,6 +510,8 @@
     btn.disabled = false;
     await loadState().catch(() => {});
     if (S.view === "dashboard") renderDashboard();
+    else if (S.view === "analise") renderAnalise();
+    else if (S.view === "medicao") renderMedicao();
   }
 
   async function restaurarFabrica() {
@@ -887,6 +909,272 @@
     pintar();
   }
 
+  // ============================================================ diagnóstico do sistema (somente leitura)
+  const NIVEL_AN = { ok: "an.lvl.ok", atencao: "an.lvl.atencao", problema: "an.lvl.problema" };
+  const VEREDITO = { aplicar: "an.v.aplicar", ja_aplicado: "an.v.ja_aplicado", nao_ajuda: "an.v.nao_ajuda", so_com_sintomas: "an.v.so_com_sintomas", manual_risco: "an.v.manual_risco", nenhuma: "an.v.nenhuma" };
+  const VEREDITO_CSS = { aplicar: "b-seguro", ja_aplicado: "b-ac-ok", nao_ajuda: "b-placebo", so_com_sintomas: "b-info", manual_risco: "b-ac-bad", nenhuma: "b-info" };
+  const fmtData = (iso) => { try { return new Date(iso).toLocaleString(LOCALE_TAG[LANG]); } catch { return String(iso); } };
+  const rotuloMed = (r) => (r === "antes" ? t("me.lblBefore") : r === "depois" ? t("me.lblAfter") : r);
+
+  function buildAcao(a) {
+    const links = [];
+    if (a.tweakId && findItem(a.tweakId)) links.push(h("button", { class: "btn small ghost", type: "button", onclick: () => goToTweak(a.tweakId) }, t("an.goTweak")));
+    if (a.secao && VIEWS[a.secao]) links.push(h("button", { class: "btn small", type: "button", onclick: () => navigate(a.secao) }, t("an.goSection", { secao: vTitle(a.secao) })));
+    return h("div", { class: "acao" },
+      h("span", { class: "badge " + (VEREDITO_CSS[a.veredito] || "b-info"), text: t(VEREDITO[a.veredito] || "an.v.nenhuma") }),
+      a.classificacao ? h("span", { class: "badge b-cls b-cls-" + a.classificacao, text: CLASSE[a.classificacao] ? t(CLASSE[a.classificacao]) : a.classificacao }) : null,
+      h("span", { class: "grow" }, a.titulo ? h("b", { text: a.titulo + ": " }) : null, a.texto),
+      links);
+  }
+
+  function buildAchadoSis(a) {
+    return h("div", { class: "achado " + a.nivel },
+      h("span", { class: "dot" }),
+      h("div", { class: "grow" },
+        h("h4", null, a.titulo, " ", h("span", { class: "lvl-" + a.nivel, text: "- " + t(NIVEL_AN[a.nivel] || "an.lvl.ok") })),
+        h("p", { class: "valor", text: a.valor }),
+        h("p", { text: a.explicacao }),
+        (a.detalhes || []).length ? h("ul", { class: "det" }, a.detalhes.map((d) => h("li", { text: d }))) : null,
+        (a.acoes || []).length ? h("div", { class: "acoes" }, a.acoes.map(buildAcao)) : null));
+  }
+
+  /** Painel "Exportar relatório" (compartilhado): formato, pasta, e quais medições entram. opts.ids() devolve {antes, depois}. */
+  function painelExportar(box, opts) {
+    if (box.childElementCount) { clear(box); return; }
+    let pasta = "";
+    const fmt = h("select", { class: "lang-select", "aria-label": t("an.exportFormat") },
+      h("option", { value: "ambos", text: t("an.fmtBoth") }), h("option", { value: "html", text: t("an.fmtHtml") }), h("option", { value: "md", text: t("an.fmtMd") }));
+    const lblPasta = h("span", { class: "muted mono" });
+    const mostrarPasta = () => { lblPasta.textContent = t("an.exportFolder", { pasta: pasta || t("an.exportFolderDefault") }); };
+    mostrarPasta();
+    const incluir = opts.perguntar ? h("input", { type: "checkbox", "aria-label": t("an.exportInclude") }) : null;
+    if (incluir) incluir.checked = true;
+    const lista = h("div");
+    const escolher = h("button", { class: "btn small", type: "button" }, t("an.exportChoose"));
+    escolher.addEventListener("click", async () => {
+      try { const r = await call("escolherPasta"); if (r && r.pasta) { pasta = r.pasta; mostrarPasta(); } } catch (e) { toast(e.message, "err"); }
+    });
+    const gerar = h("button", { class: "btn primary", type: "button" }, t("an.exportDo"));
+    gerar.addEventListener("click", async () => {
+      gerar.disabled = true;
+      try {
+        const ids = !incluir || incluir.checked ? await opts.ids() : { antes: "", depois: "" };
+        const r = await call("exportarRelatorio", { formato: fmt.value, pasta, antes: ids.antes || "", depois: ids.depois || "" });
+        if (!r.ok) { toast(t("an.exportFail", { msg: r.erro }), "err"); }
+        else {
+          log("ok", t("an.exportLog", { caminho: r.pasta }));
+          toast(t("an.exportOk", { n: r.arquivos.length }), "ok");
+          lista.replaceChildren(...r.arquivos.map((arq) => h("div", { class: "list-row" }, h("code", { text: arq.split("\\").pop() }), h("span", { class: "grow" }),
+            h("button", { class: "btn small", type: "button", onclick: () => call("abrirArquivo", { caminho: arq }).catch(() => {}) }, t("an.openFile")),
+            h("button", { class: "btn small ghost", type: "button", onclick: () => call("revelarArquivo", { caminho: arq }).catch(() => {}) }, t("an.revealFile")))));
+        }
+      } catch (e) { toast(t("an.exportFail", { msg: e.message }), "err"); }
+      gerar.disabled = false;
+    });
+    box.appendChild(h("div", { class: "panel", style: "margin-top:14px" },
+      h("h3", { text: t("an.exportTitle") }),
+      h("p", { class: "muted", text: t("an.exportDesc") }),
+      h("div", { class: "toolbar" }, h("label", { text: t("an.exportFormat") }), fmt, escolher, lblPasta),
+      incluir ? h("label", { class: "list-row" }, incluir, h("span", { text: t("an.exportInclude") })) : null,
+      h("div", { class: "toolbar" }, gerar), lista));
+  }
+
+  async function ultimasMedicoes() {
+    const lista = await call("medicoesListar");
+    const antes = lista.find((d) => d.medicao.rotulo === "antes");
+    const depois = lista.find((d) => d.medicao.rotulo === "depois");
+    return { antes: antes ? antes.medicao.id : "", depois: depois ? depois.medicao.id : "" };
+  }
+
+  async function aplicarSoGanho(btn) {
+    try {
+      const ps = await call("perfisListar");
+      const p = ps.find((x) => x.chave === "so_ganho");
+      if (p) await aplicarPerfil(p, btn);
+    } catch (e) { toast(e.message, "err"); }
+  }
+
+  async function renderAnalise() {
+    const c = $("#content");
+    clear(c);
+    c.appendChild(h("div", { class: "view-head" }, h("h2", { text: vTitle("analise") }), h("p", { text: vDesc("analise") })));
+    c.appendChild(h("div", { class: "banner info", text: t("an.readonly") }));
+    const out = h("div", { style: "margin-top:14px" });
+    const exp = h("div");
+    const btnRun = h("button", { class: "btn primary", type: "button" }, t("an.run"));
+    const btnGain = h("button", { class: "btn", type: "button" }, t("an.onlyGain"));
+    btnGain.addEventListener("click", async () => { btnGain.disabled = true; await aplicarSoGanho(btnGain); btnGain.disabled = false; });
+    c.appendChild(h("div", { class: "toolbar" }, btnRun, btnGain,
+      h("button", { class: "btn", type: "button", onclick: () => navigate("medicao") }, t("an.goMeasure")),
+      h("button", { class: "btn ghost", type: "button", onclick: () => painelExportar(exp, { perguntar: true, ids: ultimasMedicoes }) }, t("an.export"))));
+    c.appendChild(exp);
+    c.appendChild(out);
+
+    const pintar = (r) => {
+      const a = r.ambiente || {};
+      out.replaceChildren(
+        h("div", { class: "grid stats" },
+          stat(r.resumo.ok, t("an.lvl.ok")), stat(r.resumo.atencao, t("an.lvl.atencao")), stat(r.resumo.problema, t("an.lvl.problema")), stat(r.resumo.pontosDeAtencao, t("an.statPoints"))),
+        h("p", { class: "muted mono", style: "margin:10px 0", text: t("an.env", { os: a.windowsNome || t("common.na"), cpu: a.cpu || t("common.na"), ram: num(a.ramGb, 1) }) }),
+        ...r.achados.map(buildAchadoSis),
+        (r.naoMedidos || []).length ? h("div", { class: "banner warn", text: t("an.notMeasured", { lista: r.naoMedidos.join(", ") }) }) : null,
+        h("div", { class: "banner info", text: t("an.honest") }));
+    };
+    const rodar = async () => {
+      btnRun.disabled = true;
+      out.replaceChildren(h("div", { class: "loading", text: t("an.running") }));
+      try {
+        const r = await call("diagnosticoSistema");
+        if (S.view !== "analise") return;
+        pintar(r);
+        log("ok", t("an.logDone", { atencao: r.resumo.atencao, problema: r.resumo.problema }));
+      } catch (e) {
+        out.replaceChildren(h("div", { class: "banner bad", text: t("an.fail", { msg: e.message }) }));
+        log("err", t("an.fail", { msg: e.message }));
+      }
+      btnRun.disabled = false;
+    };
+    btnRun.addEventListener("click", rodar);
+    await rodar();
+  }
+
+  // ============================================================ medição antes/depois (latência do sistema; não é FPS)
+  const VER_MED = { melhorou: "me.v.melhorou", piorou: "me.v.piorou", dentro_da_margem: "me.v.dentro", informativo: "me.v.info" };
+  const fmtN = (v) => num(v, Math.abs(v) >= 100 ? 1 : 3);
+
+  function tabelaMedicao(det) {
+    return h("div", null,
+      h("table", { class: "t" },
+        h("thead", null, h("tr", null, ["me.colMetric", "me.colValue", "me.colErr", "me.colSamples"].map((k) => h("th", { text: t(k) })))),
+        h("tbody", null, det.itens.map((i) => h("tr", null,
+          h("td", { title: i.descricao, text: i.nome }),
+          h("td", { text: fmtN(i.valor) + " " + i.unidade }),
+          h("td", { text: i.erro == null ? "-" : "± " + fmtN(i.erro) }),
+          h("td", { text: String(i.n) }))))),
+      (det.notas || []).length ? h("div", null, h("h4", { style: "margin-top:10px", text: t("me.noteTitle") }), h("ul", { class: "det" }, det.notas.map((n) => h("li", { text: n })))) : null);
+  }
+
+  function tabelaComparacao(cmp) {
+    return h("table", { class: "t" },
+      h("thead", null, h("tr", null, ["me.colMetric", "me.colBefore", "me.colAfter", "me.colDelta", "me.colMargin", "me.colResult"].map((k) => h("th", { text: t(k) })))),
+      h("tbody", null, cmp.itens.map((i) => h("tr", null,
+        h("td", { title: i.descricao, text: i.nome + " (" + i.unidade + ")" }),
+        h("td", { text: fmtN(i.antes) }), h("td", { text: fmtN(i.depois) }),
+        h("td", { text: (i.delta >= 0 ? "+" : "") + fmtN(i.delta) + (i.deltaPct == null ? "" : " (" + (i.deltaPct >= 0 ? "+" : "") + num(i.deltaPct, 1) + "%)") }),
+        h("td", { text: "± " + fmtN(i.margem) }),
+        h("td", { class: "v-" + i.veredito, text: t(VER_MED[i.veredito] || "me.v.info") })))));
+  }
+
+  async function renderMedicao() {
+    const c = $("#content");
+    clear(c);
+    c.appendChild(h("div", { class: "view-head" }, h("h2", { text: vTitle("medicao") }), h("p", { text: vDesc("medicao") })));
+    c.appendChild(h("div", { class: "banner warn", text: t("me.notFps") }));
+    c.appendChild(h("div", { class: "banner info", text: t("me.readonly") }));
+
+    const fluxo = h("div", { class: "panel" });
+    const exec = h("div", { class: "panel", style: "margin-top:14px", hidden: true });
+    const hist = h("div", { class: "panel", style: "margin-top:14px" });
+    const cmp = h("div", { style: "margin-top:14px" });
+    const exp = h("div");
+    c.append(fluxo, exec, hist, cmp, exp);
+
+    let lista = [];
+    let medindo = false;
+    const ultimo = (rot) => lista.find((d) => d.medicao.rotulo === rot);
+    const rotulo = h("input", { type: "text", placeholder: t("me.labelPlaceholder"), "aria-label": t("me.labelPlaceholder"), maxlength: "40", style: "min-width:220px" });
+
+    const medir = async (rot) => {
+      if (medindo) return;
+      medindo = true; pintarTudo();
+      let resto = 14;
+      const prog = h("div", { class: "loading", text: t("me.running", { s: resto }) });
+      exec.hidden = false;
+      exec.replaceChildren(h("h3", { text: t("me.resultTitle") }), prog);
+      const iv = setInterval(() => { resto = Math.max(0, resto - 1); prog.textContent = t("me.running", { s: resto }); }, 1000);
+      try {
+        const det = await call("medirLatencia", { rotulo: rot });
+        log("ok", t("me.logSaved", { rotulo: rotuloMed(det.medicao.rotulo) }));
+        toast(t("me.done", { s: num(det.medicao.duracaoSeg, 1) }), "ok");
+        if (S.view === "medicao") exec.replaceChildren(h("h3", { text: t("me.resultTitle") }),
+          h("p", { class: "muted", text: t("me.timerNow", { ms: num(det.medicao.timerAtualMs, 3) }) }), tabelaMedicao(det));
+      } catch (e) {
+        toast(t("me.fail", { msg: e.message }), "err"); log("err", t("me.fail", { msg: e.message }));
+        if (S.view === "medicao") exec.replaceChildren(h("div", { class: "banner bad", text: t("me.fail", { msg: e.message }) }));
+      }
+      clearInterval(iv);
+      medindo = false;
+      if (S.view !== "medicao") return;
+      await recarregar();
+    };
+
+    const comparar = async (idA, idD) => {
+      if (!idA || !idD || idA === idD) { toast(t("me.compareNeed"), "warn"); return; }
+      try {
+        const r = await call("medicoesComparar", { antes: idA, depois: idD });
+        if (!r.comparacao) { toast(t("me.compareNeed"), "warn"); return; }
+        const k = r.comparacao;
+        cmp.replaceChildren(h("div", { class: "panel" },
+          h("h3", { text: t("me.compareTitle") }),
+          h("p", { class: "muted", text: `${rotuloMed(k.rotuloAntes)} (${fmtData(k.dataAntes)})  ->  ${rotuloMed(k.rotuloDepois)} (${fmtData(k.dataDepois)})` }),
+          h("div", { class: "banner " + (k.piorou > 0 ? "warn" : "info"), style: "margin-top:10px", text: k.conclusao }),
+          h("p", { text: t("me.summary", { melhorou: k.melhorou, piorou: k.piorou, dentro: k.dentroDaMargem }) }),
+          tabelaComparacao(k),
+          h("ul", { class: "det" }, k.avisos.map((a) => h("li", { text: a }))),
+          h("p", { class: "muted", text: t("me.margin") }),
+          h("p", { class: "muted", text: t("me.repeat3") }),
+          h("div", { class: "toolbar" },
+            h("button", { class: "btn", type: "button", onclick: () => painelExportar(exp, { ids: async () => ({ antes: idA, depois: idD }) }) }, t("an.export")))));
+        cmp.scrollIntoView({ block: "nearest" });
+      } catch (e) { toast(e.message, "err"); }
+    };
+
+    const pintarFluxo = () => {
+      const a = ultimo("antes"), d = ultimo("depois");
+      const feitoAplicar = !!(a && d && a.medicao.tweaksAtivos != null && d.medicao.tweaksAtivos != null && a.medicao.tweaksAtivos !== d.medicao.tweaksAtivos);
+      const feitoDepois = !!(a && d && new Date(d.medicao.dataUtc) > new Date(a.medicao.dataUtc));
+      const estado = (ok) => h("span", { class: "badge " + (ok ? "b-seguro" : "b-info"), text: ok ? t("me.stepDone") : t("me.stepTodo") });
+      const gainBtn = h("button", { class: "btn small", type: "button", disabled: medindo }, t("me.applyGain"));
+      gainBtn.addEventListener("click", async () => { gainBtn.disabled = true; await aplicarSoGanho(gainBtn); });
+      fluxo.replaceChildren(h("h3", { text: t("me.flowTitle") }),
+        h("div", { class: "list-row" }, h("span", { class: "grow", text: t("me.step1") }), estado(!!a),
+          h("button", { class: "btn small primary", type: "button", disabled: medindo, onclick: () => medir("antes") }, t("me.measureBefore"))),
+        h("div", { class: "list-row" }, h("span", { class: "grow", text: t("me.step2") }), estado(feitoAplicar),
+          h("button", { class: "btn small", type: "button", disabled: medindo, onclick: () => navigate("dashboard") }, t("me.goApply")), gainBtn),
+        h("div", { class: "list-row" }, h("span", { class: "grow", text: t("me.step3") }), estado(feitoDepois),
+          h("button", { class: "btn small primary", type: "button", disabled: medindo, onclick: () => medir("depois") }, t("me.measureAfter"))),
+        h("div", { class: "list-row" }, h("span", { class: "grow", text: t("me.step4") }), estado(false),
+          h("button", { class: "btn small", type: "button", disabled: medindo || !(a && d), onclick: () => comparar(a.medicao.id, d.medicao.id) }, t("me.showReport"))),
+        h("div", { class: "toolbar" }, rotulo,
+          h("button", { class: "btn small", type: "button", disabled: medindo, onclick: () => medir(rotulo.value.trim() || "teste") }, t("me.measureCustom"))));
+    };
+
+    const pintarHist = () => {
+      if (!lista.length) { hist.replaceChildren(h("h3", { text: t("me.historyTitle") }), h("div", { class: "muted", text: t("me.historyEmpty") })); return; }
+      const a = ultimo("antes"), d = ultimo("depois");
+      const opts = (sel) => lista.map((x) => { const o = h("option", { value: x.medicao.id, text: `${rotuloMed(x.medicao.rotulo)} - ${fmtData(x.medicao.dataUtc)}` }); if (x.medicao.id === sel) o.selected = true; return o; });
+      const selA = h("select", { class: "lang-select", "aria-label": t("me.pickBefore") }, opts(a ? a.medicao.id : lista[lista.length - 1].medicao.id));
+      const selD = h("select", { class: "lang-select", "aria-label": t("me.pickAfter") }, opts(d ? d.medicao.id : lista[0].medicao.id));
+      hist.replaceChildren(h("h3", { text: t("me.historyTitle") }),
+        ...lista.map((x) => h("div", { class: "list-row" },
+          h("div", { class: "grow" }, h("strong", { text: rotuloMed(x.medicao.rotulo) }),
+            h("div", { class: "muted", text: t("me.rowInfo", { data: fmtData(x.medicao.dataUtc), ativos: x.medicao.tweaksAtivos == null ? "-" : x.medicao.tweaksAtivos, timer: num(x.medicao.timerAtualMs, 3) }) })),
+          h("button", { class: "btn small ghost", type: "button", onclick: async () => {
+            if (!(await confirmar(t("me.deleteTitle"), t("me.deleteText"), t("me.delete")))) return;
+            try { await call("medicaoRemover", { id: x.medicao.id }); await recarregar(); } catch (e) { toast(e.message, "err"); }
+          } }, t("me.delete")))),
+        h("div", { class: "toolbar" }, h("label", { text: t("me.pickBefore") }), selA, h("label", { text: t("me.pickAfter") }), selD,
+          h("button", { class: "btn primary", type: "button", onclick: () => comparar(selA.value, selD.value) }, t("me.compare"))));
+    };
+
+    const pintarTudo = () => { pintarFluxo(); pintarHist(); };
+    const recarregar = async () => {
+      try { lista = await call("medicoesListar"); } catch (e) { lista = []; toast(e.message, "err"); }
+      if (S.view === "medicao") pintarTudo();
+    };
+    await recarregar();
+  }
+
   // ============================================================ navegação
   function navigate(view) {
     if (!VIEWS[view]) return;
@@ -902,6 +1190,8 @@
     if (v === "dashboard") renderDashboard();
     else if (VIEWS[v].cat) renderCategory(v);
     else if (v === "booster") renderBooster();
+    else if (v === "analise") renderAnalise();
+    else if (v === "medicao") renderMedicao();
     else if (v === "diag") renderDiag();
     else if (v === "extrator") renderExtrator();
     else if (v === "bios") renderBios();

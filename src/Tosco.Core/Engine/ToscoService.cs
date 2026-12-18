@@ -3,9 +3,11 @@ using Tosco.Core.Booster;
 using Tosco.Core.Diagnostics;
 using Tosco.Core.Diff;
 using Tosco.Core.Hardware;
+using Tosco.Core.Measure;
 using Tosco.Core.Models;
 using Tosco.Core.Nvidia;
 using Tosco.Core.Profiles;
+using Tosco.Core.Report;
 
 namespace Tosco.Core.Engine;
 
@@ -33,9 +35,15 @@ public sealed class ToscoService
     public HardwareProfile Hardware { get; }
     public BackupStore Backup { get; }
 
+    private readonly ISystemProbe? _probeInjetado;
+    private MedicaoService? _medInjetado;
+
     public ToscoService(IReadOnlyList<TweakDefinition> catalogo, HardwareProfile hardware, RegistryAccessor reg,
-                        ICommandRunner runner, BackupStore backup, GameBoosterService? booster = null, INvApiDrs? nv = null)
+                        ICommandRunner runner, BackupStore backup, GameBoosterService? booster = null, INvApiDrs? nv = null,
+                        ISystemProbe? probe = null, MedicaoService? medicoes = null)
     {
+        _probeInjetado = probe;
+        _medInjetado = medicoes;
         _nv = nv ?? new NvApiIndisponivel();
         Catalogo = catalogo;
         Hardware = hardware;
@@ -232,6 +240,118 @@ public sealed class ToscoService
                          aviso = Loc.T("Reinicie o Tosco para carregar os novos toggles.") };
         }
         catch (Exception ex) { return new { ok = false, erro = ex.Message }; }
+    }
+
+    // ---------- Diagnóstico do sistema (somente leitura) ----------
+    private ISystemProbe Probe => _probeInjetado ?? new WindowsSystemProbe(_reg, _runner, Hardware.Notebook);
+
+    public AmbienteInfo Ambiente() => new(
+        Hardware.WindowsNome, Hardware.WindowsBuild, Hardware.CpuNome, Hardware.CpuNucleos, Hardware.RamGb, Hardware.Gpus.ToList());
+
+    /// <summary>Lê o estado real do PC e cruza com o catálogo: cada achado traz a ação sugerida e o veredito honesto (ganho/placebo/já aplicado).</summary>
+    public RelatorioDiagnostico DiagnosticoSistema(bool modoSeguro)
+    {
+        var fatos = Probe.Coletar();
+        var refs = new List<TweakRef>();
+        foreach (var id in SistemaDiagnostico.IdsRelacionados)
+        {
+            var t = Buscar(id);
+            if (t is null) continue;
+            string estado;
+            try { estado = _engine.Verify(t).Estado.ToString(); } catch { estado = TweakState.NaoAplicavel.ToString(); }
+            refs.Add(new TweakRef(t.Id, CatalogI18n.Titulo(t), t.Classificacao, t.Risco, t.AnticheatSafe, estado,
+                TweakFilter.MatchesHardware(t, Hardware), !TweakFilter.IsAllowedInAntiCheatMode(t, modoSeguro)));
+        }
+        return SistemaDiagnostico.Analisar(fatos, refs, Ambiente());
+    }
+
+    // ---------- Medição antes/depois ----------
+    private MedicaoService Medicoes => _medInjetado ??= new MedicaoService(new MedicaoStore(), new RealBenchEnv(), tweaksAtivos: ContarAtivos);
+
+    private int? ContarAtivos()
+    {
+        int n = 0;
+        foreach (var t in Catalogo.Where(x => TweakFilter.MatchesHardware(x, Hardware)))
+        {
+            try { if (_engine.Verify(t).Estado == TweakState.Ativo) n++; } catch { /* leitura falhou: ignora */ }
+        }
+        return n;
+    }
+
+    public MedicaoDetalhe MedirLatencia(string? rotulo, bool salvar = true) => Detalhar(Medicoes.Medir(rotulo, null, salvar));
+
+    public List<MedicaoDetalhe> MedicoesListar() => Medicoes.Store.Listar().Select(Detalhar).ToList();
+
+    public bool MedicaoRemover(string id) => Medicoes.Store.Remover(id);
+
+    public Comparacao? MedicoesComparar(string idAntes, string idDepois)
+    {
+        var a = Medicoes.Store.Obter(idAntes);
+        var d = Medicoes.Store.Obter(idDepois);
+        return a is null || d is null ? null : ComparadorMedicoes.Comparar(a, d);
+    }
+
+    public static MedicaoDetalhe Detalhar(Medicao m)
+    {
+        var itens = new List<MetricaLinha>();
+        foreach (var v in m.Metricas)
+        {
+            var meta = Metricas.Meta(v.Id);
+            if (meta is null) continue;
+            itens.Add(new MetricaLinha(v.Id, Loc.Traduzir(meta.NomePt, Loc.Lang), Loc.Traduzir(meta.DescricaoPt, Loc.Lang), meta.Unidade, v.Valor, v.Erro, v.N, meta.MenorMelhor));
+        }
+        return new MedicaoDetalhe(m, itens, ComparadorMedicoes.Notas(m));
+    }
+
+    /// <summary>
+    /// Exporta o diagnóstico atual (e, se informadas, a medição/comparação) para HTML e/ou Markdown no idioma ativo. Sem usuário, máquina ou caminhos.
+    /// formato: html | md | ambos. Sem pasta, usa Documentos\Tosco Relatorios.
+    /// </summary>
+    public ExportacaoResultado ExportarRelatorio(string formato, string? pasta, string? idAntes, string? idDepois, bool modoSeguro, string versao)
+    {
+        try
+        {
+            var antes = string.IsNullOrWhiteSpace(idAntes) ? null : Medicoes.Store.Obter(idAntes);
+            var depois = string.IsNullOrWhiteSpace(idDepois) ? null : Medicoes.Store.Obter(idDepois);
+            var dados = new DadosRelatorio
+            {
+                Diagnostico = DiagnosticoSistema(modoSeguro),
+                Antes = antes, Depois = depois, Versao = versao,
+                Comparacao = antes is not null && depois is not null ? ComparadorMedicoes.Comparar(antes, depois) : null
+            };
+            return GravarRelatorio(dados, formato, pasta);
+        }
+        catch (Exception ex) { return new ExportacaoResultado(false, ex.Message, "", new List<string>()); }
+    }
+
+    /// <summary>Grava os arquivos. A pasta precisa ser um caminho absoluto; é criada se não existir.</summary>
+    public static ExportacaoResultado GravarRelatorio(DadosRelatorio dados, string formato, string? pasta)
+    {
+        try
+        {
+            var dir = string.IsNullOrWhiteSpace(pasta)
+                ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments), "Tosco Relatorios")
+                : pasta.Trim();
+            if (!Path.IsPathRooted(dir)) return new ExportacaoResultado(false, Loc.T("Escolha uma pasta com caminho completo."), "", new List<string>());
+            Directory.CreateDirectory(dir);
+            var arquivos = new List<string>();
+            var stamp = dados.Diagnostico.DataUtc;
+            if (formato is "html" or "ambos")
+            {
+                var p = Path.Combine(dir, RelatorioExporter.NomeArquivo(stamp, "html"));
+                File.WriteAllText(p, RelatorioExporter.Html(dados), new System.Text.UTF8Encoding(false));
+                arquivos.Add(p);
+            }
+            if (formato is "md" or "ambos")
+            {
+                var p = Path.Combine(dir, RelatorioExporter.NomeArquivo(stamp, "md"));
+                File.WriteAllText(p, RelatorioExporter.Markdown(dados), new System.Text.UTF8Encoding(false));
+                arquivos.Add(p);
+            }
+            if (arquivos.Count == 0) return new ExportacaoResultado(false, Loc.T("Formato inválido: use html, md ou ambos."), dir, arquivos);
+            return new ExportacaoResultado(true, "", dir, arquivos);
+        }
+        catch (Exception ex) { return new ExportacaoResultado(false, ex.Message, "", new List<string>()); }
     }
 
     // ---------- Game Booster ----------

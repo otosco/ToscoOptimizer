@@ -26,6 +26,16 @@ public sealed class MainForm : Form
         }
         catch { /* sem ícone embutido: usa o padrão */ }
         Controls.Add(_web);
+        _bridge.EscolherPasta = () =>
+        {
+            string? escolhida = null;
+            Invoke(() =>
+            {
+                using var d = new FolderBrowserDialog { UseDescriptionForTitle = true, Description = Bridge.TextoSeletorPasta(), ShowNewFolderButton = true };
+                if (d.ShowDialog(this) == DialogResult.OK) escolhida = d.SelectedPath;
+            });
+            return escolhida;
+        };
         Load += async (_, _) => await InitAsync();
         // Zero consumo em segundo plano: fechar a janela encerra o processo por completo.
         FormClosed += (_, _) =>

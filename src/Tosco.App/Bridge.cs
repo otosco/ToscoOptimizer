@@ -23,6 +23,30 @@ public sealed class Bridge
     private readonly object _lock = new();
     private ToscoService? _service;
     private bool _modoSeguro = true; // padrão: Modo Seguro Anti-Cheat ligado
+    private int _medindo;
+    private readonly HashSet<string> _gerados = new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>Seletor de pasta fornecido pela janela (precisa rodar na thread de UI).</summary>
+    public Func<string?>? EscolherPasta { get; set; }
+
+    public static string TextoSeletorPasta() => Loc.T("Escolha a pasta onde salvar o relatório");
+
+    private static string VersaoApp => typeof(Bridge).Assembly.GetName().Version?.ToString(3) ?? "";
+
+    /// <summary>Abre/revela somente arquivos que o próprio Tosco acabou de gerar (a SPA não consegue executar caminhos arbitrários).</summary>
+    private object AbrirGerado(string caminho, bool selecionar)
+    {
+        bool permitido;
+        lock (_gerados) permitido = _gerados.Contains(caminho);
+        if (!permitido || !File.Exists(caminho)) return new { ok = false };
+        try
+        {
+            if (selecionar) System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo("explorer.exe", "/select,\"" + caminho + "\"") { UseShellExecute = true });
+            else System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(caminho) { UseShellExecute = true });
+            return new { ok = true };
+        }
+        catch { return new { ok = false }; }
+    }
 
     private ToscoService Service
     {
@@ -64,7 +88,9 @@ public sealed class Bridge
             var args = root.TryGetProperty("args", out var a) ? a : default;
 
             object? data;
-            lock (_lock) data = Dispatch(cmd, args);
+            // Medição, exportação e seletor de pasta não entram na trava global: o teste dura ~10 s e o diálogo espera o usuário.
+            if (cmd is "medirLatencia" or "exportarRelatorio" or "escolherPasta") data = Dispatch(cmd, args);
+            else lock (_lock) data = Dispatch(cmd, args);
             return JsonSerializer.Serialize(new { id, ok = true, data }, JsonOut);
         }
         catch (Exception ex)
@@ -153,6 +179,25 @@ public sealed class Bridge
                 var r = Service.Perfis.Aplicar(perfil);
                 return new { ok = r.Ok, perfil = r.Perfil, aplicados = r.Aplicados, revertidos = r.Revertidos, ignorados = r.Ignorados, requer_reinicio = r.RequerReinicio, detalhes = r.Detalhes, erros = r.Erros };
             }
+            case "diagnosticoSistema": return Service.DiagnosticoSistema(_modoSeguro);
+            case "medirLatencia":
+            {
+                if (Interlocked.Exchange(ref _medindo, 1) == 1) throw new InvalidOperationException(Loc.T("Já existe uma medição em andamento."));
+                try { return Service.MedirLatencia(Str("rotulo")); }
+                finally { Interlocked.Exchange(ref _medindo, 0); }
+            }
+            case "medicoesListar": return Service.MedicoesListar();
+            case "medicaoRemover": return new { ok = Service.MedicaoRemover(Str("id")) };
+            case "medicoesComparar": return new { comparacao = Service.MedicoesComparar(Str("antes"), Str("depois")) };
+            case "escolherPasta": return new { pasta = EscolherPasta?.Invoke() };
+            case "exportarRelatorio":
+            {
+                var r = Service.ExportarRelatorio(Str("formato") is { Length: > 0 } f ? f : "ambos", Str("pasta"), Str("antes"), Str("depois"), _modoSeguro, VersaoApp);
+                lock (_gerados) foreach (var a in r.Arquivos) _gerados.Add(a);
+                return r;
+            }
+            case "abrirArquivo": return AbrirGerado(Str("caminho"), selecionar: false);
+            case "revelarArquivo": return AbrirGerado(Str("caminho"), selecionar: true);
             case "biosGuia": return BiosGuide.Analisar(new WmiBiosSource());
             case "biosAbrirPdf": return AbrirPdfBios();
             case "boosterPlanejar": return Service.BoosterPlanejar();

@@ -36,6 +36,21 @@ public sealed class ProfileService
     public const string CompetitivoMaximo = "competitivo_maximo";
     public const string Equilibrado = "equilibrado";
     public const string PadraoWindows = "padrao_windows";
+    public const string SoGanho = "so_ganho";
+
+    // "Só o que tem ganho": ajustes cujo benefício só aparece com sintoma ou em hardware específico, ou que podem piorar em alguns PCs.
+    // Ficam fora do perfil (continuam disponíveis um a um no catálogo).
+    private static readonly HashSet<string> SoGanhoCondicionais = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "gpu_disable_mpo", "gpu_enable_hags", "gpu_enable_msi_mode", "gpu_interrupt_priority_high", "gpu_tdr_delay_estendido",
+        "kernel_disable_paging_executive", "kernel_hpet_clock_padrao", "kernel_ahci_link_power_active"
+    };
+
+    // Elevam consumo/calor de forma permanente: não entram no perfil quando o PC é notebook.
+    private static readonly HashSet<string> SoGanhoEnergia = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "cpu_min_processor_state_100", "cpu_disable_core_parking", "cpu_epp_performance", "cpu_disable_throttle_states", "cpu_powercfg_disk_idle_never"
+    };
 
     // Variantes mutuamente exclusivas de Win32PrioritySeparation: o perfil Competitivo usa só a "competitiva".
     private static readonly HashSet<string> ExclusoesComuns = new(StringComparer.OrdinalIgnoreCase)
@@ -87,6 +102,16 @@ public sealed class ProfileService
                         && !ExclusoesComuns.Contains(t.Id) && !ExclusoesEquilibrado.Contains(t.Id))
             .Select(t => t.Id).ToList();
 
+        // Só ganho: ganho_comprovado + marginal, risco seguro/moderado, anti-cheat safe. Nunca placebo nem risco_seguranca.
+        var soGanho = compat
+            .Where(t => t.Classificacao is ClassificacaoGanho.GanhoComprovado or ClassificacaoGanho.Marginal
+                        && t.AnticheatSafe == true && !AntiCheatGuard.TouchesSensitive(t)
+                        && t.Risco is Risco.Seguro or Risco.Moderado
+                        && !ExclusoesComuns.Contains(t.Id) && !ExclusoesEquilibrado.Contains(t.Id)
+                        && !SoGanhoCondicionais.Contains(t.Id)
+                        && !(_svc.Hardware.Notebook && SoGanhoEnergia.Contains(t.Id)))
+            .Select(t => t.Id).ToList();
+
         return new List<PerfilDefinicao>
         {
             new()
@@ -100,6 +125,12 @@ public sealed class ProfileService
                 Chave = Equilibrado, Nome = Loc.T("Equilibrado (Anti-Cheat Safe)"),
                 Descricao = Loc.T("Somente tweaks de risco 'seguro' e compatíveis com anti-cheat; sem mudanças visuais, de agendador de CPU ou de inicialização. Boa escolha para o dia a dia e jogos com Vanguard/FACEIT."),
                 ModoSeguroAntiCheat = true, Aplicar = equilibrado
+            },
+            new()
+            {
+                Chave = SoGanho, Nome = Loc.T("Só o que tem ganho"),
+                Descricao = Loc.T("Aplica apenas ajustes classificados como ganho comprovado ou marginal, de risco seguro/moderado e compatíveis com anti-cheat. Sem placebo, sem redução de segurança e sem ajustes que só valem com sintoma. Passa pela mesma pré-checagem e é reversível (backup automático). Ganhos reais costumam ser pequenos; meça antes e depois."),
+                ModoSeguroAntiCheat = true, Aplicar = soGanho
             },
             new()
             {
@@ -129,7 +160,7 @@ public sealed class ProfileService
             return p;
         }
         return ProntoPorChave(arquivoOuChave)
-               ?? throw new FileNotFoundException(Loc.T("Arquivo ou perfil pronto não encontrado: {0}. Perfis prontos: {1}, {2}, {3}.", arquivoOuChave, CompetitivoMaximo, Equilibrado, PadraoWindows));
+               ?? throw new FileNotFoundException(Loc.T("Arquivo ou perfil pronto não encontrado: {0}. Perfis prontos: {1}, {2}, {3}, {4}.", arquivoOuChave, CompetitivoMaximo, Equilibrado, SoGanho, PadraoWindows));
     }
 
     public static string Serializar(PerfilDefinicao p) => JsonSerializer.Serialize(p, Json);

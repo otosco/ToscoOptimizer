@@ -31,11 +31,19 @@ Most "optimizers" sell quantity: hundreds of tweaks, without telling you which o
 - **Game Booster**: when it detects the game, it raises priority, sets affinity, clears the Standby List and reverts everything when the game closes. It never touches anti-cheat processes. Optional: it holds the Windows timer at 0.5 ms only while the game is open (no scheduled task and nothing installed; the real gain varies by Windows version and CPU, and on recent Windows 11 it is usually small).
 - **Restart reminder**: on the Dashboard and before starting the Game Booster, Tosco warns when the PC has been on for more than 7 days. Restarting is one of the real causes of perceived improvement after "optimizing".
 - **Cache cleanup**: temp files, NVIDIA, AMD and Intel shader caches (checked by default) and, optional and unchecked, the Windows font cache (Tosco stops the FontCache service, cleans and restarts it; if it will not stop, the item is skipped). Deleting shaders can cause a one-time stutter on the first launch of games.
-- **Profiles**: Maximum Competitive, Balanced (Anti-Cheat Safe) and Windows Default (revert everything); performance profiles do not apply placebos.
+- **Profiles**: Maximum Competitive, Balanced (Anti-Cheat Safe), **Only what has gain** (only proven-gain and safe marginal tweaks, no placebo, no security risk, anti-cheat safe) and Windows Default (revert everything); performance profiles do not apply placebos.
 - **NVIDIA driver (global profile)**: 5 settings read and written through the API of your installed driver (`nvapi64.dll`, the same global profile as the NVIDIA Control Panel): power at maximum performance, VSync off, pre-rendered frames = 1, highest refresh rate and unlimited shader cache. Nothing is downloaded or bundled; the original value (or "no override") goes into the backup before writing and revert restores exactly that. The gain is consistency and latency, not average FPS. Without an NVIDIA GPU or `nvapi64.dll`, the section is disabled with the reason. Details and IDs in [docs/NVIDIA_DRS.md](docs/NVIDIA_DRS.md).
 - **Command line** for automation (`--apply`, `--revert-all`, `--list-profiles`).
 - **Multilingual**: Portuguese (Brazil), English and Spanish, switched instantly.
 - **Nothing is applied without your click.** Closing the window ends the process completely; there is no resident service.
+
+## Diagnostic and Before/After Measurement
+
+- **System diagnostic** (read-only): power plan, Game Mode, Game DVR, MPO, HAGS, mouse acceleration, timer resolution, VBS/HVCI, uptime, RAM, top consumers (names only), startup programs, services, video driver age, disk space and temperature/clock when available without a driver. Each finding has a status (ok, attention, problem), an explanation and a suggested action tied to a catalog tweak, saying whether it is proven gain, marginal or placebo. Placebo is never recommended as a gain; when a tweak is already applied or will not help on your hardware, the diagnostic says so.
+- **Quick latency test** (about 10 s, read-only): scheduler jitter (Sleep 1 ms: mean, p95, p99, max), effective timer resolution, system-call latency, CPU time variation and a memory copy to detect throttling. Each run is saved locally (date and before/after label, no personal data) and two runs can be compared with delta, percentage and margin of error; variation within noise is shown as "within the margin of error". Guided flow: measure before, apply, measure after, see the report (repeat 3 times for more confidence).
+- **This does NOT measure FPS or frametime.** For FPS use CapFrameX or PresentMon.
+- **Export report**: self-contained HTML and/or Markdown (in 3 languages), without user name, machine name, serial or personal paths.
+- Command line: `Tosco.exe --diagnose` and `Tosco.exe --measure [--label before|after] [--no-save]`.
 
 ## Screenshots
 
@@ -49,12 +57,12 @@ Some screenshots are in Portuguese (the default language); see also the [Portugu
 
 ## Installation
 
-1. Open the [**Releases**](https://github.com/otosco/ToscoOptimizer/releases/latest) tab and download `Tosco.exe` (version v1.0.0).
+1. Open the [**Releases**](https://github.com/otosco/ToscoOptimizer/releases/latest) tab and download `Tosco.exe` (version v1.3.0).
 2. Check the hash (optional, recommended):
    ```
    certutil -hashfile Tosco.exe SHA256
    ```
-   SHA256 of v1.0.0: `df3f55a97438b6a39af81d81b9c1538f67ac6cd2e45b1c761e59d6efa17333b9`
+   SHA256 of v1.3.0: `d9589f256d44ae7ec747ac2260675793973fb0e9fde2aa508198c79031b3976a`
 3. Right-click `Tosco.exe` and choose **Run as administrator**. The manifest already requests administrator privileges.
 4. Windows may show a **SmartScreen** warning ("Windows protected your PC"): the executable is **not code-signed** (a signing certificate costs money) and it is a new file without reputation. If you trust the source and checked the hash, use "More info" and "Run anyway". If you would rather not, build it yourself (below).
 
