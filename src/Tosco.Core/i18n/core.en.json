@@ -511,5 +511,20 @@
  "melhorou": "improved",
  "piorou": "got worse",
  "dentro da margem de erro": "within the margin of error",
- "informativo": "informational"
+ "informativo": "informational",
+ "Não foi possível listar os aplicativos: {0}": "Could not list the apps: {0}",
+ "Nome de pacote inválido.": "Invalid package name.",
+ "Local de instalação inválido.": "Invalid install location.",
+ "Os arquivos do aplicativo não estão mais no PC. Reinstale pela Microsoft Store.": "The app files are no longer on this PC. Reinstall it from the Microsoft Store.",
+ "falha desconhecida": "unknown failure",
+ "{0}: não está instalado.": "{0}: not installed.",
+ "{0}: fora do catálogo do Tosco; não é removido.": "{0}: not in the Tosco catalog; it is not removed.",
+ "{0}: protegido pelo sistema; não é removido.": "{0}: protected by the system; it is not removed.",
+ "Este aplicativo não está no registro de remoções do Tosco.": "This app is not in the Tosco removal log.",
+ "Meu perfil Tosco": "My Tosco profile",
+ "Perfil exportado do Tosco. Importe em outro PC para marcar os mesmos ajustes.": "Profile exported from Tosco. Import it on another PC to select the same tweaks.",
+ "vazio ou grande demais": "empty or too large",
+ "Exportar perfil do Tosco": "Export Tosco profile",
+ "Importar perfil do Tosco": "Import Tosco profile",
+ "Remoção de aplicativos indisponível nesta sessão.": "App removal is unavailable in this session."
 }

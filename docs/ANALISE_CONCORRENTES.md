@@ -13,8 +13,9 @@ Resumo de quatro análises estáticas (somente leitura, nada executado) feitas e
 | Pacote EXM 9.1 e 10.1 (script .cmd) | Cerca de 8.300 e 8.950 linhas | Cerca de 1.100 operações somando as duas versões (estimativa): ≈780 chaves de Registro, 42 comandos netsh, 36 tarefas agendadas, 25 powercfg, 24 serviços, 13 fsutil, 10 bcdedit e 56 remoções de app; agrupam-se em ≈230 ajustes lógicos (estimativa) | 25 candidatos executáveis pelo nosso engine, dos quais 19 adotados e 6 deixados de fora (validação pendente, risco ou duplicata de um ajuste que já existia); 41 itens foram rejeitados. |
 | Pacote NINFRAGG FKS | 19 arquivos relevantes (scripts, .reg, plano de energia, perfil de driver, instaladores) | 4 ajustes novos para nós; o plano de energia tem um único valor (desligar disco), igual a um ajuste que já existia; o perfil global de driver NVIDIA tem 36 configurações | Os 4 foram adotados (o de HPET foi fundido com o candidato equivalente do pacote anterior); o perfil de driver exige NvAPI e não cabe no catálogo declarativo. |
 | Adamx | Utilitário .NET | Não apurado | Não foi possível extrair o conteúdo do pacote na nossa análise; sem dados para comparar. |
+| Win11Debloat (projeto aberto, MIT) | Script PowerShell com menu, linha de comando e exportação/importação de configuração | Maioria é remoção de apps, privacidade, IA e interface; poucos itens relevantes a desempenho | Fatos de sua descrição pública: remoção de apps pré-instalados, desligar telemetria, sugestões e anúncios, recursos de IA (Copilot, Recall, Edge, Paint, Bloco de Notas), menu de contexto clássico, aceleração do mouse, e outros. Serviu de inspiração para as abas Apps, Privacidade & IA e Interface do Tosco (v1.4.0); nenhum código ou texto foi copiado e nenhum script foi executado. |
 
-O nosso catálogo tem 119 ajustes, todos com texto de ganho real, reversão pelo valor original capturado e classificação de ganho. O número é menor do que o anunciado por outras ferramentas de propósito: não contamos placebos duplicados, remoções de app nem itens de BIOS como "ajustes".
+O nosso catálogo tem 154 ajustes, todos com texto de ganho real, reversão pelo valor original capturado e classificação de ganho. O número é menor do que o anunciado por outras ferramentas de propósito: não contamos placebos duplicados, remoções de app nem itens de BIOS como "ajustes".
 
 ## 2. O que foi adotado
 
@@ -93,4 +94,4 @@ Já implementadas nesta versão: pré-checagem antes de aplicar (anti-cheat, not
 
 ## Driver NVIDIA (DRS)
 
-5 ajustes marginais do perfil global do driver NVIDIA entraram depois (114 para 119), aplicados pela API do próprio driver, com backup e reversão. Ver [NVIDIA_DRS.md](NVIDIA_DRS.md).
+5 ajustes marginais do perfil global do driver NVIDIA entraram depois (114 para 119; o catálogo chegou a 154 na v1.4.0 com os ajustes de privacidade e interface), aplicados pela API do próprio driver, com backup e reversão. Ver [NVIDIA_DRS.md](NVIDIA_DRS.md).

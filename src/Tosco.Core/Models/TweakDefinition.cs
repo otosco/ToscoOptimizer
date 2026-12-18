@@ -55,6 +55,8 @@ public sealed class TweakDefinition
     [JsonPropertyName("hardware")] public List<string> Hardware { get; set; } = new();
     [JsonPropertyName("build_minimo")] public int? BuildMinimo { get; set; }
     [JsonPropertyName("requer_reinicio")] public bool RequerReinicio { get; set; }
+    /// <summary>true: a mudança só aparece após reiniciar o Explorer ou sair e entrar na conta (logoff); não exige reinício do PC.</summary>
+    [JsonPropertyName("requer_logoff")] public bool RequerLogoff { get; set; }
     [JsonPropertyName("impacto_badge")] public string ImpactoBadge { get; set; } = "";
     [JsonPropertyName("metricas")] public TweakMetricas Metricas { get; set; } = new();
     [JsonPropertyName("o_que_faz")] public string OQueFaz { get; set; } = "";

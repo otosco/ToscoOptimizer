@@ -48,14 +48,54 @@ public sealed class Bridge
         catch { return new { ok = false }; }
     }
 
+    /// <summary>Diálogos do host (precisam rodar na thread de UI): salvar JSON, abrir JSON e abrir a página da Microsoft Store.</summary>
+    public Func<string, string, string?>? SalvarArquivo { get; set; }
+    public Func<string, string?>? AbrirArquivoJson { get; set; }
+    public Action<string>? AbrirUrlLoja { get; set; }
+
+    private readonly object _initLock = new();
     private ToscoService Service
     {
         get
         {
             if (_service != null) return _service;
-            _service = ServiceFactory.Create();
-            return _service;
+            lock (_initLock) return _service ??= ServiceFactory.Create();
         }
+    }
+
+    private Tosco.Core.Apps.AppsService AppsSvc => Service.Apps ?? throw new InvalidOperationException(Loc.T("Remoção de aplicativos indisponível nesta sessão."));
+
+    private static readonly System.Text.RegularExpressions.Regex FamiliaValida = new(@"^[A-Za-z0-9._\-]{3,128}$", System.Text.RegularExpressions.RegexOptions.Compiled);
+
+    private object PerfilExportar(List<string> ids, string nome)
+    {
+        string json;
+        lock (_lock) json = Service.Perfis.Exportar(ids, nome, VersaoApp);
+        var sugerido = "tosco-perfil.json";
+        var caminho = SalvarArquivo?.Invoke(sugerido, Loc.T("Exportar perfil do Tosco"));
+        if (string.IsNullOrEmpty(caminho)) return new { ok = false, cancelado = true, caminho = "", total = 0 };
+        File.WriteAllText(caminho, json);
+        lock (_gerados) _gerados.Add(caminho);
+        return new { ok = true, cancelado = false, caminho, total = ids.Count };
+    }
+
+    private object PerfilImportar()
+    {
+        var caminho = AbrirArquivoJson?.Invoke(Loc.T("Importar perfil do Tosco"));
+        if (string.IsNullOrEmpty(caminho)) return new { ok = false, cancelado = true };
+        var info = new FileInfo(caminho);
+        if (!info.Exists || info.Length > 1_000_000) throw new InvalidDataException(Loc.T("Perfil JSON inválido: {0}", Loc.T("vazio ou grande demais")));
+        Core.Profiles.PerfilImportado r;
+        lock (_lock) r = Service.Perfis.Importar(File.ReadAllText(caminho));
+        return new { ok = true, cancelado = false, nome = r.Nome, descricao = r.Descricao, validos = r.Validos, desconhecidos = r.Desconhecidos, incompativeis = r.Incompativeis };
+    }
+
+    private object AppsLoja(string pacote)
+    {
+        var familia = AppsSvc.FamiliaRemovida(pacote);
+        if (familia is null || !FamiliaValida.IsMatch(familia) || AbrirUrlLoja is null) return new { ok = false };
+        try { AbrirUrlLoja("ms-windows-store://pdp/?PFN=" + familia); return new { ok = true }; }
+        catch { return new { ok = false }; }
     }
 
     public static string ReadEmbedded(string name)
@@ -89,7 +129,8 @@ public sealed class Bridge
 
             object? data;
             // Medição, exportação e seletor de pasta não entram na trava global: o teste dura ~10 s e o diálogo espera o usuário.
-            if (cmd is "medirLatencia" or "exportarRelatorio" or "escolherPasta") data = Dispatch(cmd, args);
+            if (cmd is "medirLatencia" or "exportarRelatorio" or "escolherPasta" or "perfilExportar" or "perfilImportar"
+                or "appsListar" or "appsPrevisualizar" or "appsRemover" or "appsReinstalar" or "appsLoja" or "appsEsquecer") data = Dispatch(cmd, args);
             else lock (_lock) data = Dispatch(cmd, args);
             return JsonSerializer.Serialize(new { id, ok = true, data }, JsonOut);
         }
@@ -179,6 +220,19 @@ public sealed class Bridge
                 var r = Service.Perfis.Aplicar(perfil);
                 return new { ok = r.Ok, perfil = r.Perfil, aplicados = r.Aplicados, revertidos = r.Revertidos, ignorados = r.Ignorados, requer_reinicio = r.RequerReinicio, detalhes = r.Detalhes, erros = r.Erros };
             }
+            case "previsualizar": return Service.Previsualizar(StrList("ids") ?? new(), Str("modo"), _modoSeguro);
+            case "perfilExportar": return PerfilExportar(StrList("ids") ?? new(), Str("nome"));
+            case "perfilImportar": return PerfilImportar();
+            case "appsListar": return AppsSvc.Detectar();
+            case "appsPrevisualizar": return AppsSvc.Previsualizar(StrList("pacotes") ?? new());
+            case "appsRemover": return AppsSvc.Remover(StrList("pacotes") ?? new());
+            case "appsReinstalar":
+            {
+                var op = AppsSvc.Reinstalar(Str("pacote"));
+                return new { ok = op.Ok, erro = op.Erro };
+            }
+            case "appsLoja": return AppsLoja(Str("pacote"));
+            case "appsEsquecer": AppsSvc.EsquecerRemocao(Str("pacote")); return new { ok = true };
             case "diagnosticoSistema": return Service.DiagnosticoSistema(_modoSeguro);
             case "medirLatencia":
             {

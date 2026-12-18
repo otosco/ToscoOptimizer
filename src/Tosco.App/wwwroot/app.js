@@ -171,12 +171,16 @@
   // ============================================================ estado
   const VIEWS = {
     dashboard: { tk: "view.dashboard.title", dk: "view.dashboard.desc" },
+    catalogo: { tk: "view.catalogo.title", dk: "view.catalogo.desc", cat: "*" },
     cpu: { tk: "view.cpu.title", dk: "view.cpu.desc", cat: "cpu" },
     gpu: { tk: "view.gpu.title", dk: "view.gpu.desc", cat: "gpu" },
     network: { tk: "view.network.title", dk: "view.network.desc", cat: "network" },
     input: { tk: "view.input.title", dk: "view.input.desc", cat: "input" },
     debloat: { tk: "view.debloat.title", dk: "view.debloat.desc", cat: "debloat" },
     kernel: { tk: "view.kernel.title", dk: "view.kernel.desc", cat: "kernel" },
+    privacidade: { tk: "view.privacidade.title", dk: "view.privacidade.desc", cat: "privacidade" },
+    interface: { tk: "view.interface.title", dk: "view.interface.desc", cat: "interface" },
+    apps: { tk: "view.apps.title", dk: "view.apps.desc" },
     booster: { tk: "view.booster.title", dk: "view.booster.desc" },
     analise: { tk: "view.analise.title", dk: "view.analise.desc" },
     medicao: { tk: "view.medicao.title", dk: "view.medicao.desc" },
@@ -186,6 +190,10 @@
   };
   const vTitle = (k) => t(VIEWS[k].tk);
   const vDesc = (k) => t(VIEWS[k].dk);
+  const CAT_VIEWS = Object.keys(VIEWS).filter((k) => VIEWS[k].cat && VIEWS[k].cat !== "*");
+  const viewDeCategoria = (c) => CAT_VIEWS.find((k) => VIEWS[k].cat === c);
+  const catRotulo = (c) => { const v = viewDeCategoria(c); return v ? vTitle(v) : c; };
+  const isTweakView = (v) => !!(VIEWS[v] && VIEWS[v].cat);
   const RISCO = { seguro: "risk.seguro", moderado: "risk.moderado", avancado: "risk.avancado" };
   // Classificação honesta do efeito em desempenho (campo "classificacao" do catálogo).
   const CLASSE = {
@@ -194,6 +202,12 @@
     placebo: "class.placebo",
     risco_seguranca: "class.risco_seguranca"
   };
+  const CLASSE_DICA = {
+    ganho_comprovado: "class.tip.ganho_comprovado",
+    marginal: "class.tip.marginal",
+    placebo: "class.tip.placebo",
+    risco_seguranca: "class.tip.risco_seguranca"
+  };
   const ESTADO = { Ativo: "state.Ativo", Inativo: "state.Inativo", Parcial: "state.Parcial", NaoAplicavel: "state.NaoAplicavel" };
 
   const S = {
@@ -201,9 +215,35 @@
     view: "dashboard",
     riskFilter: "todos",
     classFilter: "todas",
-    onlyActive: false,
+    catFilter: "todas",
+    stateFilter: "todos", // todos | ativos | inativos
+    acOnly: false,
+    query: "",
+    sel: new Set(),    // ids de ajustes selecionados (persistem entre seções)
+    appSel: new Set(), // pacotes de apps selecionados
+    apps: null,
+    detailId: null,
+    busy: false,
     timer: null      // polling do booster
   };
+
+  // ---------- ícones SVG inline (sem imagens externas: a CSP só permite 'self') ----------
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const ICONS = {
+    close: "M6 6l12 12M18 6 6 18",
+    lock: "M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3",
+    box: "M21 8 12 3 3 8v8l9 5 9-5zM3 8l9 5 9-5M12 13v8",
+    search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.5-3.5",
+    undo: "M3 7v6h6M3 13a9 9 0 1 0 3-7"
+  };
+  function ico(nome) {
+    const s = document.createElementNS(SVG_NS, "svg");
+    s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("class", "ico"); s.setAttribute("aria-hidden", "true");
+    const p = document.createElementNS(SVG_NS, "path");
+    p.setAttribute("d", ICONS[nome]);
+    s.appendChild(p);
+    return s;
+  }
 
   const tweaks = () => (S.state ? S.state.tweaks : []);
   const findItem = (id) => tweaks().find((i) => i.tweak.id === id);
@@ -235,6 +275,7 @@
   function renderCounts() {
     const cont = {};
     tweaks().forEach((i) => { cont[i.tweak.categoria] = (cont[i.tweak.categoria] || 0) + 1; });
+    cont["*"] = tweaks().length;
     $$(".count[data-count]").forEach((c) => { c.textContent = cont[c.dataset.count] ? String(cont[c.dataset.count]) : ""; });
   }
 
@@ -255,43 +296,68 @@
   }
   function impactoClasse() { return "badge b-imp"; }
 
+  /** Selos do ajuste: risco, classificação honesta, anti-cheat, categoria, reinício/logoff. Compartilhado entre o cartão e o painel. */
+  function buildBadges(tw, completo) {
+    const ac = tw.anticheat_safe === true ? h("span", { class: "badge b-ac-ok", text: t("badge.acSafe"), "data-tip": t("badge.acSafeTip"), tabindex: "0" })
+      : tw.anticheat_safe === false ? h("span", { class: "badge b-ac-bad", text: t("badge.acConflict"), "data-tip": t("badge.acConflictTip"), tabindex: "0" })
+      : h("span", { class: "badge b-ac-na", text: t("badge.acNotRated") });
+    const cls = tw.classificacao
+      ? h("span", { class: "badge b-cls b-cls-" + tw.classificacao, text: CLASSE[tw.classificacao] ? t(CLASSE[tw.classificacao]) : tw.classificacao,
+        "data-tip": CLASSE_DICA[tw.classificacao] ? t(CLASSE_DICA[tw.classificacao]) : tw.justificativa_classificacao || "", tabindex: "0" })
+      : null;
+    return h("div", { class: "badges" },
+      cls,
+      h("span", { class: "badge b-" + tw.risco, text: RISCO[tw.risco] ? t(RISCO[tw.risco]) : tw.risco, "data-tip": t("risk.tip"), tabindex: "0" }),
+      ac,
+      completo ? h("span", { class: "badge b-cat", text: catRotulo(tw.categoria) }) : null,
+      tw.requer_reinicio ? h("span", { class: "badge b-restart", text: t("badge.restart"), "data-tip": t("badge.restartTip"), tabindex: "0" }) : null,
+      tw.requer_logoff ? h("span", { class: "badge b-restart", text: t("badge.logoff"), "data-tip": t("badge.logoffTip"), tabindex: "0" }) : null,
+      tw.personalizado ? h("span", { class: "badge b-custom", text: t("badge.custom") }) : null);
+  }
+
+  /** Cartão compacto: título, selos, resumo de uma linha, estado e botão de detalhes. O texto completo fica no painel lateral. */
   function buildCard(item) {
     const tw = item.tweak;
     const ativo = item.estado === "Ativo";
     const parcial = item.estado === "Parcial";
     const na = item.estado === "NaoAplicavel";
 
+    // --- seleção em lote ---
+    const sel = h("input", { type: "checkbox", class: "sel", "aria-label": t("card.select", { titulo: tw.titulo }) });
+    sel.checked = S.sel.has(tw.id);
+
     // --- toggle animado ---
-    const input = h("input", { type: "checkbox", "aria-label": t("card.enable", { titulo: tw.titulo }) });
+    const input = h("input", { type: "checkbox", class: "tg", "aria-label": t("card.enable", { titulo: tw.titulo }) });
     input.checked = ativo;
     input.disabled = na;
     const slider = h("span", { class: "slider" + (parcial ? " partial" : "") });
     const sw = h("label", { class: "switch", title: na ? t("card.notApplicable") : parcial ? t("card.partialHint") : "" }, input, slider);
     input.addEventListener("change", () => toggleTweak(item, input, slider));
 
-    // --- badges ---
-    const ac = tw.anticheat_safe === true ? h("span", { class: "badge b-ac-ok", text: t("badge.acSafe") })
-      : tw.anticheat_safe === false ? h("span", { class: "badge b-ac-bad", text: t("badge.acConflict") })
-      : h("span", { class: "badge b-ac-na", text: t("badge.acNotRated") });
-    const cls = tw.classificacao
-      ? h("span", { class: "badge b-cls b-cls-" + tw.classificacao, text: CLASSE[tw.classificacao] ? t(CLASSE[tw.classificacao]) : tw.classificacao, title: tw.justificativa_classificacao || "" })
-      : null;
-    const badges = h("div", { class: "badges" },
-      h("span", { class: "badge b-" + tw.risco, text: RISCO[tw.risco] ? t(RISCO[tw.risco]) : tw.risco }),
-      cls,
-      ac,
-      tw.impacto_badge ? h("span", { class: impactoClasse(), text: tw.impacto_badge }) : null,
-      tw.requer_reinicio ? h("span", { class: "badge b-restart", text: t("badge.restart") }) : null,
-      tw.personalizado ? h("span", { class: "badge b-custom", text: t("badge.custom") }) : null);
-
     const estadoTxt = ESTADO[item.estado] ? t(ESTADO[item.estado]) : item.estado;
+    const card = h("div", { class: "card" + (ativo ? " on" : "") + (sel.checked ? " selected" : ""), dataset: { id: tw.id } },
+      h("div", { class: "card-head" }, sel,
+        h("h3", null, h("button", { type: "button", onclick: () => openDetail(tw.id), "aria-label": t("card.openDetails", { titulo: tw.titulo }) }, tw.titulo)),
+        sw),
+      buildBadges(tw, false),
+      tw.impacto_badge ? h("div", { class: "card-sum", text: tw.impacto_badge }) : null,
+      h("div", { class: "card-foot" },
+        h("span", { class: "state " + item.estado.toLowerCase(), text: estadoTxt }),
+        h("span", { class: "grow" }),
+        h("button", { class: "btn small ghost", type: "button", onclick: () => openDetail(tw.id) }, t("card.details"))));
+    sel.addEventListener("change", () => { toggleSel(tw.id, sel.checked); card.classList.toggle("selected", sel.checked); });
+    return card;
+  }
 
+  // ============================================================ painel lateral de detalhes
+  function buildDetail(item) {
+    const tw = item.tweak;
+    const ativo = item.estado === "Ativo";
     const tx = (c, rot, texto) => (texto ? h("div", { class: "row-t " + c }, h("b", { text: rot }), texto) : null);
     const m = tw.metricas || {};
     const metricas = [[t("metric.fpsAvg"), m.fps_medio], [t("metric.fps1Low"), m.fps_1_low], [t("metric.inputLag"), m.input_lag], [t("metric.ping"), m.rede_ping], [t("metric.ramCpu"), m.ram_cpu]]
       .filter(([, v]) => v).map(([k, v]) => h("div", { class: "metric" }, h("b", { text: k }), v));
 
-    // --- detalhe técnico ---
     const condEls = (item.condicoes || []).map((c) =>
       h("div", { class: "cond" }, h("span", { class: "mk " + (c.confere ? "ok" : "no"), text: c.confere ? "✓" : "✗" }),
         h("div", null, c.descricao, h("div", { class: "val mono", text: t("tech.currentTarget", { atual: c.atual, alvo: c.esperado }) }))));
@@ -307,19 +373,65 @@
         h("div", null, h("h4", { text: t("tech.onRevert") }), reversao),
         h("div", { class: "muted mono", text: t("tech.idLine", { id: tw.id, categoria: tw.categoria }) + (tw.build_minimo ? t("tech.minBuild", { build: tw.build_minimo }) : "") })));
 
-    const card = h("div", { class: "card" + (ativo ? " on" : ""), dataset: { id: tw.id } },
-      h("div", { class: "card-head" }, h("h3", { text: tw.titulo }), sw),
-      badges,
-      h("div", { class: "state " + item.estado.toLowerCase(), text: estadoTxt }),
+    const notas = [];
+    if (tw.requer_reinicio) notas.push(t("detail.noteRestart"));
+    if (tw.requer_logoff) notas.push(t("detail.noteLogoff"));
+    if (tw.anticheat_safe === false) notas.push(t("detail.noteAnticheat"));
+    (item.avisos || []).forEach((a) => notas.push(a));
+
+    const sel = h("input", { type: "checkbox", id: "detail-sel" });
+    sel.checked = S.sel.has(tw.id);
+    sel.addEventListener("change", () => { toggleSel(tw.id, sel.checked); const c = $(`.card[data-id="${CSS.escape(tw.id)}"]`); if (c) { c.classList.toggle("selected", sel.checked); const cb = $("input.sel", c); if (cb) cb.checked = sel.checked; } });
+
+    return h("div", null,
+      h("div", { class: "detail-top" },
+        h("span", { class: "state " + item.estado.toLowerCase(), text: ESTADO[item.estado] ? t(ESTADO[item.estado]) : item.estado }),
+        h("span", { class: "grow" }),
+        h("button", { class: "iconbtn detail-close", type: "button", "aria-label": t("common.close"), onclick: closeDetail }, ico("close"))),
+      h("h2", { text: tw.titulo }),
+      buildBadges(tw, true),
+      tw.impacto_badge ? h("div", { class: "badges", style: "margin-top:8px" }, h("span", { class: impactoClasse(), text: tw.impacto_badge })) : null,
       h("div", { class: "tx" },
         tx("faz", t("card.whatItDoes"), tw.o_que_faz),
         tx("nao", t("card.whatItDoesNot"), tw.o_que_nao_faz),
         tx("ganho", t("card.potentialGain"), tw.ganho_real),
         tx("classe", t("card.classification"), tw.justificativa_classificacao),
-        tx("quando", t("card.whenToUse"), tw.quando_usar)),
-      metricas.length ? h("div", { class: "metrics" }, metricas) : null,
-      tech);
-    return card;
+        tx("quando", t("card.whenToUse"), tw.quando_usar),
+        tx("reverte", t("detail.howRevert"), t("detail.howRevertText"))),
+      notas.length ? h("div", { class: "note" }, notas.map((n) => h("div", { text: "• " + n }))) : null,
+      metricas.length ? h("div", { class: "metrics", style: "margin:12px 0" }, metricas) : null,
+      tech,
+      h("div", { class: "detail-actions" },
+        ativo
+          ? h("button", { class: "btn danger", type: "button", onclick: () => executarLote([tw.id], "reverter") }, t("summary.revert"))
+          : h("button", { class: "btn primary", type: "button", onclick: () => executarLote([tw.id], "aplicar") }, t("summary.apply")),
+        h("button", { class: "btn", type: "button", onclick: () => previsualizar([tw.id], ativo ? "reverter" : "aplicar") }, t("summary.preview")),
+        h("label", { class: "chip", for: "detail-sel" }, sel, " ", t("detail.select"))));
+  }
+
+  let ultimoFoco = null;
+  function openDetail(id) {
+    const item = findItem(id);
+    if (!item) return;
+    if (!S.detailId) ultimoFoco = document.activeElement;
+    S.detailId = id;
+    const d = clear($("#detail"));
+    d.appendChild(buildDetail(item));
+    d.classList.add("open");
+    d.setAttribute("aria-hidden", "false");
+    document.body.classList.add("detail-open");
+    const b = $(".detail-close", d);
+    if (b) b.focus();
+  }
+  function closeDetail() {
+    if (!S.detailId) return;
+    S.detailId = null;
+    const d = $("#detail");
+    d.classList.remove("open");
+    d.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("detail-open");
+    if (ultimoFoco && document.contains(ultimoFoco)) ultimoFoco.focus();
+    ultimoFoco = null;
   }
 
   async function toggleTweak(item, input, slider) {
@@ -360,10 +472,194 @@
       const novo = findItem(tw.id);
       const antigo = $(`.card[data-id="${CSS.escape(tw.id)}"]`);
       if (novo && antigo) antigo.replaceWith(buildCard(novo));
+      if (S.detailId === tw.id && novo) { S.detailId = null; document.body.classList.remove("detail-open"); openDetail(tw.id); }
     }
   }
 
+  // ============================================================ seleção, resumo e lote
+  function toggleSel(id, on) {
+    if (on) S.sel.add(id); else S.sel.delete(id);
+    renderSummary();
+  }
+
+  function renderSummary() {
+    const bar = $("#summary");
+    const apps = S.view === "apps";
+    const n = apps ? S.appSel.size : S.sel.size;
+    const show = (apps || isTweakView(S.view)) && n > 0;
+    bar.hidden = !show;
+    if (!show) return;
+    $("#summary-count").textContent = String(n);
+    $("#summary-label").textContent = t(apps ? "summary.labelApps" : "summary.labelTweaks");
+    $("#sum-apply").textContent = t(apps ? "apps.removeBtn" : "summary.apply");
+    $("#sum-revert").hidden = apps;
+    $("#sum-export").hidden = apps;
+    ["sum-preview", "sum-apply", "sum-revert", "sum-export", "sum-clear"].forEach((id) => { $("#" + id).disabled = S.busy; });
+  }
+
+  function limparSelecao() {
+    if (S.view === "apps") S.appSel.clear(); else S.sel.clear();
+    renderView();
+  }
+
+  // ---------- janela de pré-visualização / detalhes ----------
+  let sheetFoco = null;
+  function openSheet(titulo, corpo, botoes) {
+    sheetFoco = document.activeElement;
+    $("#sheet-title").textContent = titulo;
+    const b = clear($("#sheet-body"));
+    b.appendChild(corpo);
+    const f = clear($("#sheet-foot"));
+    (botoes || []).forEach((x) => f.appendChild(x));
+    f.appendChild(h("button", { class: "btn", type: "button", onclick: closeSheet }, t("common.close")));
+    $("#sheet").hidden = false;
+    $("#sheet-close").focus();
+  }
+  function closeSheet() {
+    if ($("#sheet").hidden) return;
+    $("#sheet").hidden = true;
+    if (sheetFoco && document.contains(sheetFoco)) sheetFoco.focus();
+  }
+
+  function pvCard(x) {
+    const cls = x.bloqueado ? " blocked" : x.muda ? "" : " same";
+    const rot = x.bloqueado ? x.motivo : x.muda ? t("preview.willChange") : t("preview.noChange");
+    return h("div", { class: "pv" + cls },
+      h("h4", null, x.titulo, h("span", { class: "badge " + (x.bloqueado ? "b-ac-bad" : x.muda ? "b-seguro" : "b-info"), text: rot })),
+      (x.itens || []).map((i) => h("div", { class: "chg" },
+        h("span", { text: i.descricao }),
+        h("span", { class: "mono", text: i.erro ? t("preview.readError", { msg: i.erro }) : t("preview.fromTo", { atual: i.atual, alvo: i.alvo }) }))));
+  }
+
+  /** Dry-run: lista exatamente o que mudaria, sem escrever nada no Windows. */
+  async function previsualizar(ids, modo) {
+    ids = Array.from(new Set(ids)).filter(Boolean);
+    if (!ids.length) { toast(t("preview.nothing"), "warn"); return; }
+    const aplicar = modo !== "reverter";
+    openSheet(t(aplicar ? "preview.titleApply" : "preview.titleRevert"), h("div", { class: "loading", text: t("common.loading") }), []);
+    try {
+      const r = await call("previsualizar", { ids, modo });
+      const mudam = r.tweaks.filter((x) => x.muda && !x.bloqueado).map((x) => x.id);
+      const corpo = h("div", null,
+        h("div", { class: "banner info", text: t("preview.dryRunNote") }),
+        h("p", { text: t("preview.summary", { mudam: r.com_mudanca, iguais: r.sem_mudanca, bloq: r.bloqueados }) }),
+        r.requer_reinicio ? h("div", { class: "banner warn", text: t("detail.noteRestart") }) : null,
+        r.requer_logoff ? h("div", { class: "banner warn", text: t("detail.noteLogoff") }) : null,
+        h("div", { style: "margin-top:10px" }, r.tweaks.map(pvCard)));
+      const botoes = [];
+      botoes.push(h("button", { class: "btn ghost", type: "button", onclick: () => { closeSheet(); previsualizar(ids, aplicar ? "reverter" : "aplicar"); } },
+        t(aplicar ? "preview.switchRevert" : "preview.switchApply")));
+      if (mudam.length) botoes.push(h("button", { class: "btn " + (aplicar ? "primary" : "danger"), type: "button", onclick: () => { closeSheet(); executarLote(mudam, aplicar ? "aplicar" : "reverter"); } },
+        t(aplicar ? "preview.applyNow" : "preview.revertNow", { n: mudam.length })));
+      openSheet(t(aplicar ? "preview.titleApply" : "preview.titleRevert"), corpo, botoes);
+      log("info", t("preview.log", { n: ids.length, mudam: r.com_mudanca }));
+    } catch (e) {
+      openSheet(t("preview.titleApply"), h("div", { class: "banner bad", text: t("common.errorPrefix", { msg: e.message }) }), []);
+    }
+  }
+
+  /** Aplica ou reverte vários ajustes em sequência, com confirmação única e resumo no log. */
+  async function executarLote(ids, modo) {
+    ids = Array.from(new Set(ids)).filter((id) => findItem(id));
+    if (!ids.length || S.busy) return;
+    const aplicar = modo === "aplicar";
+    const itens = ids.map(findItem);
+    const avancados = itens.filter((i) => aplicar && i.tweak.risco === "avancado");
+    const avisos = [];
+    itens.forEach((i) => (i.avisos || []).forEach((a) => avisos.push("• " + i.tweak.titulo + ": " + a)));
+    const lista = itens.slice(0, 12).map((i) => "• " + i.tweak.titulo).join("\n") + (itens.length > 12 ? "\n" + t("batch.more", { n: itens.length - 12 }) : "");
+    const partes = [t(aplicar ? "batch.confirmApply" : "batch.confirmRevert", { n: ids.length }), lista];
+    if (avancados.length) partes.push(t("batch.advancedWarn", { n: avancados.length }));
+    if (avisos.length) partes.push(t("profile.preChecks") + "\n" + avisos.slice(0, 8).join("\n") + (avisos.length > 8 ? "\n..." : ""));
+    if (aplicar) partes.push(t("tweak.backupNote"));
+    const ok = await confirmar(t(aplicar ? "batch.titleApply" : "batch.titleRevert"), partes.join("\n\n"), t(aplicar ? "summary.apply" : "summary.revert"));
+    if (!ok) return;
+
+    S.busy = true; renderSummary();
+    let certos = 0, falhas = 0, reinicio = false, logoff = false;
+    log("info", t(aplicar ? "batch.startApply" : "batch.startRevert", { n: ids.length }));
+    for (const id of ids) {
+      const it = findItem(id);
+      const titulo = it ? it.tweak.titulo : id;
+      try {
+        const r = await call(aplicar ? "aplicar" : "reverter", { id });
+        (r.detalhes || []).forEach((d) => log("info", "  " + d));
+        if (r.ok) {
+          certos++;
+          S.sel.delete(id);
+          reinicio = reinicio || !!r.requer_reinicio;
+          logoff = logoff || !!(it && it.tweak.requer_logoff);
+          log("ok", t(aplicar ? "tweak.appliedLog" : "tweak.revertedLog", { titulo, estado: ESTADO[r.estado] ? t(ESTADO[r.estado]) : r.estado }));
+        } else {
+          falhas++;
+          const msg = (r.erros || []).join("; ") || t("tweak.unknownFailure");
+          log("err", t("tweak.failLog", { titulo, msg }));
+        }
+      } catch (e) {
+        falhas++;
+        log("err", t("tweak.errLog", { titulo, msg: e.message }));
+      }
+    }
+    S.busy = false;
+    log(falhas ? "warn" : "ok", t("batch.doneLog", { ok: certos, falhas }));
+    toast(t(falhas ? "batch.doneWithFails" : "batch.doneOk", { ok: certos, falhas }), falhas ? "warn" : "ok");
+    if (reinicio) toast(t("tweak.restartToast"), "warn");
+    if (logoff) toast(t("batch.logoffToast"), "warn");
+    try { await loadState(); } catch (e) { log("err", t("tweak.rereadFail", { msg: e.message })); }
+    if (S.detailId) { const id = S.detailId; S.detailId = null; document.body.classList.remove("detail-open"); openDetail(id); }
+    renderView();
+  }
+
+  // ---------- exportar / importar perfil (JSON) ----------
+  async function exportarPerfil() {
+    const ids = Array.from(S.sel);
+    if (!ids.length) { toast(t("preview.nothing"), "warn"); return; }
+    try {
+      const r = await call("perfilExportar", { ids, nome: "" });
+      if (r.cancelado) return;
+      log("ok", t("profile.exportedLog", { n: r.total, caminho: r.caminho }));
+      toast(t("profile.exportedToast", { n: r.total }), "ok", r.caminho);
+    } catch (e) { log("err", e.message); toast(e.message, "err"); }
+  }
+  async function importarPerfil() {
+    try {
+      const r = await call("perfilImportar");
+      if (r.cancelado) return;
+      const validos = (r.validos || []).filter((id) => findItem(id));
+      S.sel = new Set(validos);
+      const pulados = len(r.desconhecidos) + len(r.incompativeis) + ((r.validos || []).length - validos.length);
+      log("ok", t("profile.importedLog", { n: validos.length, pulados }));
+      toast(t("profile.importedToast", { n: validos.length }), validos.length ? "ok" : "warn", pulados ? t("profile.importedSkipped", { n: pulados }) : "");
+      S.riskFilter = "todos"; S.classFilter = "todas"; S.catFilter = "todas"; S.stateFilter = "todos"; S.acOnly = false; S.query = "";
+      navigate("catalogo");
+    } catch (e) { log("err", e.message); toast(t("profile.importFail", { msg: e.message }), "err"); }
+  }
+
   // ============================================================ views de categoria
+  function chipRow(rotuloKey, itens, atual, onPick, extraClass) {
+    const row = h("div", { class: "filters", role: "group", "aria-label": t(rotuloKey) }, h("span", { class: "flabel", text: t(rotuloKey) }));
+    itens.forEach(([k, rot, cls]) => row.appendChild(h("button", { class: "chip" + (extraClass || "") + (cls ? " " + cls : ""), type: "button", "aria-pressed": String(atual === k), onclick: () => onPick(k) }, rot)));
+    return row;
+  }
+
+  function filtrarLista(lista) {
+    const q = norm(S.query).split(/\s+/).filter(Boolean);
+    return lista.filter((i) => {
+      const w = i.tweak;
+      if (S.riskFilter !== "todos" && w.risco !== S.riskFilter) return false;
+      if (S.classFilter !== "todas" && w.classificacao !== S.classFilter) return false;
+      if (S.catFilter !== "todas" && w.categoria !== S.catFilter) return false;
+      if (S.acOnly && w.anticheat_safe !== true) return false;
+      if (S.stateFilter === "ativos" && i.estado !== "Ativo") return false;
+      if (S.stateFilter === "inativos" && i.estado === "Ativo") return false;
+      if (q.length) {
+        const txt = norm([w.titulo, w.id, w.o_que_faz, w.quando_usar, catRotulo(w.categoria)].join(" "));
+        if (!q.every((x) => txt.includes(x))) return false;
+      }
+      return true;
+    });
+  }
+
   function renderCategory(viewKey) {
     const c = $("#content");
     clear(c);
@@ -385,31 +681,56 @@
       }
       c.appendChild(box);
     }
-    const lista = tweaks().filter((i) => i.tweak.categoria === VIEWS[viewKey].cat);
-    const filtros = h("div", { class: "filters" });
-    [["todos", "filter.all"], ["seguro", "risk.seguro"], ["moderado", "risk.moderado"], ["avancado", "risk.avancado"]].forEach(([k, rot]) =>
-      filtros.appendChild(h("button", { class: "chip" + (S.riskFilter === k ? " on" : ""), type: "button", onclick: () => { S.riskFilter = k; renderCategory(viewKey); } }, t(rot))));
-    filtros.appendChild(h("button", { class: "chip" + (S.onlyActive ? " on" : ""), type: "button", onclick: () => { S.onlyActive = !S.onlyActive; renderCategory(viewKey); } }, t("filter.onlyActive")));
-    filtros.appendChild(h("span", { class: "muted", text: t("cat.compatibleCount", { n: lista.length }) }));
+    if (viewKey === "privacidade" || viewKey === "interface")
+      c.appendChild(h("div", { class: "banner info", text: t("cat.honestNote") }));
+
+    const cat = VIEWS[viewKey].cat;
+    const todos = cat === "*";
+    const lista = todos ? tweaks() : tweaks().filter((i) => i.tweak.categoria === cat);
+    const redesenhar = () => renderCategory(viewKey);
+
+    const filtros = h("div", { class: "filterbox" });
+    const finder = h("input", { type: "search", class: "finder", value: S.query, placeholder: t("filter.searchPlaceholder"), "aria-label": t("filter.searchPlaceholder"), autocomplete: "off", spellcheck: "false" });
+    finder.addEventListener("input", () => { S.query = finder.value; pintar(); });
+    const contagem = h("span", { class: "muted", "aria-live": "polite" });
+    const selVisiveis = h("button", { class: "btn small", type: "button" }, t("filter.selectVisible"));
+    const importar = h("button", { class: "btn small ghost", type: "button", onclick: importarPerfil }, t("profile.import"));
+    filtros.appendChild(h("div", { class: "filters" }, finder, contagem, h("span", { class: "grow" }), selVisiveis, importar));
+
+    if (todos) {
+      const cats = Array.from(new Set(lista.map((i) => i.tweak.categoria)));
+      filtros.appendChild(chipRow("filter.categoryLabel", [["todas", t("filter.allF") + " (" + lista.length + ")"],
+        ...cats.map((k) => [k, catRotulo(k) + " (" + lista.filter((i) => i.tweak.categoria === k).length + ")"])], S.catFilter, (k) => { S.catFilter = k; redesenhar(); }));
+    }
+    filtros.appendChild(chipRow("filter.riskLabel", [["todos", t("filter.all")], ["seguro", t("risk.seguro")], ["moderado", t("risk.moderado")], ["avancado", t("risk.avancado")]],
+      S.riskFilter, (k) => { S.riskFilter = k; redesenhar(); }));
+    // Filtro por classificação (ganho comprovado / marginal / placebo / risco de segurança), com contagem da categoria.
+    filtros.appendChild(chipRow("filter.classificationLabel", [["todas", t("filter.allF") + " (" + lista.length + ")"],
+      ...Object.entries(CLASSE).map(([k, rot]) => [k, t(rot) + " (" + lista.filter((i) => i.tweak.classificacao === k).length + ")", "chip-cls b-cls-" + k])],
+      S.classFilter, (k) => { S.classFilter = k; redesenhar(); }));
+    filtros.appendChild(chipRow("filter.stateLabel", [["todos", t("filter.all")], ["ativos", t("filter.onlyActive")], ["inativos", t("filter.notApplied")]],
+      S.stateFilter, (k) => { S.stateFilter = k; redesenhar(); }));
+    filtros.appendChild(h("div", { class: "filters" }, h("span", { class: "flabel", text: t("filter.anticheatLabel") }),
+      h("button", { class: "chip", type: "button", "aria-pressed": String(S.acOnly), onclick: () => { S.acOnly = !S.acOnly; redesenhar(); } }, t("filter.acSafeOnly"))));
     c.appendChild(filtros);
 
-    // Filtro por classificação (ganho comprovado / marginal / placebo / risco de segurança), com contagem da categoria.
-    const porClasse = h("div", { class: "filters", role: "group", "aria-label": t("filter.byClassification") });
-    porClasse.appendChild(h("span", { class: "muted", text: t("filter.classificationLabel") }));
-    [["todas", "filter.allF"], ...Object.entries(CLASSE)].forEach(([k, rot]) => {
-      const n = k === "todas" ? lista.length : lista.filter((i) => i.tweak.classificacao === k).length;
-      porClasse.appendChild(h("button", { class: "chip chip-cls" + (k !== "todas" ? " b-cls-" + k : "") + (S.classFilter === k ? " on" : ""), type: "button",
-        onclick: () => { S.classFilter = k; renderCategory(viewKey); } }, `${t(rot)} (${n})`));
-    });
-    c.appendChild(porClasse);
-
-    const f = lista.filter((i) => (S.riskFilter === "todos" || i.tweak.risco === S.riskFilter)
-      && (S.classFilter === "todas" || i.tweak.classificacao === S.classFilter)
-      && (!S.onlyActive || i.estado === "Ativo"));
-    if (!f.length) { c.appendChild(h("div", { class: "empty", text: t("cat.empty") })); return; }
-    const grid = h("div", { class: "grid cols-2" });
-    f.forEach((i) => grid.appendChild(buildCard(i)));
-    c.appendChild(grid);
+    const gridBox = h("div");
+    c.appendChild(gridBox);
+    function pintar() {
+      const f = filtrarLista(lista);
+      contagem.textContent = t("cat.showing", { n: f.length, total: lista.length });
+      selVisiveis.onclick = () => { f.forEach((i) => S.sel.add(i.tweak.id)); renderCategory(viewKey); renderSummary(); };
+      clear(gridBox);
+      if (!f.length) {
+        gridBox.appendChild(h("div", { class: "empty" }, ico("search"), h("div", { text: t("cat.empty") }),
+          h("div", { style: "margin-top:10px" }, h("button", { class: "btn small", type: "button", onclick: () => { S.riskFilter = "todos"; S.classFilter = "todas"; S.catFilter = "todas"; S.stateFilter = "todos"; S.acOnly = false; S.query = ""; redesenhar(); } }, t("filter.reset")))));
+        return;
+      }
+      const grid = h("div", { class: "grid cols-2" });
+      f.forEach((i) => grid.appendChild(buildCard(i)));
+      gridBox.appendChild(grid);
+    }
+    pintar();
   }
 
   // ============================================================ dashboard
@@ -428,6 +749,11 @@
     else
       c.appendChild(h("div", { class: "banner warn", style: "margin-top:14px", text: t("dash.acOff") }));
 
+    c.appendChild(h("div", { class: "toolbar", style: "margin-top:14px" },
+      h("button", { class: "btn primary", type: "button", onclick: () => navigate("apps") }, t("dash.quickApps")),
+      h("button", { class: "btn", type: "button", onclick: () => navigate("catalogo") }, t("dash.quickCatalog")),
+      h("button", { class: "btn", type: "button", onclick: importarPerfil }, t("profile.import")),
+      h("button", { class: "btn ghost", type: "button", onclick: abrirOnboarding }, t("onb.reopen"))));
     const secD = h("div", { class: "panel", style: "margin-top:14px" }, h("h3", { text: t("dash.diagTitle") }), h("div", { class: "loading", text: t("dash.diagLoading") }));
     c.appendChild(secD);
     const secA = h("div", { class: "section" }, h("h3", { text: t("dash.honestTitle") }), h("div", { class: "loading", text: t("dash.analyzing") }));
@@ -483,7 +809,9 @@
         h("span", { class: "badge b-info", text: p.reverter_tudo ? t("profile.revertsAll") : t("profile.count", { n: qtd }) }),
         p.modo_seguro_anticheat ? h("span", { class: "badge b-ac-ok", text: t("badge.acSafe") }) : h("span", { class: "badge b-ac-bad", text: t("profile.mayConflict") }),
         p.chave === "so_ganho" ? h("span", { class: "badge b-seguro", text: t("profile.noPlacebo") }) : null),
-      h("button", { class: "btn primary", type: "button", onclick: (ev) => aplicarPerfil(p, ev.currentTarget) }, t("profile.apply")));
+      h("div", { class: "toolbar", style: "margin:0" },
+        h("button", { class: "btn primary", type: "button", onclick: (ev) => aplicarPerfil(p, ev.currentTarget) }, t("profile.apply")),
+        h("button", { class: "btn", type: "button", onclick: () => previsualizar(p.reverter_tudo ? (p.reverter || []) : (p.aplicar || []), p.reverter_tudo ? "reverter" : "aplicar") }, t("summary.preview"))));
   }
 
   async function aplicarPerfil(p, btn) {
@@ -1179,8 +1507,13 @@
   function navigate(view) {
     if (!VIEWS[view]) return;
     stopPoll();
+    closeDetail();
     S.view = view;
-    $$(".nav-item").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+    $$(".nav-item").forEach((b) => {
+      const on = b.dataset.view === view;
+      b.classList.toggle("active", on);
+      if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
     renderView();
     $("#content").scrollTop = 0;
   }
@@ -1188,6 +1521,7 @@
     const v = S.view;
     if (!S.state) return;
     if (v === "dashboard") renderDashboard();
+    else if (v === "apps") renderApps();
     else if (VIEWS[v].cat) renderCategory(v);
     else if (v === "booster") renderBooster();
     else if (v === "analise") renderAnalise();
@@ -1195,16 +1529,17 @@
     else if (v === "diag") renderDiag();
     else if (v === "extrator") renderExtrator();
     else if (v === "bios") renderBios();
+    renderSummary();
   }
   function goToTweak(id) {
     const it = findItem(id);
     if (!it) { toast(t("nav.tweakUnavailable"), "warn"); return; }
-    S.riskFilter = "todos"; S.onlyActive = false;
-    const view = Object.keys(VIEWS).find((k) => VIEWS[k].cat === it.tweak.categoria);
-    navigate(view);
+    S.riskFilter = "todos"; S.classFilter = "todas"; S.catFilter = "todas"; S.stateFilter = "todos"; S.acOnly = false; S.query = "";
+    navigate(viewDeCategoria(it.tweak.categoria) || "catalogo");
     requestAnimationFrame(() => {
       const card = $(`.card[data-id="${CSS.escape(id)}"]`);
-      if (card) { card.scrollIntoView({ block: "center" }); card.classList.add("flash"); const d = $("details", card); if (d) d.open = true; setTimeout(() => card.classList.remove("flash"), 1800); }
+      if (card) { card.scrollIntoView({ block: "center" }); card.classList.add("flash"); setTimeout(() => card.classList.remove("flash"), 1800); }
+      openDetail(id);
     });
   }
 
@@ -1223,7 +1558,7 @@
       ...Object.keys(VIEWS).map((k) => ({ rot: vTitle(k), sub: t("palette.section"), texto: norm(vTitle(k) + " " + vDesc(k)), run: () => navigate(k) })),
       { rot: t("header.restorePoint"), sub: t("palette.action"), texto: norm(t("header.restorePoint") + " " + t("palette.kwRestore")), run: criarRestauracao },
       { rot: t("palette.toggleLog"), sub: t("palette.action"), texto: norm(t("palette.toggleLog") + " " + t("palette.kwLog")), run: () => window.__toggleDrawer() },
-      ...tweaks().map((i) => ({ rot: i.tweak.titulo, sub: VIEWS[Object.keys(VIEWS).find((k) => VIEWS[k].cat === i.tweak.categoria)] ? vTitle(Object.keys(VIEWS).find((k) => VIEWS[k].cat === i.tweak.categoria)) : i.tweak.categoria,
+      ...tweaks().map((i) => ({ rot: i.tweak.titulo, sub: catRotulo(i.tweak.categoria),
         texto: norm([i.tweak.titulo, i.tweak.id, i.tweak.categoria, i.tweak.o_que_faz, i.tweak.quando_usar].join(" ")), run: () => goToTweak(i.tweak.id) }))
     ];
     palette.itens = base.filter((b) => termos.every((tm) => b.texto.includes(tm))).slice(0, 40);
@@ -1265,6 +1600,195 @@
     } catch (e) { inp.checked = !ativo; toast(e.message, "err"); }
   }
 
+  // ============================================================ apps pré-instalados
+  const APP_GROUPS = [
+    ["seguro", { tk: "apps.group.seguro.title", dk: "apps.group.seguro.desc", cls: "b-seguro" }],
+    ["opcional", { tk: "apps.group.opcional.title", dk: "apps.group.opcional.desc", cls: "b-moderado" }],
+    ["nao_recomendado", { tk: "apps.group.nao_recomendado.title", dk: "apps.group.nao_recomendado.desc", cls: "b-avancado" }]
+  ];
+
+  async function renderApps() {
+    const c = $("#content");
+    clear(c);
+    c.appendChild(h("div", { class: "view-head" }, h("h2", { text: vTitle("apps") }), h("p", { text: vDesc("apps") })));
+    c.appendChild(h("div", { class: "banner warn" }, h("b", { text: t("apps.warnTitle") }), h("div", { text: t("apps.warnPartial") })));
+    c.appendChild(h("div", { class: "banner info", text: t("apps.userOnly") }));
+    const box = h("div", null, h("div", { class: "skeleton" }), h("div", { class: "skeleton", style: "margin-top:10px" }));
+    c.appendChild(box);
+    const vista = S.view;
+    try {
+      const r = await call("appsListar");
+      if (S.view !== vista) return;
+      S.apps = r;
+      // Remove da seleção o que não está mais instalado ou não é removível.
+      const ok = new Set(r.apps.filter((a) => a.removivel).map((a) => a.pacote));
+      S.appSel = new Set(Array.from(S.appSel).filter((p) => ok.has(p)));
+      pintarApps(box);
+      renderSummary();
+    } catch (e) {
+      clear(box).appendChild(h("div", { class: "banner bad", text: t("apps.loadFail", { msg: e.message }) }));
+      log("err", t("apps.loadFail", { msg: e.message }));
+    }
+  }
+
+  function appRow(a) {
+    const cb = h("input", { type: "checkbox", "aria-label": t("apps.selectApp", { nome: a.nome }) });
+    cb.checked = S.appSel.has(a.pacote);
+    cb.disabled = !a.removivel;
+    const row = h("div", { class: "app-row" + (cb.checked ? " selected" : "") + (a.removivel ? "" : " locked") },
+      cb,
+      h("div", { class: "grow" }, h("b", { text: a.nome }), h("small", { text: a.descricao }), h("span", { class: "pkg mono", text: a.pacote })),
+      a.removivel ? null : h("span", { class: "badge b-info", title: t("apps.lockedHint") }, ico("lock"), " " + t("apps.locked")));
+    const alterna = (on) => { if (on) S.appSel.add(a.pacote); else S.appSel.delete(a.pacote); cb.checked = on; row.classList.toggle("selected", on); renderSummary(); };
+    cb.addEventListener("change", () => alterna(cb.checked));
+    if (a.removivel) row.addEventListener("click", (ev) => { if (ev.target !== cb && ev.target.tagName !== "BUTTON") alterna(!cb.checked); });
+    return row;
+  }
+
+  function pintarApps(box) {
+    const r = S.apps;
+    clear(box);
+    const barra = h("div", { class: "toolbar" },
+      h("button", { class: "btn small", type: "button", onclick: () => { r.apps.filter((a) => a.grupo === "seguro" && a.removivel).forEach((a) => S.appSel.add(a.pacote)); pintarApps(box); renderSummary(); } }, t("apps.selectSafe")),
+      h("button", { class: "btn small ghost", type: "button", onclick: () => { S.appSel.clear(); pintarApps(box); renderSummary(); } }, t("summary.clear")),
+      h("button", { class: "btn small ghost", type: "button", onclick: renderApps }, t("common.refresh")),
+      h("span", { class: "muted", text: t("apps.detected", { n: r.apps.length }) }));
+    box.appendChild(barra);
+    if (r.erro) box.appendChild(h("div", { class: "banner bad", text: t("apps.loadFail", { msg: r.erro }) }));
+    if (!r.apps.length && !r.erro) box.appendChild(h("div", { class: "empty" }, ico("box"), h("div", { text: t("apps.none") })));
+    APP_GROUPS.forEach(([g, meta]) => {
+      const itens = r.apps.filter((a) => a.grupo === g);
+      if (!itens.length) return;
+      box.appendChild(h("div", { class: "app-group" },
+        h("h3", null, h("span", { class: "badge " + meta.cls, text: t(meta.tk) }), " ", String(itens.length)),
+        h("p", { text: t(meta.dk) }),
+        itens.map(appRow)));
+    });
+    if (len(r.protegidos)) {
+      box.appendChild(h("details", { class: "panel", style: "margin-top:20px" },
+        h("summary", { text: t("apps.protectedTitle", { n: r.protegidos.length }) }),
+        h("p", { class: "muted", style: "margin:8px 0", text: t("apps.protectedDesc") }),
+        r.protegidos.map((a) => h("div", { class: "list-row" }, ico("lock"), h("div", { class: "grow" }, h("b", { text: a.nome }), h("div", { class: "muted", text: a.descricao }))))));
+    }
+    if (len(r.removidos)) {
+      box.appendChild(h("div", { class: "app-group" },
+        h("h3", { text: t("apps.removedTitle") }),
+        h("p", { text: t("apps.removedDesc") }),
+        r.removidos.map((x) => h("div", { class: "app-row locked" },
+          h("div", { class: "grow" }, h("b", { text: x.nome }), h("span", { class: "pkg mono", text: x.pacote }),
+            h("small", { text: t("apps.removedOn", { data: new Date(x.removido_em).toLocaleString(LOCALE_TAG[LANG]) }) })),
+          h("button", { class: "btn small", type: "button", onclick: () => reinstalarApp(x) }, t("apps.reinstall")),
+          h("button", { class: "btn small ghost", type: "button", onclick: () => abrirLojaApp(x) }, t("apps.openStore"))))));
+    }
+  }
+
+  async function reinstalarApp(x) {
+    log("info", t("apps.reinstallLog", { nome: x.nome }));
+    try {
+      const r = await call("appsReinstalar", { pacote: x.pacote });
+      if (r.ok) { log("ok", t("apps.reinstallOk", { nome: x.nome })); toast(t("apps.reinstallOk", { nome: x.nome }), "ok"); }
+      else { log("warn", t("apps.reinstallFail", { nome: x.nome, msg: r.erro })); toast(t("apps.reinstallFail", { nome: x.nome, msg: r.erro }), "warn", t("apps.reinstallHint")); }
+    } catch (e) { log("err", e.message); toast(e.message, "err"); }
+    renderApps();
+  }
+  async function abrirLojaApp(x) {
+    try {
+      const r = await call("appsLoja", { pacote: x.pacote });
+      if (!r.ok) toast(t("apps.storeFail"), "warn");
+    } catch (e) { toast(e.message, "err"); }
+  }
+
+  async function previsualizarApps() {
+    const pacotes = Array.from(S.appSel);
+    if (!pacotes.length) { toast(t("preview.nothing"), "warn"); return; }
+    try {
+      const r = await call("appsPrevisualizar", { pacotes });
+      const corpo = h("div", null,
+        h("div", { class: "banner info", text: t("preview.dryRunNote") }),
+        h("h4", { text: t("apps.wouldRemove", { n: r.removidos.length }) }),
+        r.removidos.length ? h("ul", { class: "det" }, r.removidos.map((n) => h("li", { text: n }))) : h("p", { class: "muted", text: t("apps.nothingToRemove") }),
+        len(r.ignorados) ? h("div", { style: "margin-top:12px" }, h("h4", { text: t("apps.ignored", { n: r.ignorados.length }) }), h("ul", { class: "det" }, r.ignorados.map((n) => h("li", { text: n })))) : null,
+        h("div", { class: "banner warn", style: "margin-top:12px", text: t("apps.warnPartial") }));
+      openSheet(t("apps.previewTitle"), corpo, r.removidos.length ? [h("button", { class: "btn danger", type: "button", onclick: () => { closeSheet(); removerApps(); } }, t("apps.removeBtn"))] : []);
+    } catch (e) { toast(e.message, "err"); }
+  }
+
+  async function removerApps() {
+    const pacotes = Array.from(S.appSel);
+    if (!pacotes.length || S.busy) return;
+    let pv;
+    try { pv = await call("appsPrevisualizar", { pacotes }); } catch (e) { toast(e.message, "err"); return; }
+    if (!pv.removidos.length) { toast(t("apps.nothingToRemove"), "warn", (pv.ignorados || []).join("\n")); return; }
+    const texto = [t("apps.confirmText", { n: pv.removidos.length }), pv.removidos.slice(0, 15).map((n) => "• " + n).join("\n") + (pv.removidos.length > 15 ? "\n" + t("batch.more", { n: pv.removidos.length - 15 }) : ""), t("apps.warnPartial")].join("\n\n");
+    const ok = await confirmar(t("apps.confirmTitle"), texto, t("apps.removeBtn"));
+    if (!ok) return;
+    S.busy = true; renderSummary();
+    log("info", t("apps.removeLog", { n: pv.removidos.length }));
+    try {
+      const r = await call("appsRemover", { pacotes });
+      (r.removidos || []).forEach((n) => log("ok", t("apps.removedLog", { nome: n })));
+      (r.ignorados || []).forEach((n) => log("warn", n));
+      (r.erros || []).forEach((n) => log("err", n));
+      toast(t(r.ok ? "apps.removeToastOk" : "apps.removeToastErr", { n: len(r.removidos) }), r.ok ? "ok" : "warn", (r.erros || []).join("\n"));
+      S.appSel.clear();
+    } catch (e) { log("err", e.message); toast(e.message, "err"); }
+    S.busy = false;
+    renderApps();
+  }
+
+  // ============================================================ tema (escuro/claro)
+  const THEME_KEY = "tosco.theme";
+  function temaInicial() {
+    let s = null;
+    try { s = localStorage.getItem(THEME_KEY); } catch { /* sem armazenamento */ }
+    if (s === "light" || s === "dark") return s;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+  }
+  function setTema(m) {
+    document.documentElement.dataset.theme = m;
+    try { localStorage.setItem(THEME_KEY, m); } catch { /* vale só nesta sessão */ }
+  }
+
+  // ============================================================ onboarding (primeira execução)
+  const ONB_KEY = "tosco.onboarded";
+  const ONB_PASSOS = [
+    { tk: "onb.s1.title", bk: "onb.s1.body" },
+    { tk: "onb.s2.title", bk: "onb.s2.body" },
+    { tk: "onb.s3.title", bk: "onb.s3.body" }
+  ];
+  const ONB_CLASSES = {
+    ganho_comprovado: "onb.cls.ganho_comprovado",
+    marginal: "onb.cls.marginal",
+    placebo: "onb.cls.placebo",
+    risco_seguranca: "onb.cls.risco_seguranca"
+  };
+  let onbPasso = 0;
+  function abrirOnboarding() { onbPasso = 0; $("#onboarding").hidden = false; pintarOnboarding(); }
+  function fecharOnboarding() {
+    $("#onboarding").hidden = true;
+    try { localStorage.setItem(ONB_KEY, "1"); } catch { /* vale só nesta sessão */ }
+  }
+  function pintarOnboarding() {
+    const p = ONB_PASSOS[onbPasso];
+    $("#onb-title").textContent = t(p.tk);
+    const dots = clear($("#onb-dots"));
+    ONB_PASSOS.forEach((_, i) => dots.appendChild(h("i", { class: i <= onbPasso ? "on" : "" })));
+    const body = clear($("#onb-body"));
+    body.appendChild(h("p", { text: t(p.bk) }));
+    if (onbPasso === 0) {
+      body.appendChild(h("div", null, h("button", { class: "btn primary", type: "button", onclick: criarRestauracao }, t("header.restorePoint"))));
+    } else if (onbPasso === 1) {
+      Object.entries(CLASSE).forEach(([k, rot]) =>
+        body.appendChild(h("div", { class: "legend-row" }, h("span", { class: "badge b-cls b-cls-" + k, text: t(rot) }), h("span", { text: t(ONB_CLASSES[k]) }))));
+    } else {
+      body.appendChild(h("div", { class: "toolbar" },
+        h("button", { class: "btn primary", type: "button", onclick: () => { fecharOnboarding(); navigate("dashboard"); } }, t("onb.openProfiles")),
+        h("button", { class: "btn", type: "button", onclick: () => { fecharOnboarding(); navigate("catalogo"); } }, t("onb.openCatalog"))));
+    }
+    $("#onb-back").disabled = onbPasso === 0;
+    $("#onb-next").textContent = onbPasso === ONB_PASSOS.length - 1 ? t("onb.done") : t("onb.next");
+  }
+
   // ============================================================ idioma
   /** Troca o idioma sem reiniciar: carrega o locale, avisa o Core, relê o estado (catálogo traduzido) e redesenha. */
   async function setLang(l, inicial) {
@@ -1272,8 +1796,7 @@
     await Promise.all([loadLocale("pt-BR"), loadLocale(alvo)]);
     LANG = alvo;
     try { localStorage.setItem(LANG_STORAGE, alvo); } catch { /* armazenamento indisponível: vale só nesta sessão */ }
-    const sel = $("#lang-select");
-    if (sel) sel.value = alvo;
+    $$("#lang-seg button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === alvo)));
     applyStatic();
     if (host) {
       try { await call("setIdioma", { idioma: alvo }); } catch { /* host antigo sem o comando */ }
@@ -1281,18 +1804,22 @@
     }
     if (!inicial) {
       log("info", t("lang.changed", { nome: t(LANG_NAME[alvo]) }));
+      const id = S.detailId;
       renderView();
+      if (id && findItem(id)) { S.detailId = null; document.body.classList.remove("detail-open"); openDetail(id); }
     }
   }
 
   // ============================================================ inicialização
   async function init() {
+    setTema(temaInicial());
     setupDrawer();
     $$(".nav-item").forEach((b) => b.addEventListener("click", () => navigate(b.dataset.view)));
     $("#btn-restore-point").addEventListener("click", criarRestauracao);
     $("#ac-mode").addEventListener("change", (e) => trocarModoSeguro(e.target.checked));
     $("#btn-search").addEventListener("click", abrirPalette);
-    $("#lang-select").addEventListener("change", (e) => setLang(e.target.value, false));
+    $("#btn-theme").addEventListener("click", () => setTema(document.documentElement.dataset.theme === "light" ? "dark" : "light"));
+    $$("#lang-seg button").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang, false)));
     $("#palette").addEventListener("mousedown", (e) => { if (e.target.id === "palette") fecharPalette(); });
     $("#palette-input").addEventListener("input", (e) => filtrarPalette(e.target.value));
     $("#palette-input").addEventListener("keydown", (e) => {
@@ -1300,9 +1827,26 @@
       else if (e.key === "ArrowUp") { e.preventDefault(); palette.sel = Math.max(palette.sel - 1, 0); pintarPalette(); }
       else if (e.key === "Enter") { const it = palette.itens[palette.sel]; if (it) { fecharPalette(); it.run(); } }
     });
+    // barra de resumo
+    $("#sum-preview").addEventListener("click", () => (S.view === "apps" ? previsualizarApps() : previsualizar(Array.from(S.sel), "aplicar")));
+    $("#sum-apply").addEventListener("click", () => (S.view === "apps" ? removerApps() : executarLote(Array.from(S.sel), "aplicar")));
+    $("#sum-revert").addEventListener("click", () => executarLote(Array.from(S.sel), "reverter"));
+    $("#sum-export").addEventListener("click", exportarPerfil);
+    $("#sum-clear").addEventListener("click", limparSelecao);
+    // janelas
+    $("#sheet-close").addEventListener("click", closeSheet);
+    $("#sheet").addEventListener("mousedown", (e) => { if (e.target.id === "sheet") closeSheet(); });
+    $("#onb-skip").addEventListener("click", fecharOnboarding);
+    $("#onb-back").addEventListener("click", () => { if (onbPasso > 0) { onbPasso--; pintarOnboarding(); } });
+    $("#onb-next").addEventListener("click", () => { if (onbPasso < ONB_PASSOS.length - 1) { onbPasso++; pintarOnboarding(); } else fecharOnboarding(); });
     document.addEventListener("keydown", (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); $("#palette").hidden ? abrirPalette() : fecharPalette(); }
-      else if (e.key === "Escape" && !$("#palette").hidden) fecharPalette();
+      else if (e.key === "Escape") {
+        if (!$("#palette").hidden) fecharPalette();
+        else if (!$("#sheet").hidden) closeSheet();
+        else if (!$("#onboarding").hidden) fecharOnboarding();
+        else if (S.detailId) closeDetail();
+      }
     });
 
     await setLang(detectLang(), true);
@@ -1319,6 +1863,9 @@
       const s = S.state;
       log("ok", t("init.stateLoaded", { n: s.tweaks.length, hw: s.ocultos_hardware, ac: s.ocultos_anticheat }));
       navigate("dashboard");
+      let visto = false;
+      try { visto = localStorage.getItem(ONB_KEY) === "1"; } catch { /* sem armazenamento: mostra */ }
+      if (!visto) abrirOnboarding();
     } catch (e) {
       clear($("#content"));
       $("#content").appendChild(h("div", { class: "banner bad", text: t("init.loadFail", { msg: e.message }) }));

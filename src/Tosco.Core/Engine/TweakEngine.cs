@@ -6,6 +6,9 @@ namespace Tosco.Core.Engine;
 
 public sealed record ConditionResult(string Descricao, string Esperado, string Atual, bool Confere);
 
+/// <summary>Uma alteração prevista pelo dry-run (valor atual -> valor alvo).</summary>
+public sealed record PreviewItem(string Descricao, string Atual, string Alvo, bool Muda, string? Erro);
+
 public sealed record VerifyResult(TweakState Estado, IReadOnlyList<ConditionResult> Condicoes);
 
 public sealed class OperationResult
@@ -58,6 +61,47 @@ public sealed class TweakEngine
         int certas = condicoes.Count(x => x.Confere);
         var estado = certas == condicoes.Count ? TweakState.Ativo : certas == 0 ? TweakState.Inativo : TweakState.Parcial;
         return new VerifyResult(estado, condicoes);
+    }
+
+    // ---------- Pré-visualização (dry-run): lê, compara e NÃO escreve nada ----------
+    /// <summary>
+    /// Lista exatamente o que mudaria ao aplicar (alvo = valor do ajuste) ou reverter (alvo = valor original do backup,
+    /// ou o padrão declarado quando não há backup). Somente leitura.
+    /// </summary>
+    public List<PreviewItem> Preview(TweakDefinition t, bool aplicar)
+    {
+        var itens = new List<PreviewItem>();
+        var fallback = t.Reverter.SelectMany(_exec.Expand).GroupBy(c => ActionExecutor.Key(c), StringComparer.OrdinalIgnoreCase)
+            .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
+        foreach (var c in t.Aplicar.SelectMany(_exec.Expand))
+        {
+            var desc = ActionExecutor.Describe(c);
+            ActionValue? atual;
+            try { atual = _exec.Read(c); }
+            catch (Exception ex) { itens.Add(new PreviewItem(desc, "?", "?", false, ex.Message)); continue; }
+            var txtAtual = atual?.Data ?? Loc.T("ausente");
+
+            string alvo; bool muda;
+            if (aplicar)
+            {
+                var (kind, data) = ActionExecutor.Target(c);
+                alvo = data;
+                muda = !ActionValue.Equal(atual, kind, data);
+            }
+            else if (_backup.Get(ActionExecutor.Key(c)) is { } entry)
+            {
+                alvo = entry.NaoExistia ? Loc.T("ausente") : entry.ValorOriginal;
+                muda = entry.NaoExistia ? atual is not null : !ActionValue.Equal(atual, entry.ValorTipo, entry.ValorOriginal);
+            }
+            else if (fallback.TryGetValue(ActionExecutor.Key(c), out var fb))
+            {
+                if (fb.Ausente) { alvo = Loc.T("ausente"); muda = atual is not null; }
+                else { var (k, d) = ActionExecutor.Target(fb); alvo = d; muda = !ActionValue.Equal(atual, k, d); }
+            }
+            else { alvo = txtAtual; muda = false; }
+            itens.Add(new PreviewItem(desc, txtAtual, alvo, muda, null));
+        }
+        return itens;
     }
 
     // ---------- Aplicar ----------

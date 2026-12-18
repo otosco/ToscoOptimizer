@@ -35,10 +35,10 @@ public class Fase7Tests
     public void Catalogo_TemOsNovosAjustes_ComClassificacaoHonesta_ENenhumGanhoComprovadoNovo()
     {
         var cat = Catalogo;
-        Assert.Equal(119, cat.Count); // 114 + 5 settings do driver NVIDIA (todos marginal)
+        Assert.Equal(154, cat.Count); // 114 + 5 settings do driver NVIDIA + 35 de privacidade/interface (v1.4.0, todos placebo para desempenho)
         Assert.Equal(3, cat.Count(t => t.Classificacao == "ganho_comprovado"));
         Assert.Equal(62, cat.Count(t => t.Classificacao == "marginal"));
-        Assert.Equal(51, cat.Count(t => t.Classificacao == "placebo"));
+        Assert.Equal(86, cat.Count(t => t.Classificacao == "placebo"));
         Assert.Equal(3, cat.Count(t => t.Classificacao == "risco_seguranca"));
         foreach (var id in Marginais) Assert.Equal("marginal", cat.Single(t => t.Id == id).Classificacao);
         foreach (var id in Placebos)

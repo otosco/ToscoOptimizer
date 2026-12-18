@@ -24,7 +24,7 @@ Cada ajuste diz o que faz, o que NÃO faz e quanto ganho real você deve esperar
 A maioria dos "otimizadores" vende quantidade: centenas de ajustes, sem dizer quais fazem diferença. O Tosco faz o contrário: **transparência total por ajuste**.
 
 - **O que faz / o que NÃO faz / ganho real / quando usar / métricas**: todo card responde isso em texto específico (o validador recusa texto genérico).
-- **Classificação honesta do ganho**: `ganho_comprovado`, `marginal`, `placebo` ou `risco_seguranca`, com justificativa. No catálogo de 119 ajustes: **3 ganho_comprovado, 62 marginal, 51 placebo, 3 risco_seguranca**. Dizemos isso na cara do usuário, e a interface filtra por classificação.
+- **Classificação honesta do ganho**: `ganho_comprovado`, `marginal`, `placebo` ou `risco_seguranca`, com justificativa. No catálogo de 154 ajustes: **3 ganho_comprovado, 62 marginal, 86 placebo, 3 risco_seguranca**. Dizemos isso na cara do usuário, e a interface filtra por classificação.
 - **Backup atômico e reversão de tudo**: o valor original de cada alvo (inclusive "não existia") é capturado antes da primeira alteração e restaurado na reversão. Há "Restaurar padrão de fábrica" no Dashboard.
 - **Modo Seguro Anti-Cheat** (Vanguard, FACEIT, Easy Anti-Cheat, BattlEye): esconde e bloqueia ajustes que mexem em HVCI, VBS, mitigações de CPU, TPM, DEP, CFG ou test-signing, e pede confirmação extra nos demais quando um anti-cheat é detectado.
 - **Extrator de Snapshot**: capture o estado do Windows, rode outra ferramenta, compare. O Tosco mostra o que ela realmente mudou, filtra ruído, sinaliza placebos conhecidos e exporta as chaves válidas como novos ajustes.
@@ -45,6 +45,16 @@ A maioria dos "otimizadores" vende quantidade: centenas de ajustes, sem dizer qu
 - **Exportar relatório**: HTML autocontido e/ou Markdown (nos 3 idiomas), sem usuário, nome da máquina, serial ou caminhos pessoais.
 - Linha de comando: `Tosco.exe --diagnose` e `Tosco.exe --measure [--label antes|depois] [--no-save]`.
 
+## Novidades da v1.4.0
+
+- **Aba Apps**: detecta (via `Get-AppxPackage`) e remove apps pré-instalados do Windows só para o seu usuário. Três grupos (Seguros, Opcionais, Não recomendados), caixa de seleção por app, apps essenciais protegidos (Store, runtimes, Xbox Identity, interface do sistema, Segurança do Windows) e lista do que o Tosco removeu, com **Reinstalar** e **Abrir na Store**. A remoção é **só parcialmente reversível** (dados do app podem se perder) e a interface avisa isso antes de confirmar.
+- **Privacidade & IA** (19 ajustes) e **Interface & Iniciar** (16 ajustes): anúncios e sugestões, busca na nuvem, Copilot/Edge/Paint/Bloco de Notas, Explorer, menu Iniciar e barra de tarefas. São classificados como `placebo` para desempenho, de propósito: o valor é privacidade e conforto, não FPS. Os que mexem no Explorer avisam que pedem logoff/reinício do Explorer.
+- **Pré-visualizar (dry-run)**: antes de aplicar ou reverter, veja valor atual -> valor alvo de cada item, sem escrever nada.
+- **Exportar e importar perfil** em JSON: leve a sua seleção para outro PC (ids desconhecidos ou incompatíveis são ignorados).
+- **Interface nova**: ícones SVG, tema escuro e claro, busca global (Ctrl+K), filtros (categoria, classificação, risco, anti-cheat, aplicado ou não), painel lateral de detalhes (o que faz, o que NÃO faz, ganho real, quando usar, como reverter), barra de resumo da seleção e tour de primeira execução.
+- **3 idiomas** (Português, English, Español) com seletor visível; todo o catálogo e a interface estão traduzidos.
+- Total: **154 ajustes** (3 `ganho_comprovado`, 62 `marginal`, 86 `placebo`, 3 `risco_seguranca`) em 8 categorias: debloat 41, GPU 23, 19 privacidade, 16 interface, CPU 15, rede 15, kernel 13, periféricos 12.
+
 ## Prints
 
 | | |
@@ -53,16 +63,23 @@ A maioria dos "otimizadores" vende quantidade: centenas de ajustes, sem dizer qu
 | ![Card expandido: o que faz, o que não faz, ganho real](docs/screenshots/card.png) **Card: o que faz / o que NÃO faz / ganho real** | ![Limpeza de caches temporários](docs/screenshots/cache.png) **Limpeza de caches com tamanhos medidos** |
 | ![Extrator de snapshot](docs/screenshots/extractor.png) **Extrator de Snapshot** | ![Perfis prontos](docs/screenshots/profiles.png) **Perfis prontos e reversão total** |
 
+| | |
+|---|---|
+| ![Aba Apps](docs/screenshots/apps.png) **Apps: remoção com grupos e proteção** | ![Painel de detalhes](docs/screenshots/detail.png) **Painel de detalhes do ajuste** |
+| ![Diagnóstico do sistema](docs/screenshots/analise.png) **Diagnóstico** | ![Medição antes/depois](docs/screenshots/medicao.png) **Medição antes/depois** |
+| ![Tema claro com barra de seleção](docs/screenshots/light.png) **Tema claro e barra de seleção** | ![Dashboard em espanhol](docs/screenshots/dashboard.es.png) **Espanhol** |
+
+
 Em inglês: [dashboard](docs/screenshots/dashboard.en.png), [card de ajuste](docs/screenshots/card.en.png), [filtro](docs/screenshots/filter.en.png), [extrator](docs/screenshots/extractor.en.png).
 
 ## Instalação
 
-1. Abra a aba [**Releases**](https://github.com/otosco/ToscoOptimizer/releases/latest) e baixe `Tosco.exe` (versão v1.3.0).
+1. Abra a aba [**Releases**](https://github.com/otosco/ToscoOptimizer/releases/latest) e baixe `Tosco.exe` (versão v1.4.0).
 2. Confira o hash (opcional, recomendado):
    ```
    certutil -hashfile Tosco.exe SHA256
    ```
-   SHA256 da v1.3.0: `d9589f256d44ae7ec747ac2260675793973fb0e9fde2aa508198c79031b3976a`
+   SHA256 da v1.4.0: `3936abebd2e62d0c82ea0ced4690fd497624821866c1a2b6034d64e14209b4e4`
 3. Clique com o botão direito em `Tosco.exe` e escolha **Executar como administrador**. O manifesto já pede privilégios de administrador.
 4. O Windows pode mostrar o aviso do **SmartScreen** ("O Windows protegeu o computador"): o executável **não é assinado digitalmente** (certificado de assinatura é pago) e é um arquivo novo, sem reputação. Se você confia na origem e conferiu o hash, use "Mais informações" e "Executar assim mesmo". Se preferir não confiar, compile você mesmo (abaixo).
 
@@ -74,13 +91,17 @@ Isto não é sobre nenhum produto em particular e não faz julgamento de seguran
 
 1. **Contagem inflada.** Cada valor de Registro ou variação conta como um "ajuste", então "+1000 ajustes" vira poucas dezenas de mudanças distintas com efeito mensurável. Na nossa análise, o manifesto do EXM Tweaks lista 695 itens, dos quais cerca de 215 a 230 são ajustes distintos depois de remover duplicatas e aliases; o resto são itens de BIOS, correções, limpezas e links.
 2. **Placebos herdados do Windows XP/7 ainda vendidos.** Nagle/`TcpNoDelay`, `NetworkThrottlingIndex`, `IRQ8Priority`, `IoPageLockLimit` e similares não têm ganho medido em jogos atuais (jogos online usam UDP; o Windows moderno gerencia essas coisas sozinho). O Atlas atual, por exemplo, já não aplica vários deles.
-3. **O ganho real está concentrado em poucos itens.** No nosso catálogo de 119 ajustes: 3 `ganho_comprovado`, 62 `marginal`, 51 `placebo`, 3 `risco_seguranca`. Uma ferramenta honesta diria isso; a nossa diz.
+3. **O ganho real está concentrado em poucos itens.** No nosso catálogo de 154 ajustes: 3 `ganho_comprovado`, 62 `marginal`, 86 `placebo`, 3 `risco_seguranca`. Uma ferramenta honesta diria isso; a nossa diz.
 4. **Opacidade.** Em algumas ferramentas do gênero, os scripts são baixados de um servidor, sem diff do que será aplicado, sem reversão confiável e, às vezes, com telemetria ou anúncios. No Tosco tudo é local, visível no card ("Detalhe técnico") e reversível.
 5. **Ajustes que derrubam anti-cheat vendidos como "boost".** Desligar VBS/HVCI e mitigações do kernel pode conflitar com anti-cheats que exigem esses recursos ligados (o jogo pode se recusar a abrir), em troca de ganho duvidoso. Aqui eles ficam marcados como `risco_seguranca` e escondidos pelo Modo Seguro Anti-Cheat.
 
 ### Projetos abertos que valem a pena conhecer
 
 Usamos como referência de pesquisa (somente fatos: chave, valor, efeito; nenhum código nem texto foi copiado): [winutil](https://github.com/ChrisTitusTech/winutil), [Atlas](https://github.com/Atlas-OS/Atlas) e Exoptimizer. Obrigado aos autores pelo trabalho aberto.
+
+## Inspirações
+
+Parte das ideias da v1.4.0 (remoção de apps pré-instalados, ajustes de privacidade/IA e de interface, exportar e importar configuração) foi inspirada pelas funcionalidades descritas publicamente do projeto [Win11Debloat](https://github.com/Raphire/Win11Debloat) (MIT). Analisamos só a descrição pública; nenhum script foi executado e nenhum código ou texto foi copiado. Tudo foi reimplementado do zero no motor declarativo do Tosco, com backup, reversão e classificação honesta. Obrigado ao autor.
 
 ## Como compilar
 

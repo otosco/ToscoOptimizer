@@ -17,6 +17,18 @@ public sealed class PerfilDefinicao
     [JsonPropertyName("reverter")] public List<string> Reverter { get; set; } = new();
     /// <summary>true: restaura o backup de fábrica e reverte qualquer tweak ainda ativo.</summary>
     [JsonPropertyName("reverter_tudo")] public bool ReverterTudo { get; set; }
+    /// <summary>Versão do Tosco que exportou o perfil (informativo; vazio em perfis escritos à mão).</summary>
+    [JsonPropertyName("tosco_versao")] public string? ToscoVersao { get; set; }
+}
+
+/// <summary>Resultado da leitura de um perfil exportado: o que pode ser marcado nesta máquina e o que será ignorado.</summary>
+public sealed class PerfilImportado
+{
+    public string Nome { get; set; } = "";
+    public string Descricao { get; set; } = "";
+    public List<string> Validos { get; } = new();
+    public List<string> Desconhecidos { get; } = new();
+    public List<string> Incompativeis { get; } = new();
 }
 
 public sealed class PerfilResultado
@@ -164,6 +176,41 @@ public sealed class ProfileService
     }
 
     public static string Serializar(PerfilDefinicao p) => JsonSerializer.Serialize(p, Json);
+
+    /// <summary>Gera o JSON de um perfil com os ajustes escolhidos (só ids existentes; sempre com Modo Seguro Anti-Cheat ligado).</summary>
+    public string Exportar(IEnumerable<string> ids, string? nome, string? versao)
+    {
+        var validos = ids.Where(i => !string.IsNullOrWhiteSpace(i)).Select(i => _svc.Buscar(i)?.Id).Where(i => i != null)
+            .Select(i => i!).Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        var p = new PerfilDefinicao
+        {
+            Chave = "personalizado",
+            Nome = string.IsNullOrWhiteSpace(nome) ? Loc.T("Meu perfil Tosco") : nome.Trim(),
+            Descricao = Loc.T("Perfil exportado do Tosco. Importe em outro PC para marcar os mesmos ajustes."),
+            ModoSeguroAntiCheat = true, Aplicar = validos, ToscoVersao = versao
+        };
+        return Serializar(p);
+    }
+
+    /// <summary>Lê um perfil exportado (arquivo JSON) e separa o que vale neste PC. Não aplica nada.</summary>
+    public PerfilImportado Importar(string json)
+    {
+        if (string.IsNullOrWhiteSpace(json) || json.Length > 1_000_000) throw new InvalidDataException(Loc.T("Perfil JSON inválido: {0}", "vazio ou grande demais"));
+        PerfilDefinicao? p;
+        try { p = JsonSerializer.Deserialize<PerfilDefinicao>(json, Json); }
+        catch (JsonException ex) { throw new InvalidDataException(Loc.T("Perfil JSON inválido: {0}", ex.Message)); }
+        if (p is null || (p.Aplicar.Count == 0 && p.Reverter.Count == 0))
+            throw new InvalidDataException(Loc.T("O perfil não define 'aplicar', 'reverter' nem 'reverter_tudo'."));
+        var r = new PerfilImportado { Nome = p.Nome ?? "", Descricao = p.Descricao ?? "" };
+        foreach (var id in p.Aplicar.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            var t = _svc.Buscar(id);
+            if (t is null) r.Desconhecidos.Add(id);
+            else if (!TweakFilter.MatchesHardware(t, _svc.Hardware)) r.Incompativeis.Add(t.Id);
+            else r.Validos.Add(t.Id);
+        }
+        return r;
+    }
 
     /// <summary>Ids citados no perfil que não existem no catálogo (para validação antes de aplicar).</summary>
     public List<string> IdsDesconhecidos(PerfilDefinicao p) =>

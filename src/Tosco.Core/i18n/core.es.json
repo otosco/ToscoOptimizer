@@ -511,5 +511,20 @@
  "melhorou": "mejoró",
  "piorou": "empeoró",
  "dentro da margem de erro": "dentro del margen de error",
- "informativo": "informativo"
+ "informativo": "informativo",
+ "Não foi possível listar os aplicativos: {0}": "No se pudieron listar las aplicaciones: {0}",
+ "Nome de pacote inválido.": "Nombre de paquete no válido.",
+ "Local de instalação inválido.": "Ubicación de instalación no válida.",
+ "Os arquivos do aplicativo não estão mais no PC. Reinstale pela Microsoft Store.": "Los archivos de la aplicación ya no están en el PC. Reinstálala desde Microsoft Store.",
+ "falha desconhecida": "fallo desconocido",
+ "{0}: não está instalado.": "{0}: no está instalada.",
+ "{0}: fora do catálogo do Tosco; não é removido.": "{0}: fuera del catálogo de Tosco; no se quita.",
+ "{0}: protegido pelo sistema; não é removido.": "{0}: protegida por el sistema; no se quita.",
+ "Este aplicativo não está no registro de remoções do Tosco.": "Esta aplicación no está en el registro de eliminaciones de Tosco.",
+ "Meu perfil Tosco": "Mi perfil de Tosco",
+ "Perfil exportado do Tosco. Importe em outro PC para marcar os mesmos ajustes.": "Perfil exportado de Tosco. Impórtalo en otro PC para marcar los mismos ajustes.",
+ "vazio ou grande demais": "vacío o demasiado grande",
+ "Exportar perfil do Tosco": "Exportar perfil de Tosco",
+ "Importar perfil do Tosco": "Importar perfil de Tosco",
+ "Remoção de aplicativos indisponível nesta sessão.": "La eliminación de aplicaciones no está disponible en esta sesión."
 }

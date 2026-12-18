@@ -1,0 +1,853 @@
+{
+ "textos": {
+  "bloat": {
+   "pt-BR": "Aplicativo da Microsoft que vem instalado, mas que a maioria das pessoas nunca abre. Remover não afeta o funcionamento do Windows.",
+   "en": "Microsoft app that comes preinstalled but that most people never open. Removing it does not affect how Windows works.",
+   "es": "Aplicación de Microsoft que viene instalada, pero que la mayoría de la gente nunca abre. Quitarla no afecta el funcionamiento de Windows."
+  },
+  "promo": {
+   "pt-BR": "Aplicativo de terceiros divulgado pelo Windows ou pelo fabricante do PC. Pode ser reinstalado depois pela Microsoft Store.",
+   "en": "Third-party app promoted by Windows or by the PC maker. It can be reinstalled later from the Microsoft Store.",
+   "es": "Aplicación de terceros promocionada por Windows o por el fabricante del PC. Se puede reinstalar después desde Microsoft Store."
+  },
+  "legacy": {
+   "pt-BR": "Aplicativo antigo (3D, realidade mista, Skype, recursos descontinuados) que a Microsoft deixou de promover.",
+   "en": "Old app (3D, mixed reality, Skype, discontinued features) that Microsoft no longer promotes.",
+   "es": "Aplicación antigua (3D, realidad mixta, Skype, funciones descontinuadas) que Microsoft ya no promociona."
+  },
+  "ai": {
+   "pt-BR": "Assistente de IA da Microsoft. Remover tira o aplicativo e o atalho, sem afetar o resto do Windows.",
+   "en": "Microsoft AI assistant. Removing it takes out the app and its shortcut without affecting the rest of Windows.",
+   "es": "Asistente de IA de Microsoft. Quitarlo elimina la aplicación y su acceso directo sin afectar al resto de Windows."
+  },
+  "teams": {
+   "pt-BR": "Chat pessoal do Microsoft Teams integrado ao Windows 11. Não afeta o Teams de trabalho ou escola instalado à parte.",
+   "en": "Personal Microsoft Teams chat built into Windows 11. It does not affect a work or school Teams installed separately.",
+   "es": "Chat personal de Microsoft Teams integrado en Windows 11. No afecta al Teams de trabajo o escuela instalado aparte."
+  },
+  "phone": {
+   "pt-BR": "Vincula o celular ao PC (notificações, mensagens, fotos). Remova só se você não usa essa ligação.",
+   "en": "Links your phone to the PC (notifications, messages, photos). Remove it only if you do not use that link.",
+   "es": "Vincula el móvil al PC (notificaciones, mensajes, fotos). Quítala solo si no usas ese enlace."
+  },
+  "utility": {
+   "pt-BR": "Utilitário comum do Windows. Remova só se você usa outro programa equivalente ou nunca usa este.",
+   "en": "Common Windows utility. Remove it only if you use an equivalent program or never use this one.",
+   "es": "Utilidad común de Windows. Quítala solo si usas un programa equivalente o nunca usas esta."
+  },
+  "media": {
+   "pt-BR": "Reprodutor, visualizador ou editor de mídia da Microsoft. Remova só se você usa outro programa equivalente.",
+   "en": "Microsoft media player, viewer or editor. Remove it only if you use an equivalent program.",
+   "es": "Reproductor, visor o editor multimedia de Microsoft. Quítalo solo si usas un programa equivalente."
+  },
+  "office": {
+   "pt-BR": "Aplicativo de produtividade, e-mail ou família da Microsoft. Remova só se você não usa.",
+   "en": "Microsoft productivity, email or family app. Remove it only if you do not use it.",
+   "es": "Aplicación de productividad, correo o familia de Microsoft. Quítala solo si no la usas."
+  },
+  "system_tool": {
+   "pt-BR": "Ferramenta de uso diário (calculadora, captura de tela, bloco de notas, terminal). Remover costuma atrapalhar.",
+   "en": "Everyday tool (calculator, screenshot, notepad, terminal). Removing it usually gets in the way.",
+   "es": "Herramienta de uso diario (calculadora, captura de pantalla, bloc de notas, terminal). Quitarla suele estorbar."
+  },
+  "codec": {
+   "pt-BR": "Extensão que dá suporte a formatos de imagem e vídeo. Remover pode impedir que outros programas abram esses arquivos.",
+   "en": "Extension that adds support for image and video formats. Removing it can stop other programs from opening those files.",
+   "es": "Extensión que añade compatibilidad con formatos de imagen y vídeo. Quitarla puede impedir que otros programas abran esos archivos."
+  },
+  "xbox_app": {
+   "pt-BR": "Parte da experiência de jogos da Microsoft (Game Pass, Barra de Jogos, conquistas). Remover quebra recursos de jogos.",
+   "en": "Part of the Microsoft gaming experience (Game Pass, Game Bar, achievements). Removing it breaks gaming features.",
+   "es": "Parte de la experiencia de juegos de Microsoft (Game Pass, Barra de juegos, logros). Quitarla rompe funciones de juego."
+  },
+  "gpu_audio": {
+   "pt-BR": "Painel do driver de vídeo ou áudio. Sem ele você perde as configurações da placa.",
+   "en": "Video or audio driver control panel. Without it you lose the hardware settings.",
+   "es": "Panel del controlador de vídeo o audio. Sin él pierdes los ajustes del hardware."
+  },
+  "p_store": {
+   "pt-BR": "Microsoft Store e instalador de aplicativos. Sem eles não dá para instalar nem reinstalar apps.",
+   "en": "Microsoft Store and app installer. Without them you cannot install or reinstall apps.",
+   "es": "Microsoft Store e instalador de aplicaciones. Sin ellos no se pueden instalar ni reinstalar apps."
+  },
+  "p_runtime": {
+   "pt-BR": "Biblioteca usada por muitos programas. Removê-la quebra aplicativos.",
+   "en": "Library used by many programs. Removing it breaks applications.",
+   "es": "Biblioteca usada por muchos programas. Quitarla rompe aplicaciones."
+  },
+  "p_shell": {
+   "pt-BR": "Parte da interface do Windows (menu Iniciar, busca, barra de tarefas). Removê-la pode deixar o sistema inutilizável.",
+   "en": "Part of the Windows interface (Start menu, search, taskbar). Removing it can make the system unusable.",
+   "es": "Parte de la interfaz de Windows (menú Inicio, búsqueda, barra de tareas). Quitarla puede dejar el sistema inutilizable."
+  },
+  "p_xbox": {
+   "pt-BR": "Identidade e janelas de login Xbox usadas por jogos e pelo Game Pass.",
+   "en": "Xbox identity and sign-in windows used by games and Game Pass.",
+   "es": "Identidad y ventanas de inicio de sesión de Xbox usadas por juegos y Game Pass."
+  },
+  "p_security": {
+   "pt-BR": "Central de Segurança do Windows. Faz parte da proteção do PC.",
+   "en": "Windows Security center. It is part of the PC protection.",
+   "es": "Centro de seguridad de Windows. Forma parte de la protección del PC."
+  },
+  "p_account": {
+   "pt-BR": "Contas e login da Microsoft e do Windows.",
+   "en": "Microsoft and Windows accounts and sign-in.",
+   "es": "Cuentas e inicio de sesión de Microsoft y Windows."
+  }
+ },
+ "apps": [
+  {
+   "pacote": "Microsoft.BingNews",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Notícias",
+    "en": "News",
+    "es": "Noticias"
+   },
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Microsoft.BingSearch",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Pesquisa Bing",
+    "en": "Bing Search",
+    "es": "Búsqueda de Bing"
+   },
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Microsoft.549981C3F5F10",
+   "grupo": "seguro",
+   "nome": "Cortana",
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.GetHelp",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Obter Ajuda",
+    "en": "Get Help",
+    "es": "Obtener ayuda"
+   },
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Microsoft.Getstarted",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Dicas",
+    "en": "Tips",
+    "es": "Consejos"
+   },
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Microsoft.MicrosoftOfficeHub",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Microsoft 365 (Office)",
+    "en": "Microsoft 365 (Office)",
+    "es": "Microsoft 365 (Office)"
+   },
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Microsoft.MicrosoftSolitaireCollection",
+   "grupo": "seguro",
+   "nome": "Microsoft Solitaire Collection",
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Microsoft.MixedReality.Portal",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Portal de Realidade Mista",
+    "en": "Mixed Reality Portal",
+    "es": "Portal de realidad mixta"
+   },
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.People",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Pessoas",
+    "en": "People",
+    "es": "Contactos"
+   },
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.WindowsFeedbackHub",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Hub de Comentários",
+    "en": "Feedback Hub",
+    "es": "Centro de opiniones"
+   },
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Microsoft.ZuneVideo",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Filmes e TV",
+    "en": "Movies & TV",
+    "es": "Películas y TV"
+   },
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Microsoft.SkypeApp",
+   "grupo": "seguro",
+   "nome": "Skype",
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.Windows.DevHome",
+   "grupo": "seguro",
+   "nome": "Dev Home",
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Clipchamp.Clipchamp",
+   "grupo": "seguro",
+   "nome": "Clipchamp",
+   "desc": "bloat"
+  },
+  {
+   "pacote": "MSTeams",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Microsoft Teams (pessoal)",
+    "en": "Microsoft Teams (personal)",
+    "es": "Microsoft Teams (personal)"
+   },
+   "desc": "teams"
+  },
+  {
+   "pacote": "MicrosoftTeams",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Microsoft Teams (pessoal)",
+    "en": "Microsoft Teams (personal)",
+    "es": "Microsoft Teams (personal)"
+   },
+   "desc": "teams"
+  },
+  {
+   "pacote": "Microsoft.PowerAutomateDesktop",
+   "grupo": "seguro",
+   "nome": "Power Automate",
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Microsoft.Microsoft3DViewer",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Visualizador 3D",
+    "en": "3D Viewer",
+    "es": "Visor 3D"
+   },
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.Print3D",
+   "grupo": "seguro",
+   "nome": "Print 3D",
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.MSPaint",
+   "grupo": "seguro",
+   "nome": "Paint 3D",
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.3DBuilder",
+   "grupo": "seguro",
+   "nome": "3D Builder",
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.Wallet",
+   "grupo": "seguro",
+   "nome": "Microsoft Pay",
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.OneConnect",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Planos Móveis",
+    "en": "Mobile Plans",
+    "es": "Planes móviles"
+   },
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.Messaging",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Mensagens",
+    "en": "Messaging",
+    "es": "Mensajes"
+   },
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.NetworkSpeedTest",
+   "grupo": "seguro",
+   "nome": {
+    "pt-BR": "Teste de Velocidade de Rede",
+    "en": "Network Speed Test",
+    "es": "Prueba de velocidad de red"
+   },
+   "desc": "legacy"
+  },
+  {
+   "pacote": "Microsoft.Edge.GameAssist",
+   "grupo": "seguro",
+   "nome": "Edge Game Assist",
+   "desc": "bloat"
+  },
+  {
+   "pacote": "Microsoft.Copilot",
+   "grupo": "seguro",
+   "nome": "Copilot",
+   "desc": "ai"
+  },
+  {
+   "pacote": "SpotifyAB.SpotifyMusic",
+   "grupo": "seguro",
+   "nome": "Spotify",
+   "desc": "promo"
+  },
+  {
+   "pacote": "Disney.37853FC22B2CE",
+   "grupo": "seguro",
+   "nome": "Disney+",
+   "desc": "promo"
+  },
+  {
+   "pacote": "king.com.CandyCrushSaga",
+   "grupo": "seguro",
+   "nome": "Candy Crush Saga",
+   "desc": "promo"
+  },
+  {
+   "pacote": "king.com.CandyCrushSodaSaga",
+   "grupo": "seguro",
+   "nome": "Candy Crush Soda Saga",
+   "desc": "promo"
+  },
+  {
+   "pacote": "king.com.CandyCrushFriends",
+   "grupo": "seguro",
+   "nome": "Candy Crush Friends",
+   "desc": "promo"
+  },
+  {
+   "pacote": "4DF9E0F8.Netflix",
+   "grupo": "seguro",
+   "nome": "Netflix",
+   "desc": "promo"
+  },
+  {
+   "pacote": "AmazonVideo.PrimeVideo",
+   "grupo": "seguro",
+   "nome": "Prime Video",
+   "desc": "promo"
+  },
+  {
+   "pacote": "BytedancePte.Ltd.TikTok",
+   "grupo": "seguro",
+   "nome": "TikTok",
+   "desc": "promo"
+  },
+  {
+   "pacote": "Facebook.Facebook",
+   "grupo": "seguro",
+   "nome": "Facebook",
+   "desc": "promo"
+  },
+  {
+   "pacote": "Facebook.InstagramBeta",
+   "grupo": "seguro",
+   "nome": "Instagram",
+   "desc": "promo"
+  },
+  {
+   "pacote": "7EE7776C.LinkedInforWindows",
+   "grupo": "seguro",
+   "nome": "LinkedIn",
+   "desc": "promo"
+  },
+  {
+   "pacote": "Duolingo-LearnLanguagesforFree",
+   "grupo": "seguro",
+   "nome": "Duolingo",
+   "desc": "promo"
+  },
+  {
+   "pacote": "AdobeSystemsIncorporated.AdobeCreativeCloudExpress",
+   "grupo": "seguro",
+   "nome": "Adobe Express",
+   "desc": "promo"
+  },
+  {
+   "pacote": "Microsoft.BingWeather",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Clima",
+    "en": "Weather",
+    "es": "El tiempo"
+   },
+   "desc": "utility"
+  },
+  {
+   "pacote": "Microsoft.YourPhone",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Vincular ao Celular (Phone Link)",
+    "en": "Phone Link",
+    "es": "Vincular con el móvil (Phone Link)"
+   },
+   "desc": "phone"
+  },
+  {
+   "pacote": "MicrosoftWindows.CrossDevice",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Experiência entre Dispositivos",
+    "en": "Cross Device Experience",
+    "es": "Experiencia entre dispositivos"
+   },
+   "desc": "phone"
+  },
+  {
+   "pacote": "Microsoft.WindowsMaps",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Mapas",
+    "en": "Maps",
+    "es": "Mapas"
+   },
+   "desc": "utility"
+  },
+  {
+   "pacote": "Microsoft.WindowsAlarms",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Alarmes e Relógio",
+    "en": "Alarms & Clock",
+    "es": "Alarmas y reloj"
+   },
+   "desc": "utility"
+  },
+  {
+   "pacote": "Microsoft.WindowsSoundRecorder",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Gravador de Voz",
+    "en": "Sound Recorder",
+    "es": "Grabadora de sonidos"
+   },
+   "desc": "utility"
+  },
+  {
+   "pacote": "Microsoft.WindowsCamera",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Câmera",
+    "en": "Camera",
+    "es": "Cámara"
+   },
+   "desc": "utility"
+  },
+  {
+   "pacote": "Microsoft.Windows.Photos",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Fotos",
+    "en": "Photos",
+    "es": "Fotos"
+   },
+   "desc": "media"
+  },
+  {
+   "pacote": "Microsoft.Paint",
+   "grupo": "opcional",
+   "nome": "Paint",
+   "desc": "media"
+  },
+  {
+   "pacote": "Microsoft.ZuneMusic",
+   "grupo": "opcional",
+   "nome": "Media Player",
+   "desc": "media"
+  },
+  {
+   "pacote": "Microsoft.Todos",
+   "grupo": "opcional",
+   "nome": "Microsoft To Do",
+   "desc": "office"
+  },
+  {
+   "pacote": "Microsoft.OutlookForWindows",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Outlook (novo)",
+    "en": "Outlook (new)",
+    "es": "Outlook (nuevo)"
+   },
+   "desc": "office"
+  },
+  {
+   "pacote": "microsoft.windowscommunicationsapps",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Email e Calendário",
+    "en": "Mail and Calendar",
+    "es": "Correo y Calendario"
+   },
+   "desc": "office"
+  },
+  {
+   "pacote": "Microsoft.MicrosoftStickyNotes",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Notas Autoadesivas",
+    "en": "Sticky Notes",
+    "es": "Notas rápidas"
+   },
+   "desc": "office"
+  },
+  {
+   "pacote": "Microsoft.Office.OneNote",
+   "grupo": "opcional",
+   "nome": "OneNote",
+   "desc": "office"
+  },
+  {
+   "pacote": "MicrosoftCorporationII.QuickAssist",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Assistência Rápida",
+    "en": "Quick Assist",
+    "es": "Asistencia rápida"
+   },
+   "desc": "utility"
+  },
+  {
+   "pacote": "MicrosoftCorporationII.MicrosoftFamily",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Microsoft Family",
+    "en": "Microsoft Family",
+    "es": "Microsoft Family"
+   },
+   "desc": "office"
+  },
+  {
+   "pacote": "Microsoft.RemoteDesktop",
+   "grupo": "opcional",
+   "nome": {
+    "pt-BR": "Área de Trabalho Remota",
+    "en": "Remote Desktop",
+    "es": "Escritorio remoto"
+   },
+   "desc": "utility"
+  },
+  {
+   "pacote": "Microsoft.WindowsCalculator",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Calculadora",
+    "en": "Calculator",
+    "es": "Calculadora"
+   },
+   "desc": "system_tool"
+  },
+  {
+   "pacote": "Microsoft.ScreenSketch",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Ferramenta de Captura",
+    "en": "Snipping Tool",
+    "es": "Herramienta de recortes"
+   },
+   "desc": "system_tool"
+  },
+  {
+   "pacote": "Microsoft.WindowsNotepad",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Bloco de Notas",
+    "en": "Notepad",
+    "es": "Bloc de notas"
+   },
+   "desc": "system_tool"
+  },
+  {
+   "pacote": "Microsoft.WindowsTerminal",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Terminal do Windows",
+    "en": "Windows Terminal",
+    "es": "Terminal de Windows"
+   },
+   "desc": "system_tool"
+  },
+  {
+   "pacote": "Microsoft.GamingApp",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Aplicativo Xbox",
+    "en": "Xbox app",
+    "es": "Aplicación Xbox"
+   },
+   "desc": "xbox_app"
+  },
+  {
+   "pacote": "Microsoft.XboxGamingOverlay",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Barra de Jogos Xbox",
+    "en": "Xbox Game Bar",
+    "es": "Barra de juegos de Xbox"
+   },
+   "desc": "xbox_app"
+  },
+  {
+   "pacote": "Microsoft.XboxSpeechToTextOverlay",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Xbox Speech to Text",
+    "en": "Xbox Speech to Text",
+    "es": "Xbox Speech to Text"
+   },
+   "desc": "xbox_app"
+  },
+  {
+   "pacote": "Microsoft.WebMediaExtensions",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Extensões de Mídia da Web",
+    "en": "Web Media Extensions",
+    "es": "Extensiones multimedia web"
+   },
+   "desc": "codec"
+  },
+  {
+   "pacote": "Microsoft.HEIFImageExtension",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Extensões de Imagem HEIF",
+    "en": "HEIF Image Extensions",
+    "es": "Extensiones de imagen HEIF"
+   },
+   "desc": "codec"
+  },
+  {
+   "pacote": "Microsoft.WebpImageExtension",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Extensões de Imagem WebP",
+    "en": "WebP Image Extensions",
+    "es": "Extensiones de imagen WebP"
+   },
+   "desc": "codec"
+  },
+  {
+   "pacote": "Microsoft.VP9VideoExtensions",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Extensões de Vídeo VP9",
+    "en": "VP9 Video Extensions",
+    "es": "Extensiones de vídeo VP9"
+   },
+   "desc": "codec"
+  },
+  {
+   "pacote": "NVIDIACorp.NVIDIAControlPanel",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Painel de Controle NVIDIA",
+    "en": "NVIDIA Control Panel",
+    "es": "Panel de control de NVIDIA"
+   },
+   "desc": "gpu_audio"
+  },
+  {
+   "pacote": "RealtekSemiconductorCorp.RealtekAudioControl",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Realtek Audio Control",
+    "en": "Realtek Audio Control",
+    "es": "Realtek Audio Control"
+   },
+   "desc": "gpu_audio"
+  },
+  {
+   "pacote": "AppUp.IntelGraphicsExperience",
+   "grupo": "nao_recomendado",
+   "nome": {
+    "pt-BR": "Intel Graphics Command Center",
+    "en": "Intel Graphics Command Center",
+    "es": "Intel Graphics Command Center"
+   },
+   "desc": "gpu_audio"
+  },
+  {
+   "pacote": "Microsoft.WindowsStore",
+   "grupo": "protegido",
+   "nome": "Microsoft Store",
+   "desc": "p_store"
+  },
+  {
+   "pacote": "Microsoft.StorePurchaseApp",
+   "grupo": "protegido",
+   "nome": {
+    "pt-BR": "Compras da Store",
+    "en": "Store Purchase App",
+    "es": "Compras de la Store"
+   },
+   "desc": "p_store"
+  },
+  {
+   "pacote": "Microsoft.DesktopAppInstaller",
+   "grupo": "protegido",
+   "nome": {
+    "pt-BR": "Instalador de Aplicativo (winget)",
+    "en": "App Installer (winget)",
+    "es": "Instalador de aplicación (winget)"
+   },
+   "desc": "p_store"
+  },
+  {
+   "pacote": "Microsoft.VCLibs*",
+   "grupo": "protegido",
+   "nome": "Visual C++ Runtime (VCLibs)",
+   "desc": "p_runtime"
+  },
+  {
+   "pacote": "Microsoft.UI.Xaml*",
+   "grupo": "protegido",
+   "nome": "UI Xaml",
+   "desc": "p_runtime"
+  },
+  {
+   "pacote": "Microsoft.NET.Native*",
+   "grupo": "protegido",
+   "nome": ".NET Native",
+   "desc": "p_runtime"
+  },
+  {
+   "pacote": "Microsoft.WindowsAppRuntime*",
+   "grupo": "protegido",
+   "nome": "Windows App Runtime",
+   "desc": "p_runtime"
+  },
+  {
+   "pacote": "Microsoft.XboxIdentityProvider",
+   "grupo": "protegido",
+   "nome": "Xbox Identity Provider",
+   "desc": "p_xbox"
+  },
+  {
+   "pacote": "Microsoft.XboxGameCallableUI",
+   "grupo": "protegido",
+   "nome": "Xbox Game Callable UI",
+   "desc": "p_xbox"
+  },
+  {
+   "pacote": "Microsoft.Xbox.TCUI",
+   "grupo": "protegido",
+   "nome": "Xbox TCUI",
+   "desc": "p_xbox"
+  },
+  {
+   "pacote": "Microsoft.SecHealthUI",
+   "grupo": "protegido",
+   "nome": {
+    "pt-BR": "Segurança do Windows",
+    "en": "Windows Security",
+    "es": "Seguridad de Windows"
+   },
+   "desc": "p_security"
+  },
+  {
+   "pacote": "Microsoft.Windows.ShellExperienceHost",
+   "grupo": "protegido",
+   "nome": "Shell Experience Host",
+   "desc": "p_shell"
+  },
+  {
+   "pacote": "Microsoft.Windows.StartMenuExperienceHost",
+   "grupo": "protegido",
+   "nome": "Start Menu Experience Host",
+   "desc": "p_shell"
+  },
+  {
+   "pacote": "Microsoft.Windows.Search",
+   "grupo": "protegido",
+   "nome": {
+    "pt-BR": "Pesquisa do Windows",
+    "en": "Windows Search",
+    "es": "Búsqueda de Windows"
+   },
+   "desc": "p_shell"
+  },
+  {
+   "pacote": "MicrosoftWindows.Client*",
+   "grupo": "protegido",
+   "nome": "Windows Client (shell)",
+   "desc": "p_shell"
+  },
+  {
+   "pacote": "Microsoft.Windows.CloudExperienceHost",
+   "grupo": "protegido",
+   "nome": "Cloud Experience Host",
+   "desc": "p_account"
+  },
+  {
+   "pacote": "Microsoft.AAD.BrokerPlugin",
+   "grupo": "protegido",
+   "nome": "AAD Broker Plugin",
+   "desc": "p_account"
+  },
+  {
+   "pacote": "Microsoft.AccountsControl",
+   "grupo": "protegido",
+   "nome": {
+    "pt-BR": "Controle de Contas",
+    "en": "Accounts Control",
+    "es": "Control de cuentas"
+   },
+   "desc": "p_account"
+  },
+  {
+   "pacote": "Microsoft.LockApp",
+   "grupo": "protegido",
+   "nome": {
+    "pt-BR": "Tela de Bloqueio",
+    "en": "Lock Screen",
+    "es": "Pantalla de bloqueo"
+   },
+   "desc": "p_shell"
+  },
+  {
+   "pacote": "windows.immersivecontrolpanel",
+   "grupo": "protegido",
+   "nome": {
+    "pt-BR": "Configurações",
+    "en": "Settings",
+    "es": "Configuración"
+   },
+   "desc": "p_shell"
+  }
+ ]
+}

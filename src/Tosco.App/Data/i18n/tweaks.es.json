@@ -1903,6 +1903,566 @@
     "rede_ping": "Ninguno",
     "ram_cpu": "Más espacio en disco ocupado por la caché de shaders (puede llegar a varios GB); sin impacto en RAM/CPU"
    }
+  },
+  "priv_tailored_experiences": {
+   "titulo": "Desactivar experiencias personalizadas con datos de diagnóstico",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Escribe TailoredExperiencesWithDiagnosticDataEnabled=0 en el perfil del usuario para que Windows no use tus datos de diagnóstico para sugerir consejos, anuncios y recomendaciones personalizadas.",
+   "o_que_nao_faz": "No desactiva la telemetría de Windows ni impide la recopilación de datos de diagnóstico; solo deja de usarlos para personalizar sugerencias.",
+   "ganho_real": "Placebo para el rendimiento: menos sugerencias personalizadas según tu uso; ninguna mejora en juegos.",
+   "quando_usar": "Úsalo si no quieres que Windows personalice consejos y anuncios según tu uso.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_lockscreen_tips": {
+   "titulo": "Quitar consejos y curiosidades de la pantalla de bloqueo",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Desactiva los consejos y curiosidades superpuestos a la imagen de la pantalla de bloqueo (RotatingLockScreenOverlayEnabled y SubscribedContent-338387Enabled).",
+   "o_que_nao_faz": "No cambia ni quita la imagen de Windows Spotlight; solo elimina los textos de consejos y anuncios encima.",
+   "ganho_real": "Placebo para el rendimiento: pantalla de bloqueo sin textos promocionales.",
+   "quando_usar": "Úsalo si la pantalla de bloqueo muestra consejos y publicidad que no quieres ver.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_settings_suggestions": {
+   "titulo": "Quitar contenido sugerido de la aplicación Configuración",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Desactiva los bloques de sugerencias y promociones que aparecen en la aplicación Configuración (SubscribedContent-338393, 353694 y 353696).",
+   "o_que_nao_faz": "No elimina opciones reales de configuración ni desactiva Microsoft Store; solo quita las tarjetas de sugerencia.",
+   "ganho_real": "Placebo para el rendimiento: una aplicación Configuración más limpia, sin ofertas ni consejos patrocinados.",
+   "quando_usar": "Úsalo si ves ofertas y sugerencias dentro de la aplicación Configuración.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_welcome_experience": {
+   "titulo": "Desactivar pantallas de bienvenida y \"termina de configurar tu PC\"",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Desactiva la experiencia de bienvenida tras las actualizaciones y el recordatorio para terminar la configuración (SubscribedContent-310093Enabled y ScoobeSystemSettingEnabled).",
+   "o_que_nao_faz": "No bloquea las actualizaciones de Windows ni elimina funciones; solo evita pantallas promocionales tras actualizar.",
+   "ganho_real": "Placebo para el rendimiento: menos pantallas de bienvenida que interrumpen el uso tras las actualizaciones.",
+   "quando_usar": "Úsalo si Windows insiste en mostrar pantallas de bienvenida tras las actualizaciones.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_start_sponsored": {
+   "titulo": "Quitar avisos de cuenta y ofertas del Inicio y del Explorador",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Desactiva las notificaciones de cuenta en el menú Inicio (Start_AccountNotifications) y los avisos de proveedores de sincronización en el Explorador (ShowSyncProviderNotifications).",
+   "o_que_nao_faz": "No cierra tu cuenta de Microsoft ni desinstala OneDrive; solo quita avisos y ofertas.",
+   "ganho_real": "Placebo para el rendimiento: menos avisos de cuenta y publicidad de almacenamiento en la nube.",
+   "quando_usar": "Úsalo si el Inicio o el Explorador muestran avisos de cuenta u ofertas de almacenamiento.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_start_track_apps": {
+   "titulo": "No rastrear las aplicaciones abiertas para el Inicio",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Escribe Start_TrackProgs=0 para que Windows deje de registrar qué programas abres y con qué frecuencia, usado en la lista de \"más usados\" del Inicio.",
+   "o_que_nao_faz": "No borra el historial ya registrado y no afecta a la telemetría de diagnóstico de Windows.",
+   "ganho_real": "Placebo para el rendimiento: menos rastros locales de uso; la lista de más usados deja de actualizarse.",
+   "quando_usar": "Úsalo si prefieres que Windows no registre qué programas abres.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_language_list": {
+   "titulo": "Impedir que los sitios web vean tu lista de idiomas",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Escribe HttpAcceptLanguageOptOut=1 para que Windows no comparta con los sitios web la lista de idiomas instalados, que la usan para personalizar contenido.",
+   "o_que_nao_faz": "No cambia el idioma del navegador ni de Windows; solo impide compartir la lista completa de idiomas.",
+   "ganho_real": "Placebo para el rendimiento: algo menos de rastreo por navegador; ningún efecto en juegos.",
+   "quando_usar": "Úsalo si quieres reducir la información que los sitios web reciben de tu PC.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_input_personalization": {
+   "titulo": "Desactivar la recopilación de escritura y manuscrito para personalización",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Activa RestrictImplicitInkCollection y RestrictImplicitTextCollection y desactiva HarvestContacts y la directiva de privacidad de personalización, para que Windows no aprenda de lo que escribes.",
+   "o_que_nao_faz": "No desactiva el teclado, la corrección ortográfica básica ni el dictado; solo la recopilación para mejorar sugerencias.",
+   "ganho_real": "Placebo para el rendimiento: menos datos de escritura aprendidos localmente; las sugerencias del teclado pueden ser menos precisas.",
+   "quando_usar": "Úsalo si no quieres que Windows aprenda de lo que escribes.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_online_speech": {
+   "titulo": "Desactivar el reconocimiento de voz en línea",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Escribe HasAccepted=0 en OnlineSpeechPrivacy, lo que desactiva el reconocimiento de voz en la nube; el audio deja de enviarse a Microsoft con ese fin.",
+   "o_que_nao_faz": "No desactiva el micrófono ni el chat de voz de los juegos; solo el dictado y la voz en la nube de Windows.",
+   "ganho_real": "Placebo para el rendimiento: menos audio enviado a la nube; el dictado por voz (Win+H) puede dejar de funcionar.",
+   "quando_usar": "Úsalo si no usas el dictado por voz y prefieres que ningún audio vaya a la nube.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_search_highlights": {
+   "titulo": "Desactivar los aspectos destacados de búsqueda (ilustraciones y noticias)",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Escribe IsDynamicSearchBoxEnabled=0 para que el cuadro de búsqueda deje de mostrar ilustraciones, efemérides y contenido web como \"destacados\".",
+   "o_que_nao_faz": "No desactiva la búsqueda local de archivos y apps; solo los destacados dinámicos que vienen de la web.",
+   "ganho_real": "Placebo para el rendimiento: cuadro de búsqueda sin contenido promocional de la web.",
+   "quando_usar": "Úsalo si la búsqueda de Windows muestra imágenes y noticias que no pediste.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_search_cloud": {
+   "titulo": "Búsqueda de Windows solo en el PC (sin nube ni historial del dispositivo)",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Desactiva la búsqueda en contenido en la nube de la cuenta Microsoft y de trabajo/escuela y el historial de búsquedas del dispositivo (IsMSACloudSearchEnabled, IsAADCloudSearchEnabled e IsDeviceSearchHistoryEnabled).",
+   "o_que_nao_faz": "No desactiva la indexación local ni el servicio Windows Search; solo la búsqueda en la nube y el historial.",
+   "ganho_real": "Placebo para el rendimiento: resultados de búsqueda sin contenido de cuentas en la nube; menos historial guardado.",
+   "quando_usar": "Úsalo si quieres que la búsqueda de Windows mire solo lo que hay en este PC.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_notification_suggestions": {
+   "titulo": "Desactivar las notificaciones de sugerencias de Windows",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Desactiva el canal de notificaciones Windows.SystemToast.Suggested, que Windows usa para sugerir funciones y aplicaciones en avisos de notificación.",
+   "o_que_nao_faz": "No desactiva las notificaciones de aplicaciones, las alertas de seguridad ni los avisos de Windows Update.",
+   "ganho_real": "Placebo para el rendimiento: menos avisos de sugerencias que interrumpen la pantalla, incluso en juegos con ventana.",
+   "quando_usar": "Úsalo si Windows muestra avisos con consejos y sugerencias que no quieres.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_clipboard_cloud": {
+   "titulo": "Desactivar la sincronización del portapapeles entre dispositivos",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Establece la directiva AllowCrossDeviceClipboard=0, que impide enviar el contenido copiado a la nube de Microsoft para pegarlo en otros dispositivos.",
+   "o_que_nao_faz": "No desactiva el historial local del portapapeles (Win+V) ni el copiar y pegar normal.",
+   "ganho_real": "Placebo para el rendimiento: las contraseñas y textos copiados dejan de sincronizarse con la nube.",
+   "quando_usar": "Úsalo si copias datos sensibles y no quieres que pasen por la nube.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_copilot_button": {
+   "titulo": "Ocultar el botón de Copilot en la barra de tareas",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Escribe ShowCopilotButton=0 para quitar el botón de Copilot de la barra de tareas. Copilot sigue instalado y se puede abrir de otras formas.",
+   "o_que_nao_faz": "No desinstala ni bloquea Copilot; para desactivarlo del todo usa el ajuste de directiva de Copilot.",
+   "ganho_real": "Placebo para el rendimiento: una barra de tareas más limpia, sin el icono del asistente de IA.",
+   "quando_usar": "Úsalo si no usas Copilot y quieres una barra de tareas más limpia.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_edge_ai": {
+   "titulo": "Desactivar las funciones de IA y la barra lateral en Edge",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Define directivas de Edge (HubsSidebarEnabled, Microsoft365CopilotChatIconEnabled, ComposeInlineEnabled y EdgeShoppingAssistantEnabled) para desactivar la barra lateral, Copilot, la escritura asistida por IA y el asistente de compras.",
+   "o_que_nao_faz": "No desinstala Edge ni afecta a otros navegadores. Con directivas, Edge puede mostrar \"administrado por tu organización\".",
+   "ganho_real": "Placebo para el rendimiento: Edge sin funciones de IA y sin barra lateral; un navegador más ligero.",
+   "quando_usar": "Úsalo si Edge es tu navegador y no quieres las funciones de IA ni la barra lateral.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_edge_telemetry": {
+   "titulo": "Reducir la telemetría y los informes de Edge",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Define directivas de Edge (MetricsReportingEnabled, PersonalizationReportingEnabled y UserFeedbackAllowed) para dejar de enviar métricas de uso, personalización por historial y peticiones de opinión.",
+   "o_que_nao_faz": "No impide la navegación ni la sincronización de la cuenta; no afecta a la telemetría del propio Windows.",
+   "ganho_real": "Placebo para el rendimiento: menos datos de uso del navegador enviados a Microsoft.",
+   "quando_usar": "Úsalo si navegas con Edge y quieres reducir lo que informa sobre tu uso.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_paint_ai": {
+   "titulo": "Desactivar las funciones de IA de Paint",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Define las directivas de Paint DisableCocreator, DisableGenerativeFill y DisableImageCreator, que desactivan la generación de imágenes y el relleno generativo con IA.",
+   "o_que_nao_faz": "No quita Paint ni las herramientas de dibujo normales. En versiones de Paint sin estas directivas no cambia nada.",
+   "ganho_real": "Placebo para el rendimiento: Paint sin funciones de IA en la nube.",
+   "quando_usar": "Úsalo si no quieres funciones de IA en Paint que envíen imágenes o instrucciones a la nube.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_notepad_ai": {
+   "titulo": "Desactivar las funciones de IA del Bloc de notas",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Define la directiva DisableAIFeatures=1 del Bloc de notas, que desactiva las funciones de escritura y resumen con IA de la aplicación.",
+   "o_que_nao_faz": "No quita el Bloc de notas ni cambia la edición de texto; en versiones sin esta directiva no cambia nada.",
+   "ganho_real": "Placebo para el rendimiento: Bloc de notas sin botones de IA que envían tu texto a la nube.",
+   "quando_usar": "Úsalo si no quieres que el Bloc de notas ofrezca funciones de IA con tu texto.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "priv_spotlight_desktop": {
+   "titulo": "Quitar el icono de Windows Spotlight del escritorio",
+   "justificativa_classificacao": "No cambia FPS, latencia ni rendimiento en juegos: el beneficio es la privacidad (menos datos recogidos o enviados). Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: más privacidad",
+   "o_que_faz": "Define DisableSpotlightCollectionOnDesktop=1 en la directiva del usuario, que quita el icono \"Más información sobre esta imagen\" de Spotlight del escritorio.",
+   "o_que_nao_faz": "No cambia tu fondo de pantalla actual ni desactiva Spotlight en la pantalla de bloqueo.",
+   "ganho_real": "Placebo para el rendimiento: un escritorio sin el icono promocional de Spotlight.",
+   "quando_usar": "Úsalo si Spotlight colocó un icono de imagen en tu escritorio.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_show_hidden_files": {
+   "titulo": "Mostrar archivos y carpetas ocultos",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe Hidden=1 en las opciones del Explorador de archivos para mostrar archivos y carpetas marcados como ocultos. Los archivos protegidos del sistema siguen ocultos.",
+   "o_que_nao_faz": "No muestra archivos protegidos del sistema ni cambia permisos; solo la visualización.",
+   "ganho_real": "Placebo para el rendimiento: facilita encontrar carpetas de configuración y de juegos (AppData, ProgramData).",
+   "quando_usar": "Úsalo si necesitas acceder a carpetas ocultas como AppData o ProgramData.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_open_this_pc": {
+   "titulo": "Abrir el Explorador en \"Este equipo\"",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe LaunchTo=1 para que el Explorador de archivos se abra en \"Este equipo\" (unidades) en lugar de Inicio/Acceso rápido. Es alternativa al ajuste \"abrir en Descargas\".",
+   "o_que_nao_faz": "No cambia el contenido de las carpetas. Si el ajuste de Descargas está activo, prevalece el último aplicado.",
+   "ganho_real": "Placebo para el rendimiento: va directo a las unidades al abrir el Explorador.",
+   "quando_usar": "Úsalo si prefieres ver las unidades en lugar del Inicio al abrir el Explorador.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_open_downloads": {
+   "titulo": "Abrir el Explorador en la carpeta \"Descargas\"",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe LaunchTo=3 para que el Explorador de archivos se abra directamente en Descargas. Es alternativa al ajuste \"abrir en Este equipo\".",
+   "o_que_nao_faz": "No mueve ni borra archivos. Si el ajuste de Este equipo está activo, prevalece el último aplicado.",
+   "ganho_real": "Placebo para el rendimiento: abre directo donde están tus instaladores y archivos descargados.",
+   "quando_usar": "Úsalo si abres el Explorador casi siempre para coger algo descargado.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_hide_gallery": {
+   "titulo": "Ocultar \"Galería\" del panel del Explorador",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe System.IsPinnedToNameSpaceTree=0 en la clase de la Galería, quitando ese elemento del panel de navegación del Explorador de archivos.",
+   "o_que_nao_faz": "No borra fotos ni la carpeta Imágenes; solo oculta el acceso directo a Galería del panel.",
+   "ganho_real": "Placebo para el rendimiento: un panel de navegación del Explorador más ligero.",
+   "quando_usar": "Úsalo si no usas la Galería y quieres un panel del Explorador más limpio.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_hide_home": {
+   "titulo": "Ocultar \"Inicio\" del panel del Explorador",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe System.IsPinnedToNameSpaceTree=0 en la clase de Inicio, quitando ese elemento del panel de navegación del Explorador de archivos.",
+   "o_que_nao_faz": "No borra el Acceso rápido ni tus archivos. Si el Explorador se abre en Inicio, combínalo con el ajuste de abrir en Este equipo.",
+   "ganho_real": "Placebo para el rendimiento: un panel de navegación del Explorador más ligero.",
+   "quando_usar": "Úsalo si no usas la página de Inicio del Explorador.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_hide_network_nav": {
+   "titulo": "Ocultar \"Red\" del panel del Explorador",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe System.IsPinnedToNameSpaceTree=0 en la clase de la carpeta Red, intentando quitar ese elemento del panel de navegación del Explorador de archivos.",
+   "o_que_nao_faz": "No desactiva la red ni el uso compartido. En algunas versiones el Explorador ignora esta clave y el elemento sigue visible.",
+   "ganho_real": "Placebo para el rendimiento: un panel del Explorador sin el elemento Red, cuando la versión respeta la clave.",
+   "quando_usar": "Úsalo si no accedes a carpetas de red y quieres un panel más limpio; comprueba el resultado tras reiniciar el Explorador.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_taskbar_align_left": {
+   "titulo": "Alinear la barra de tareas y el Inicio a la izquierda",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe TaskbarAl=0 para que los iconos de la barra de tareas y el botón Inicio queden a la izquierda, como en Windows 10.",
+   "o_que_nao_faz": "No cambia el menú Inicio en sí ni las apps ancladas; solo la posición de los iconos.",
+   "ganho_real": "Placebo para el rendimiento: una posición del Inicio predecible, igual que en Windows 10.",
+   "quando_usar": "Úsalo si prefieres el Inicio en la esquina izquierda.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_hide_taskbar_search": {
+   "titulo": "Ocultar el cuadro de búsqueda de la barra de tareas",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe SearchboxTaskbarMode=0 para quitar el cuadro/icono de búsqueda de la barra de tareas. La búsqueda sigue disponible al escribir en el Inicio.",
+   "o_que_nao_faz": "No desactiva la búsqueda de Windows ni el servicio de indexación.",
+   "ganho_real": "Placebo para el rendimiento: más espacio libre en la barra de tareas.",
+   "quando_usar": "Úsalo si siempre buscas desde el Inicio y quieres espacio en la barra de tareas.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_hide_task_view": {
+   "titulo": "Ocultar el botón Vista de tareas de la barra de tareas",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe ShowTaskViewButton=0 para quitar el botón Vista de tareas de la barra de tareas. El atajo Win+Tab sigue funcionando.",
+   "o_que_nao_faz": "No desactiva los escritorios virtuales ni el atajo Win+Tab.",
+   "ganho_real": "Placebo para el rendimiento: una barra de tareas con menos botones.",
+   "quando_usar": "Úsalo si no pulsas ese botón y prefieres la barra más limpia.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_hide_taskbar_widgets": {
+   "titulo": "Ocultar el botón de Widgets de la barra de tareas",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe TaskbarDa=0 para quitar el botón de Widgets (clima y noticias) de la barra de tareas. Para desactivar la función por directiva, usa el ajuste de Widgets del catálogo.",
+   "o_que_nao_faz": "No detiene el proceso de Widgets ni su uso de datos; en algunas compilaciones Windows protege esta clave y el botón puede volver.",
+   "ganho_real": "Placebo para el rendimiento: una barra de tareas sin el botón de clima y noticias.",
+   "quando_usar": "Úsalo si solo quieres ocultar el botón sin tocar directivas.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_taskbar_end_task": {
+   "titulo": "Añadir \"Finalizar tarea\" al clic derecho de la barra de tareas",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe TaskbarEndTask=1 en la configuración de desarrollador para que el menú contextual de una app en la barra de tareas incluya \"Finalizar tarea\", que cierra el programa al instante.",
+   "o_que_nao_faz": "No protege contra la pérdida de datos: el programa se cierra sin guardar. Requiere Windows 11 22H2 actualizado o posterior.",
+   "ganho_real": "Placebo para el rendimiento: cierra juegos y programas bloqueados sin abrir el Administrador de tareas.",
+   "quando_usar": "Úsalo si juegos o programas se bloquean a menudo y quieres una forma rápida de cerrarlos.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_disable_snap_assist": {
+   "titulo": "Desactivar las sugerencias de Snap Assist y el menú de ajuste",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe SnapAssist=0, EnableSnapAssistFlyout=0 y EnableSnapBar=0 para dejar de sugerir otras ventanas al ajustar una y ocultar el menú de diseños al pasar sobre el botón maximizar.",
+   "o_que_nao_faz": "No impide ajustar ventanas (arrastrar al borde o Win+flechas); solo las sugerencias y el menú de diseños.",
+   "ganho_real": "Placebo para el rendimiento: menos ventanas emergentes al organizar ventanas; útil con juegos en ventana sin bordes.",
+   "quando_usar": "Úsalo si Snap Assist estorba al mover ventanas.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_start_hide_recommendations": {
+   "titulo": "Ocultar recomendaciones y archivos recientes del Inicio",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe Start_IrisRecommendations=0 y Start_TrackDocs=0 para que el menú Inicio deje de mostrar consejos y elementos recomendados y de registrar documentos recientes en la sección \"Recomendado\".",
+   "o_que_nao_faz": "No quita la sección Recomendado del diseño ni borra el historial existente; solo reduce lo que entra en ella.",
+   "ganho_real": "Placebo para el rendimiento: un menú Inicio con menos elementos y sin rastro de archivos recientes.",
+   "quando_usar": "Úsalo si el Inicio muestra recomendaciones o archivos recientes que no quieres ver.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_quick_access_no_recent": {
+   "titulo": "Acceso rápido sin archivos recientes ni carpetas frecuentes",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe ShowRecent=0 y ShowFrequent=0 para que el Explorador de archivos deje de listar archivos recientes y carpetas frecuentes en el Acceso rápido.",
+   "o_que_nao_faz": "No borra el historial que ya existe ni desactiva el Acceso rápido; solo deja de rellenarlo.",
+   "ganho_real": "Placebo para el rendimiento: menos rastros de lo que abriste, visibles para quien use el PC.",
+   "quando_usar": "Úsalo si compartes el PC o no quieres tu historial reciente a la vista.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_phone_link_start": {
+   "titulo": "Quitar el panel de Phone Link del menú Inicio",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Escribe RightCompanionToggledOpen=0 para contraer el panel lateral del móvil (Phone Link) en el menú Inicio de Windows 11 24H2 o posterior.",
+   "o_que_nao_faz": "No desinstala Phone Link ni desvincula el móvil; solo contrae el panel en el Inicio.",
+   "ganho_real": "Placebo para el rendimiento: un menú Inicio más compacto, sin el panel del móvil.",
+   "quando_usar": "Úsalo si no vinculas el móvil al PC y quieres un Inicio más limpio.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
+  },
+  "ui_onedrive_startup": {
+   "titulo": "Impedir que OneDrive se inicie con Windows",
+   "justificativa_classificacao": "No mejora FPS ni latencia: es una preferencia de interfaz y una comodidad. Por eso se clasifica con honestidad como placebo para el rendimiento.",
+   "impacto_badge": "Ninguno en FPS: comodidad de uso",
+   "o_que_faz": "Marca la entrada de inicio de OneDrive como desactivada en StartupApproved\\Run, igual que desactivarla en Configuración > Aplicaciones > Inicio. No desinstala nada.",
+   "o_que_nao_faz": "No desinstala OneDrive ni borra los archivos sincronizados; la sincronización solo empieza cuando abras OneDrive.",
+   "ganho_real": "Placebo para el rendimiento: un proceso menos al iniciar y menos uso de disco/red en segundo plano al encender el PC.",
+   "quando_usar": "Úsalo si no usas OneDrive y no quieres que sincronice al encender el PC.",
+   "metricas": {
+    "fps_medio": "0% (sin efecto en FPS)",
+    "fps_1_low": "Ninguno",
+    "input_lag": "Ninguno",
+    "rede_ping": "Ninguno",
+    "ram_cpu": "Ninguno medible"
+   }
   }
  }
 }

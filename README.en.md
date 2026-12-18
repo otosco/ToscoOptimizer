@@ -24,7 +24,7 @@ Every tweak says what it does, what it does NOT do, and how much real gain to ex
 Most "optimizers" sell quantity: hundreds of tweaks, without telling you which ones matter. Tosco does the opposite: **full transparency per tweak**.
 
 - **What it does / what it does NOT do / real gain / when to use / metrics**: every card answers this with specific text (the validator rejects generic text).
-- **Honest gain classification**: `ganho_comprovado` (proven gain), `marginal`, `placebo` or `risco_seguranca` (security risk), each with a justification. In the 119-tweak catalog: **3 proven gain, 62 marginal, 51 placebo, 3 security risk**. We tell the user to their face, and the UI filters by classification.
+- **Honest gain classification**: `ganho_comprovado` (proven gain), `marginal`, `placebo` or `risco_seguranca` (security risk), each with a justification. In the 154-tweak catalog: **3 proven gain, 62 marginal, 86 placebo, 3 security risk**. We tell the user to their face, and the UI filters by classification.
 - **Atomic backup and full revert**: the original value of every target (including "did not exist") is captured before the first change and restored on revert. There is a "Restore factory defaults" button on the Dashboard.
 - **Anti-cheat Safe Mode** (Vanguard, FACEIT, Easy Anti-Cheat, BattlEye): hides and blocks tweaks that touch HVCI, VBS, CPU mitigations, TPM, DEP, CFG or test-signing, and asks for extra confirmation on the others when an anti-cheat is detected.
 - **Snapshot Extractor**: capture the Windows state, run another tool, compare. Tosco shows what it really changed, filters noise, flags known placebos and exports the valid keys as new tweaks.
@@ -45,6 +45,16 @@ Most "optimizers" sell quantity: hundreds of tweaks, without telling you which o
 - **Export report**: self-contained HTML and/or Markdown (in 3 languages), without user name, machine name, serial or personal paths.
 - Command line: `Tosco.exe --diagnose` and `Tosco.exe --measure [--label before|after] [--no-save]`.
 
+## What is new in v1.4.0
+
+- **Apps tab**: detects (via `Get-AppxPackage`) and removes Windows preinstalled apps for your user only. Three groups (Safe, Optional, Not recommended), a checkbox per app, essential apps protected (Store, runtimes, Xbox Identity, system shell, Windows Security) and a list of what Tosco removed, with **Reinstall** and **Open in Store**. Removal is **only partly reversible** (app data may be lost) and the UI says so before you confirm.
+- **Privacy & AI** (19 tweaks) and **Interface & Start** (16 tweaks): ads and suggestions, cloud search, Copilot/Edge/Paint/Notepad, Explorer, Start menu and taskbar. They are classified as `placebo` for performance on purpose: the value is privacy and comfort, not FPS. Those that touch Explorer say they need an Explorer restart or logoff.
+- **Preview (dry run)**: before applying or reverting, see current value -> target value for each item, without writing anything.
+- **Export and import profile** as JSON: carry your selection to another PC (unknown or incompatible ids are skipped).
+- **New interface**: SVG icons, dark and light theme, global search (Ctrl+K), filters (category, classification, risk, anti-cheat, applied or not), a side detail panel (what it does, what it does NOT do, real gain, when to use, how to revert), a selection summary bar and a first-run tour.
+- **3 languages** (Português, English, Español) with a visible selector; the whole catalog and UI are translated.
+- Total: **154 tweaks** (3 `ganho_comprovado`, 62 `marginal`, 86 `placebo`, 3 `risco_seguranca`) in 8 categories: debloat 41, GPU 23, privacy 19, interface 16, CPU 15, network 15, kernel 13, input 12.
+
 ## Screenshots
 
 | | |
@@ -53,16 +63,22 @@ Most "optimizers" sell quantity: hundreds of tweaks, without telling you which o
 | ![Expanded card: what it does, what it does not do, real gain](docs/screenshots/card.en.png) **Card: what it does / does NOT do / real gain** | ![Temporary cache cleanup](docs/screenshots/cache.png) **Cache cleanup with measured sizes** |
 | ![Snapshot extractor](docs/screenshots/extractor.en.png) **Snapshot Extractor** | ![Ready-made profiles](docs/screenshots/profiles.png) **Ready-made profiles and full revert** |
 
+| | |
+|---|---|
+| ![Apps tab](docs/screenshots/apps.en.png) **Apps: removal with groups and protection** | ![Detail panel](docs/screenshots/detail.png) **Tweak detail panel** |
+| ![System diagnostic](docs/screenshots/analise.png) **Diagnostic** | ![Before/after measurement](docs/screenshots/medicao.png) **Before/after measurement** |
+| ![Light theme with selection bar](docs/screenshots/light.png) **Light theme and selection bar** | ![Dashboard in Spanish](docs/screenshots/dashboard.es.png) **Spanish** |
+
 Some screenshots are in Portuguese (the default language); see also the [Portuguese dashboard](docs/screenshots/dashboard.png).
 
 ## Installation
 
-1. Open the [**Releases**](https://github.com/otosco/ToscoOptimizer/releases/latest) tab and download `Tosco.exe` (version v1.3.0).
+1. Open the [**Releases**](https://github.com/otosco/ToscoOptimizer/releases/latest) tab and download `Tosco.exe` (version v1.4.0).
 2. Check the hash (optional, recommended):
    ```
    certutil -hashfile Tosco.exe SHA256
    ```
-   SHA256 of v1.3.0: `d9589f256d44ae7ec747ac2260675793973fb0e9fde2aa508198c79031b3976a`
+   SHA256 of v1.4.0: `3936abebd2e62d0c82ea0ced4690fd497624821866c1a2b6034d64e14209b4e4`
 3. Right-click `Tosco.exe` and choose **Run as administrator**. The manifest already requests administrator privileges.
 4. Windows may show a **SmartScreen** warning ("Windows protected your PC"): the executable is **not code-signed** (a signing certificate costs money) and it is a new file without reputation. If you trust the source and checked the hash, use "More info" and "Run anyway". If you would rather not, build it yourself (below).
 
@@ -74,13 +90,17 @@ This is not about any specific product and makes no security judgment about anyo
 
 1. **Inflated counts.** Every Registry value or variant counts as one "tweak", so "+1000 tweaks" becomes a few dozen distinct changes with a measurable effect. In our analysis, the EXM Tweaks manifest lists 695 items, of which roughly 215 to 230 are distinct tweaks after removing duplicates and aliases; the rest are BIOS items, fixes, cleanups and links.
 2. **Windows XP/7 placebos still on sale.** Nagle/`TcpNoDelay`, `NetworkThrottlingIndex`, `IRQ8Priority`, `IoPageLockLimit` and similar have no measured gain in current games (online games use UDP; modern Windows manages these things by itself). The current Atlas, for example, no longer applies several of them.
-3. **Real gain is concentrated in a few items.** In our 119-tweak catalog: 3 `ganho_comprovado`, 62 `marginal`, 51 `placebo`, 3 `risco_seguranca`. An honest tool would say so; ours does.
+3. **Real gain is concentrated in a few items.** In our 154-tweak catalog: 3 `ganho_comprovado`, 62 `marginal`, 86 `placebo`, 3 `risco_seguranca`. An honest tool would say so; ours does.
 4. **Opacity.** In some tools of the genre, scripts are downloaded from a server, with no diff of what will be applied, no reliable revert and, sometimes, telemetry or ads. In Tosco everything is local, visible on the card ("Technical detail") and reversible.
 5. **Tweaks that break anti-cheat sold as "boost".** Turning off VBS/HVCI and kernel mitigations can conflict with anti-cheats that require them on (the game may refuse to start), for doubtful gain. Here they are marked `risco_seguranca` and hidden by Anti-cheat Safe Mode.
 
 ### Open projects worth knowing
 
 We used them as research references (facts only: key, value, effect; no code or text was copied): [winutil](https://github.com/ChrisTitusTech/winutil), [Atlas](https://github.com/Atlas-OS/Atlas) and Exoptimizer. Thanks to the authors for their open work.
+
+## Inspirations
+
+Some v1.4.0 ideas (preinstalled app removal, privacy/AI and interface tweaks, exporting and importing settings) were inspired by the publicly described features of [Win11Debloat](https://github.com/Raphire/Win11Debloat) (MIT). We only read the public description; no script was run and no code or text was copied. Everything was reimplemented from scratch on Tosco's declarative engine, with backup, revert and honest classification. Thanks to the author.
 
 ## Building
 

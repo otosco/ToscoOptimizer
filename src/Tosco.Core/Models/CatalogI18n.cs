@@ -52,7 +52,7 @@ public static class CatalogI18n
         return new TweakDefinition
         {
             Id = t.Id, Categoria = t.Categoria, Risco = t.Risco, AnticheatSafe = t.AnticheatSafe, Classificacao = t.Classificacao,
-            Hardware = t.Hardware, BuildMinimo = t.BuildMinimo, RequerReinicio = t.RequerReinicio,
+            Hardware = t.Hardware, BuildMinimo = t.BuildMinimo, RequerReinicio = t.RequerReinicio, RequerLogoff = t.RequerLogoff,
             Verificar = t.Verificar, Aplicar = t.Aplicar, Reverter = t.Reverter, Personalizado = t.Personalizado,
             Titulo = Pick(x.Titulo, t.Titulo),
             JustificativaClassificacao = Pick(x.JustificativaClassificacao, t.JustificativaClassificacao),

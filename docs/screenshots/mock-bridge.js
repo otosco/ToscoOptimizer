@@ -2,14 +2,16 @@
    NAO faz parte do app: e injetada em tempo de execucao pelo serve-and-shoot.mjs.
    Todos os dados de hardware, caches e snapshot abaixo sao FICTICIOS (demonstracao).
    O catalogo de tweaks e o REAL (src/Tosco.App/Data/tweaks.json + traducoes).
-   Parametros da URL: ?lang=pt-BR|en  &shot=dashboard|catalog|filter|card|cache|extractor|profiles */
+   Parametros da URL: ?lang=pt-BR|en|es  &shot=dashboard|catalog|filter|card|detail|apps|analise|medicao|privacy|light|cache|extractor|profiles */
 (() => {
   const qs = new URLSearchParams(location.search);
   const lang = qs.get("lang") || "pt-BR";
   const shot = qs.get("shot") || "dashboard";
-  try { localStorage.setItem("tosco.lang", lang); } catch { /* ignore */ }
+  try { localStorage.setItem("tosco.lang", lang); localStorage.setItem("tosco.onboarded", "1"); localStorage.setItem("tosco.theme", qs.get("shot") === "light" ? "light" : "dark"); } catch { /* ignore */ }
   const EN = lang.toLowerCase().startsWith("en");
-  const T = (pt, en) => (EN ? en : pt);
+  const ES = lang.toLowerCase().startsWith("es");
+  // pt-BR, en, es; sem traducao para es cai no ingles.
+  const T = (pt, en, es) => (ES ? (es || en) : EN ? en : pt);
 
   const listeners = [];
   const wait = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -18,7 +20,7 @@
     if (CAT) return CAT;
     const base = (await (await fetch("/__data/tweaks.json")).json()).tweaks;
     let over = {};
-    if (EN) { try { over = (await (await fetch("/__data/i18n/tweaks.en.json")).json()).tweaks || {}; } catch { /* sem traducao */ } }
+    if (EN || ES) { try { over = (await (await fetch("/__data/i18n/tweaks." + (ES ? "es" : "en") + ".json")).json()).tweaks || {}; } catch { /* sem traducao */ } }
     CAT = base.map((b) => Object.assign({}, b, over[b.id] || {}));
     return CAT;
   }
@@ -107,6 +109,61 @@
         informativas: [ { chave: "k5", tipo: "BCD", nome: "useplatformtick", local: "{current}", antes: null, depois: "yes", motivo: T("Só informativo.", "Informational only.") } ] };
     },
     async snapshotExportar() { return { ok: true, caminho: "C:\\Users\\Usuario\\Documents\\tosco_custom_tweaks.json", adicionados: 2, ja_existentes: 0, ids: ["custom_gamemode", "custom_gamedvr"], aviso: "" }; },
+    async previsualizar(a) {
+      const cat = await catalogo();
+      const tws = (a.ids || []).map((id) => cat.find((x) => x.id === id)).filter(Boolean).map((tw, i) => ({
+        id: tw.id, titulo: tw.titulo, bloqueado: false, motivo: "", muda: i % 3 !== 2, requer_reinicio: !!tw.requer_reinicio, requer_logoff: !!tw.requer_logoff,
+        itens: (tw.aplicar || []).slice(0, 2).map((x) => ({ descricao: x.nome || x.tipo, atual: i % 3 !== 2 ? "1" : "0", alvo: "0", muda: i % 3 !== 2, erro: null })) }));
+      return { modo: a.modo, tweaks: tws, com_mudanca: tws.filter((x) => x.muda).length, sem_mudanca: tws.filter((x) => !x.muda).length, bloqueados: 0, requer_reinicio: false, requer_logoff: tws.some((x) => x.requer_logoff) };
+    },
+    async perfilExportar() { return { ok: true, caminho: "C:\\Users\\Usuario\\Documents\\meu_perfil.json", total: 6 }; },
+    async perfilImportar() { return { cancelado: true }; },
+    async appsListar() {
+      const ap = (g, pacote, nome, descricao, removivel = true) => ({ grupo: g, pacote, nome, descricao, removivel });
+      return { erro: null,
+        apps: [
+          ap("seguro", "Microsoft.BingNews", T("Notícias", "News", "Noticias"), T("Feed de notícias da Microsoft.", "Microsoft news feed.", "Feed de noticias de Microsoft.")),
+          ap("seguro", "Microsoft.BingWeather", T("Clima", "Weather", "El tiempo"), T("Previsão do tempo.", "Weather forecast.", "Previsión del tiempo.")),
+          ap("seguro", "Microsoft.GetHelp", T("Obter Ajuda", "Get Help", "Obtener ayuda"), T("Atalho para o suporte da Microsoft.", "Shortcut to Microsoft support.", "Acceso al soporte de Microsoft.")),
+          ap("seguro", "Microsoft.MicrosoftSolitaireCollection", "Solitaire Collection", T("Jogos de cartas com anúncios.", "Card games with ads.", "Juegos de cartas con anuncios.")),
+          ap("seguro", "Clipchamp.Clipchamp", "Clipchamp", T("Editor de vídeo da Microsoft.", "Microsoft video editor.", "Editor de vídeo de Microsoft.")),
+          ap("opcional", "Microsoft.Todos", "Microsoft To Do", T("Lista de tarefas sincronizada.", "Synced to-do list.", "Lista de tareas sincronizada.")),
+          ap("opcional", "Microsoft.WindowsMaps", T("Mapas", "Maps", "Mapas"), T("Mapas offline e rotas.", "Offline maps and routes.", "Mapas sin conexión y rutas.")),
+          ap("opcional", "Microsoft.YourPhone", "Phone Link", T("Integra o celular ao PC.", "Links your phone to the PC.", "Conecta el móvil al PC.")),
+          ap("nao_recomendado", "Microsoft.WindowsCalculator", T("Calculadora", "Calculator", "Calculadora"), T("Usada por muita gente no dia a dia.", "Used by many people daily.", "Usada a diario por mucha gente.")),
+          ap("nao_recomendado", "NVIDIACorp.NVIDIAControlPanel", T("Painel de Controle NVIDIA", "NVIDIA Control Panel", "Panel de control NVIDIA"), T("Necessário para configurar a placa de vídeo.", "Needed to configure the graphics card.", "Necesario para configurar la tarjeta gráfica."))
+        ],
+        protegidos: [
+          { pacote: "Microsoft.WindowsStore", nome: "Microsoft Store", descricao: T("Loja de apps; necessária para reinstalar.", "App store; needed to reinstall.", "Tienda de apps; necesaria para reinstalar.") },
+          { pacote: "Microsoft.SecHealthUI", nome: T("Segurança do Windows", "Windows Security", "Seguridad de Windows"), descricao: T("Antivírus e firewall.", "Antivirus and firewall.", "Antivirus y firewall.") }
+        ],
+        removidos: [ { pacote: "Microsoft.ZuneMusic", nome: "Media Player", familia: "Microsoft.ZuneMusic_8wekyb3d8bbwe", removido_em: "2026-12-01T10:00:00Z" } ] };
+    },
+    async appsPrevisualizar(a) { return { removidos: (a.pacotes || []).map((p) => p.split(".").pop()), ignorados: [] }; },
+    async appsRemover() { return { ok: true, removidos: [], ignorados: [], erros: [] }; },
+    async diagnosticoSistema() {
+      return { ambiente: { windowsNome: "Windows 11 Pro", cpu: "AMD Ryzen 5 5600X", ramGb: 32 },
+        resumo: { ok: 6, atencao: 2, problema: 0, pontosDeAtencao: 2 },
+        achados: [
+          { nivel: "atencao", titulo: T("Plano de energia equilibrado", "Balanced power plan", "Plan de energía equilibrado"), valor: T("Equilibrado", "Balanced", "Equilibrado"), explicacao: T("O plano ativo pode limitar o boost em cargas curtas. Efeito marginal e depende do jogo.", "The active plan may limit boost on short loads. Marginal effect, depends on the game.", "El plan activo puede limitar el boost en cargas cortas. Efecto marginal y depende del juego."),
+            detalhes: [T("Plano ativo: Equilibrado", "Active plan: Balanced", "Plan activo: Equilibrado")], acoes: [] },
+          { nivel: "atencao", titulo: T("Tempo ligado do PC", "PC uptime", "Tiempo encendido del PC"), valor: "18 d", explicacao: T("Muito tempo sem reiniciar acumula memória em cache. Reinicie antes de sessões longas.", "A long time without a restart builds up cached memory. Restart before long sessions.", "Mucho tiempo sin reiniciar acumula memoria en caché. Reinicia antes de sesiones largas."), detalhes: [], acoes: [] },
+          { nivel: "ok", titulo: T("Modo de jogo do Windows", "Windows Game Mode", "Modo de juego de Windows"), valor: T("Ligado", "On", "Activado"), explicacao: T("Nada a fazer aqui.", "Nothing to do here.", "Nada que hacer aquí."), detalhes: [], acoes: [] },
+          { nivel: "ok", titulo: T("Resolução do timer", "Timer resolution", "Resolución del temporizador"), valor: "0,5 ms", explicacao: T("Já está no valor mais fino.", "Already at the finest value.", "Ya está en el valor más fino."), detalhes: [], acoes: [] }
+        ], naoMedidos: [] };
+    },
+    async medicoesListar() {
+      const mk = (id, rot, dia, v) => ({ medicao: { id, rotulo: rot, dataUtc: "2026-12-" + dia + "T20:00:00Z", duracaoSeg: 14, timerAtualMs: 0.5, tweaksAtivos: [] },
+        itens: [ { nome: T("Latência do agendador", "Scheduler latency", "Latencia del planificador"), descricao: "", valor: v, unidade: "us", erro: 0.8, n: 120 }, { nome: T("Atraso de DPC", "DPC delay", "Retraso de DPC"), descricao: "", valor: v / 4, unidade: "us", erro: 0.3, n: 120 } ], notas: [] });
+      return [ mk("m2", "depois", "12", 61.2), mk("m1", "antes", "11", 74.9) ];
+    },
+    async medicoesComparar() {
+      return { comparacao: { rotuloAntes: "antes", rotuloDepois: "depois", dataAntes: "2026-12-11T20:00:00Z", dataDepois: "2026-12-12T20:00:00Z",
+        conclusao: T("Houve melhora acima da margem de erro em 2 métricas.", "There was an improvement beyond the margin of error in 2 metrics.", "Hubo mejora por encima del margen de error en 2 métricas."),
+        melhorou: 2, piorou: 0, dentroDaMargem: 0, avisos: [T("Meça de novo em condições idênticas para confirmar.", "Measure again under identical conditions to confirm.", "Mide de nuevo en condiciones idénticas para confirmar.")],
+        itens: [ { nome: T("Latência do agendador", "Scheduler latency", "Latencia del planificador"), descricao: "", unidade: "us", antes: 74.9, depois: 61.2, delta: -13.7, deltaPct: -18.3, margem: 1.6, veredito: "melhorou" },
+                 { nome: T("Atraso de DPC", "DPC delay", "Retraso de DPC"), descricao: "", unidade: "us", antes: 18.7, depois: 15.3, delta: -3.4, deltaPct: -18.2, margem: 0.6, veredito: "melhorou" } ] } };
+    },
     async boosterJogos() { return []; },
     async boosterSessaoStatus() { return { ativa: false }; }
   };
@@ -140,6 +197,19 @@
     else if (shot === "card") {
       nav("gpu"); await wait(500); click(".chip-cls.b-cls-ganho_comprovado"); await wait(500);
       const d = $(".card details.tech"); if (d) d.open = true;
+    } else if (shot === "detail") {
+      nav("privacidade"); await wait(500); const b = $(".card-head h3 button"); if (b) b.click(); await wait(600);
+    } else if (shot === "apps") {
+      nav("apps"); await wait(1200); [...document.querySelectorAll(".app-row input:not(:disabled)")].slice(0, 3).forEach((i) => i.click()); await wait(400);
+    } else if (shot === "analise") {
+      nav("analise"); await wait(400); click($("#content .toolbar .btn.primary")); await wait(1200);
+    } else if (shot === "medicao") {
+      nav("medicao"); await wait(1200); const bs = [...document.querySelectorAll("#content .btn")].filter((e) => /Comparar|Compare/i.test(e.textContent)); click(bs[0]); await wait(800);
+    } else if (shot === "privacy") {
+      nav("privacidade"); await wait(600);
+    } else if (shot === "light") {
+      nav("gpu"); await wait(600); click(".chip-cls.b-cls-ganho_comprovado"); await wait(400);
+      const c = $(".card input.sel"); if (c) c.click(); await wait(300);
     } else if (shot === "cache") {
       nav("diag"); await wait(1200);
       const h3 = [...document.querySelectorAll("#content h3")].find((e) => /Limpeza de caches|cache cleanup/i.test(e.textContent));

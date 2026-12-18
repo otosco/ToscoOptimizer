@@ -1903,6 +1903,566 @@
     "rede_ping": "None",
     "ram_cpu": "More disk space taken by the shader cache (can reach several GB); no RAM/CPU impact"
    }
+  },
+  "priv_tailored_experiences": {
+   "titulo": "Turn off tailored experiences based on diagnostic data",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Writes TailoredExperiencesWithDiagnosticDataEnabled=0 to the user profile so Windows does not use your diagnostic data to suggest personalized tips, ads and recommendations.",
+   "o_que_nao_faz": "It does not turn off Windows telemetry or stop diagnostic data collection; it only stops using that data to personalize suggestions.",
+   "ganho_real": "Placebo for performance: fewer suggestions personalized from your usage; no gain in games.",
+   "quando_usar": "Use it if you do not want Windows to personalize tips and ads from your usage.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_lockscreen_tips": {
+   "titulo": "Remove tips and fun facts from the lock screen",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Turns off the tips and fun facts overlaid on the lock screen picture (RotatingLockScreenOverlayEnabled and SubscribedContent-338387Enabled).",
+   "o_que_nao_faz": "It does not change or remove the Windows Spotlight picture; it only removes the tip and ad text on top of it.",
+   "ganho_real": "Placebo for performance: a lock screen without promotional text.",
+   "quando_usar": "Use it if the lock screen shows tips and ads you do not want to see.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_settings_suggestions": {
+   "titulo": "Remove suggested content from the Settings app",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Turns off the suggestion and promotion tiles shown in the Settings app (SubscribedContent-338393, 353694 and 353696).",
+   "o_que_nao_faz": "It does not remove real settings or disable the Microsoft Store; it only removes the suggestion cards.",
+   "ganho_real": "Placebo for performance: a cleaner Settings app without sponsored offers and tips.",
+   "quando_usar": "Use it if you see offers and suggestions inside the Settings app.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_welcome_experience": {
+   "titulo": "Turn off welcome screens and \"finish setting up your PC\"",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Turns off the welcome experience after updates and the reminder to finish setup (SubscribedContent-310093Enabled and ScoobeSystemSettingEnabled).",
+   "o_que_nao_faz": "It does not block Windows updates or remove features; it only avoids promotional screens after updating.",
+   "ganho_real": "Placebo for performance: fewer welcome screens interrupting use after updates.",
+   "quando_usar": "Use it if Windows keeps showing welcome screens after updates.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_start_sponsored": {
+   "titulo": "Remove account notices and offers from Start and File Explorer",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Turns off account notifications in the Start menu (Start_AccountNotifications) and sync provider notices in File Explorer (ShowSyncProviderNotifications).",
+   "o_que_nao_faz": "It does not sign you out of your Microsoft account or uninstall OneDrive; it only removes notices and offers.",
+   "ganho_real": "Placebo for performance: fewer account notices and cloud storage ads.",
+   "quando_usar": "Use it if Start or File Explorer show account notices or storage offers.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_start_track_apps": {
+   "titulo": "Stop tracking opened apps for Start",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Writes Start_TrackProgs=0 so Windows stops recording which programs you open and how often, used for the \"most used\" list in Start.",
+   "o_que_nao_faz": "It does not erase history already recorded and does not affect Windows diagnostic telemetry.",
+   "ganho_real": "Placebo for performance: fewer local usage traces; the most-used list stops updating.",
+   "quando_usar": "Use it if you prefer Windows not to record which programs you open.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_language_list": {
+   "titulo": "Stop websites from seeing your language list",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Writes HttpAcceptLanguageOptOut=1 so Windows does not share your installed language list with websites, which use it to personalize content.",
+   "o_que_nao_faz": "It does not change the browser or Windows language; it only stops sharing the full language list.",
+   "ganho_real": "Placebo for performance: slightly less browser fingerprinting; no effect in games.",
+   "quando_usar": "Use it if you want to reduce how much information websites get from your PC.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_input_personalization": {
+   "titulo": "Turn off typing and handwriting collection for personalization",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Turns on RestrictImplicitInkCollection and RestrictImplicitTextCollection and turns off HarvestContacts and the personalization privacy policy, so Windows does not learn from what you type or write.",
+   "o_que_nao_faz": "It does not disable the keyboard, basic spell check or dictation; only the collection used to improve suggestions.",
+   "ganho_real": "Placebo for performance: less typing data learned locally; keyboard suggestions may become less accurate.",
+   "quando_usar": "Use it if you do not want Windows to learn from what you type.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_online_speech": {
+   "titulo": "Turn off online speech recognition",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Writes HasAccepted=0 under OnlineSpeechPrivacy, which turns off cloud speech recognition; audio is no longer sent to Microsoft for that purpose.",
+   "o_que_nao_faz": "It does not disable the microphone or in-game voice chat; only Windows cloud dictation and speech.",
+   "ganho_real": "Placebo for performance: less audio sent to the cloud; voice typing (Win+H) may stop working.",
+   "quando_usar": "Use it if you do not use voice typing and prefer no audio goes to the cloud.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_search_highlights": {
+   "titulo": "Turn off search highlights (illustrations and news in search)",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Writes IsDynamicSearchBoxEnabled=0 so the search box stops showing illustrations, daily events and web content as \"highlights\".",
+   "o_que_nao_faz": "It does not disable local file and app search; only the dynamic highlights coming from the web.",
+   "ganho_real": "Placebo for performance: a search box without promotional web content.",
+   "quando_usar": "Use it if Windows search shows images and news you did not ask for.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_search_cloud": {
+   "titulo": "Windows search on this PC only (no cloud, no device history)",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Turns off search in Microsoft account and work/school cloud content and the device search history (IsMSACloudSearchEnabled, IsAADCloudSearchEnabled and IsDeviceSearchHistoryEnabled).",
+   "o_que_nao_faz": "It does not disable local indexing or the Windows Search service; only cloud search and history.",
+   "ganho_real": "Placebo for performance: search results without cloud account content; less history stored.",
+   "quando_usar": "Use it if you want Windows search to look only at what is on this PC.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_notification_suggestions": {
+   "titulo": "Turn off Windows suggestion notifications",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Turns off the Windows.SystemToast.Suggested notification channel, which Windows uses to suggest features and apps in notification toasts.",
+   "o_que_nao_faz": "It does not disable app notifications, security alerts or Windows Update notices.",
+   "ganho_real": "Placebo for performance: fewer suggestion toasts interrupting the screen, including during windowed games.",
+   "quando_usar": "Use it if Windows shows toasts with tips and suggestions you do not want.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_clipboard_cloud": {
+   "titulo": "Turn off clipboard sync across devices",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Sets the AllowCrossDeviceClipboard=0 policy, which stops copied content from being sent to Microsoft cloud to be pasted on other devices.",
+   "o_que_nao_faz": "It does not turn off the local clipboard history (Win+V) or normal copy and paste.",
+   "ganho_real": "Placebo for performance: copied passwords and texts stop syncing to the cloud.",
+   "quando_usar": "Use it if you copy sensitive data and do not want it to pass through the cloud.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_copilot_button": {
+   "titulo": "Hide the Copilot button on the taskbar",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Writes ShowCopilotButton=0 to remove the Copilot button from the taskbar. Copilot stays installed and can still be opened other ways.",
+   "o_que_nao_faz": "It does not uninstall or block Copilot; to turn it off completely use the Copilot policy tweak.",
+   "ganho_real": "Placebo for performance: a cleaner taskbar without the AI assistant icon.",
+   "quando_usar": "Use it if you do not use Copilot and want a cleaner taskbar.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_edge_ai": {
+   "titulo": "Turn off AI features and the sidebar in Edge",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Sets Edge policies (HubsSidebarEnabled, Microsoft365CopilotChatIconEnabled, ComposeInlineEnabled and EdgeShoppingAssistantEnabled) to turn off the sidebar, Copilot, AI writing help and the shopping assistant.",
+   "o_que_nao_faz": "It does not uninstall Edge or affect other browsers. With policies, Edge may show \"managed by your organization\".",
+   "ganho_real": "Placebo for performance: Edge without AI features and without the sidebar; a leaner browser.",
+   "quando_usar": "Use it if Edge is your browser and you do not want the AI features or sidebar.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_edge_telemetry": {
+   "titulo": "Reduce Edge telemetry and reporting",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Sets Edge policies (MetricsReportingEnabled, PersonalizationReportingEnabled and UserFeedbackAllowed) to stop sending usage metrics, history-based personalization and feedback prompts.",
+   "o_que_nao_faz": "It does not block browsing or account sync; it does not affect Windows own telemetry.",
+   "ganho_real": "Placebo for performance: less browser usage data sent to Microsoft.",
+   "quando_usar": "Use it if you browse with Edge and want to reduce what it reports about your usage.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_paint_ai": {
+   "titulo": "Turn off Paint AI features",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Sets the Paint policies DisableCocreator, DisableGenerativeFill and DisableImageCreator, which turn off AI image generation and generative fill.",
+   "o_que_nao_faz": "It does not remove Paint or the normal drawing tools. On Paint versions without these policies, nothing changes.",
+   "ganho_real": "Placebo for performance: Paint without cloud AI features.",
+   "quando_usar": "Use it if you do not want AI features in Paint sending images or prompts to the cloud.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_notepad_ai": {
+   "titulo": "Turn off Notepad AI features",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Sets the Notepad DisableAIFeatures=1 policy, which turns off the app AI writing and summarizing features.",
+   "o_que_nao_faz": "It does not remove Notepad or change text editing; on versions without this policy, nothing changes.",
+   "ganho_real": "Placebo for performance: Notepad without AI buttons that send your text to the cloud.",
+   "quando_usar": "Use it if you do not want Notepad to offer AI features with your text.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "priv_spotlight_desktop": {
+   "titulo": "Remove the Windows Spotlight icon from the desktop",
+   "justificativa_classificacao": "It does not change FPS, latency or game performance: the benefit is privacy (less data collected or sent). That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: more privacy",
+   "o_que_faz": "Sets DisableSpotlightCollectionOnDesktop=1 in the user policy, which removes the Spotlight \"Learn more about this picture\" icon from the desktop.",
+   "o_que_nao_faz": "It does not change your current wallpaper or turn off Spotlight on the lock screen.",
+   "ganho_real": "Placebo for performance: a desktop without the promotional Spotlight icon.",
+   "quando_usar": "Use it if Spotlight placed a picture icon on your desktop.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_show_hidden_files": {
+   "titulo": "Show hidden files and folders",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes Hidden=1 to the File Explorer options to display files and folders marked as hidden. Protected system files stay hidden.",
+   "o_que_nao_faz": "It does not show protected system files or change permissions; display only.",
+   "ganho_real": "Placebo for performance: makes it easier to find configuration and game folders (AppData, ProgramData).",
+   "quando_usar": "Use it if you need to reach hidden folders such as AppData or ProgramData.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_open_this_pc": {
+   "titulo": "Open File Explorer at \"This PC\"",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes LaunchTo=1 so File Explorer opens at \"This PC\" (drives) instead of Home/Quick access. It is an alternative to the \"open at Downloads\" tweak.",
+   "o_que_nao_faz": "It does not change folder contents. If the Downloads tweak is active, the last one applied wins.",
+   "ganho_real": "Placebo for performance: goes straight to your drives when opening Explorer.",
+   "quando_usar": "Use it if you prefer to see your drives instead of Home when opening Explorer.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_open_downloads": {
+   "titulo": "Open File Explorer at the \"Downloads\" folder",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes LaunchTo=3 so File Explorer opens straight at Downloads. It is an alternative to the \"open at This PC\" tweak.",
+   "o_que_nao_faz": "It does not move or delete files. If the This PC tweak is active, the last one applied wins.",
+   "ganho_real": "Placebo for performance: opens straight where your installers and downloaded files are.",
+   "quando_usar": "Use it if you mostly open Explorer to grab something you downloaded.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_hide_gallery": {
+   "titulo": "Hide \"Gallery\" from the File Explorer pane",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes System.IsPinnedToNameSpaceTree=0 on the Gallery class, removing that item from the File Explorer navigation pane.",
+   "o_que_nao_faz": "It does not delete photos or the Pictures folder; it only hides the Gallery shortcut from the pane.",
+   "ganho_real": "Placebo for performance: a leaner File Explorer navigation pane.",
+   "quando_usar": "Use it if you do not use Gallery and want a cleaner Explorer pane.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_hide_home": {
+   "titulo": "Hide \"Home\" from the File Explorer pane",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes System.IsPinnedToNameSpaceTree=0 on the Home class, removing that item from the File Explorer navigation pane.",
+   "o_que_nao_faz": "It does not delete Quick access or your files. If Explorer opens at Home, combine with the open-at-This-PC tweak.",
+   "ganho_real": "Placebo for performance: a leaner File Explorer navigation pane.",
+   "quando_usar": "Use it if you do not use the Explorer Home page.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_hide_network_nav": {
+   "titulo": "Hide \"Network\" from the File Explorer pane",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes System.IsPinnedToNameSpaceTree=0 on the Network folder class, trying to remove that item from the File Explorer navigation pane.",
+   "o_que_nao_faz": "It does not disable networking or sharing. On some versions Explorer ignores this key and the item stays visible.",
+   "ganho_real": "Placebo for performance: an Explorer pane without the Network item, when the version honors the key.",
+   "quando_usar": "Use it if you do not browse network folders and want a cleaner pane; check the result after restarting Explorer.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_taskbar_align_left": {
+   "titulo": "Align the taskbar and Start to the left",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes TaskbarAl=0 so the taskbar icons and the Start button sit on the left, like in Windows 10.",
+   "o_que_nao_faz": "It does not change the Start menu itself or pinned apps; only the icon position.",
+   "ganho_real": "Placebo for performance: a predictable Start position, same as Windows 10.",
+   "quando_usar": "Use it if you prefer Start in the left corner.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_hide_taskbar_search": {
+   "titulo": "Hide the taskbar search box",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes SearchboxTaskbarMode=0 to remove the search box/icon from the taskbar. Search stays available by typing in Start.",
+   "o_que_nao_faz": "It does not disable Windows search or the indexing service.",
+   "ganho_real": "Placebo for performance: more free space on the taskbar.",
+   "quando_usar": "Use it if you always search from Start and want taskbar space.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_hide_task_view": {
+   "titulo": "Hide the Task View button from the taskbar",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes ShowTaskViewButton=0 to remove the Task View button from the taskbar. The Win+Tab shortcut keeps working.",
+   "o_que_nao_faz": "It does not disable virtual desktops or the Win+Tab shortcut.",
+   "ganho_real": "Placebo for performance: a taskbar with fewer buttons.",
+   "quando_usar": "Use it if you never click that button and prefer a cleaner bar.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_hide_taskbar_widgets": {
+   "titulo": "Hide the Widgets button from the taskbar",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes TaskbarDa=0 to remove the Widgets button (weather and news) from the taskbar. To turn the feature off by policy, use the Widgets tweak in the catalog.",
+   "o_que_nao_faz": "It does not stop the Widgets process or its data use; on some builds Windows protects this key and the button may return.",
+   "ganho_real": "Placebo for performance: a taskbar without the weather and news button.",
+   "quando_usar": "Use it if you only want to hide the button without touching policies.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_taskbar_end_task": {
+   "titulo": "Add \"End task\" to the taskbar right-click menu",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes TaskbarEndTask=1 in the developer settings so an app right-click menu on the taskbar gets \"End task\", which closes the program right away.",
+   "o_que_nao_faz": "It does not protect against data loss: the program is closed without saving. Requires an updated Windows 11 22H2 or later.",
+   "ganho_real": "Placebo for performance: closes frozen games and programs without opening Task Manager.",
+   "quando_usar": "Use it if games or programs freeze often and you want a quick way to close them.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_disable_snap_assist": {
+   "titulo": "Turn off Snap Assist suggestions and the snap flyout",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes SnapAssist=0, EnableSnapAssistFlyout=0 and EnableSnapBar=0 to stop suggesting other windows when snapping one and to hide the layout flyout over the maximize button.",
+   "o_que_nao_faz": "It does not stop window snapping (dragging to an edge or Win+arrows); only the suggestions and the layout flyout.",
+   "ganho_real": "Placebo for performance: fewer pop-ups when arranging windows; handy with borderless windowed games.",
+   "quando_usar": "Use it if Snap Assist gets in the way when moving windows.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_start_hide_recommendations": {
+   "titulo": "Hide recommendations and recent files from Start",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes Start_IrisRecommendations=0 and Start_TrackDocs=0 so the Start menu stops showing tips and recommended items and recording recent documents in the \"Recommended\" section.",
+   "o_que_nao_faz": "It does not remove the Recommended section from the layout or erase existing history; it only reduces what goes into it.",
+   "ganho_real": "Placebo for performance: a Start menu with fewer items and no recent-file trail.",
+   "quando_usar": "Use it if Start shows recommendations or recent files you do not want to see.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_quick_access_no_recent": {
+   "titulo": "Quick access without recent files and frequent folders",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes ShowRecent=0 and ShowFrequent=0 so File Explorer stops listing recent files and frequent folders in Quick access.",
+   "o_que_nao_faz": "It does not erase existing history or disable Quick access; it just stops filling it.",
+   "ganho_real": "Placebo for performance: fewer traces of what you opened, visible to anyone using the PC.",
+   "quando_usar": "Use it if you share the PC or do not want your recent history on display.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_phone_link_start": {
+   "titulo": "Remove the Phone Link panel from the Start menu",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Writes RightCompanionToggledOpen=0 to collapse the phone side panel (Phone Link) in the Start menu of Windows 11 24H2 or later.",
+   "o_que_nao_faz": "It does not uninstall Phone Link or unlink the phone; it only collapses the panel in Start.",
+   "ganho_real": "Placebo for performance: a more compact Start menu without the phone panel.",
+   "quando_usar": "Use it if you do not link your phone to the PC and want a cleaner Start.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
+  },
+  "ui_onedrive_startup": {
+   "titulo": "Stop OneDrive from starting with Windows",
+   "justificativa_classificacao": "It does not improve FPS or latency: it is an interface preference and a convenience. That is why it is honestly classified as placebo for performance.",
+   "impacto_badge": "None on FPS: usability",
+   "o_que_faz": "Marks the OneDrive startup entry as disabled in StartupApproved\\Run, the same as turning it off in Settings > Apps > Startup. It uninstalls nothing.",
+   "o_que_nao_faz": "It does not uninstall OneDrive or delete synced files; syncing only starts when you open OneDrive.",
+   "ganho_real": "Placebo for performance: one less process at startup and less background disk/network use when the PC boots.",
+   "quando_usar": "Use it if you do not use OneDrive and do not want it syncing at boot.",
+   "metricas": {
+    "fps_medio": "0% (no FPS effect)",
+    "fps_1_low": "None",
+    "input_lag": "None",
+    "rede_ping": "None",
+    "ram_cpu": "None measurable"
+   }
   }
  }
 }

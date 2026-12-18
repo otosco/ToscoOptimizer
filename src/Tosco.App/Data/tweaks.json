@@ -6118,6 +6118,1912 @@
           "ausente": true
         }
       ]
+    },
+    {
+      "id": "priv_tailored_experiences",
+      "categoria": "privacidade",
+      "titulo": "Desativar experiências personalizadas com dados de diagnóstico",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava TailoredExperiencesWithDiagnosticDataEnabled=0 no perfil do usuário, para o Windows não usar seus dados de diagnóstico para sugerir dicas, anúncios e recomendações personalizadas.",
+      "o_que_nao_faz": "Não desliga a telemetria do Windows nem impede a coleta de dados de diagnóstico; só deixa de usá-los para personalizar sugestões.",
+      "ganho_real": "Placebo para desempenho: menos sugestões personalizadas com base no seu uso; nenhum ganho em jogos.",
+      "quando_usar": "Use se não quer que o Windows personalize dicas e anúncios com base no seu uso.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "nome": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Privacy",
+          "nome": "TailoredExperiencesWithDiagnosticDataEnabled",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_lockscreen_tips",
+      "categoria": "privacidade",
+      "titulo": "Remover dicas e curiosidades da tela de bloqueio",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Desliga as dicas e curiosidades sobrepostas à imagem da tela de bloqueio (RotatingLockScreenOverlayEnabled e SubscribedContent-338387Enabled).",
+      "o_que_nao_faz": "Não troca nem remove a imagem do Windows Spotlight; só tira os textos de dicas e anúncios por cima dela.",
+      "ganho_real": "Placebo para desempenho: tela de bloqueio sem textos promocionais.",
+      "quando_usar": "Use se a tela de bloqueio mostra dicas e propaganda que você não quer ver.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "RotatingLockScreenOverlayEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContent-338387Enabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "RotatingLockScreenOverlayEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContent-338387Enabled",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_settings_suggestions",
+      "categoria": "privacidade",
+      "titulo": "Remover conteúdo sugerido do app Configurações",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Desliga os blocos de sugestões e promoções exibidos no app Configurações (SubscribedContent-338393, 353694 e 353696).",
+      "o_que_nao_faz": "Não remove opções reais de configuração nem desativa a Microsoft Store; só tira os cartões de sugestão.",
+      "ganho_real": "Placebo para desempenho: Configurações mais limpo, sem ofertas e dicas patrocinadas.",
+      "quando_usar": "Use se vê ofertas e sugestões dentro do app Configurações.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContent-338393Enabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContent-353694Enabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContent-353696Enabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContent-338393Enabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContent-353694Enabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContent-353696Enabled",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_welcome_experience",
+      "categoria": "privacidade",
+      "titulo": "Desativar telas de boas-vindas e \"termine de configurar seu PC\"",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Desliga a experiência de boas-vindas após atualizações e o lembrete para concluir a configuração (SubscribedContent-310093Enabled e ScoobeSystemSettingEnabled).",
+      "o_que_nao_faz": "Não impede atualizações do Windows nem remove recursos; só evita telas promocionais após atualizar.",
+      "ganho_real": "Placebo para desempenho: menos telas de boas-vindas interrompendo o uso após atualizações.",
+      "quando_usar": "Use se, depois de atualizações, o Windows insiste em telas de boas-vindas.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContent-310093Enabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+          "nome": "ScoobeSystemSettingEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager",
+          "nome": "SubscribedContent-310093Enabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\UserProfileEngagement",
+          "nome": "ScoobeSystemSettingEnabled",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_start_sponsored",
+      "categoria": "privacidade",
+      "titulo": "Remover avisos de conta e ofertas do Iniciar e do Explorador",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Desliga as notificações sobre a conta no menu Iniciar (Start_AccountNotifications) e os avisos de provedores de sincronização no Explorador (ShowSyncProviderNotifications).",
+      "o_que_nao_faz": "Não desconecta sua conta Microsoft nem desinstala o OneDrive; só tira avisos e ofertas.",
+      "ganho_real": "Placebo para desempenho: menos avisos de conta e propaganda de armazenamento na nuvem.",
+      "quando_usar": "Use se o Iniciar ou o Explorador mostram avisos sobre conta ou ofertas de armazenamento.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "Start_AccountNotifications",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "ShowSyncProviderNotifications",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "Start_AccountNotifications",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "ShowSyncProviderNotifications",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_start_track_apps",
+      "categoria": "privacidade",
+      "titulo": "Não rastrear aplicativos abertos para o Iniciar",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava Start_TrackProgs=0 para o Windows parar de registrar quais programas você abre e com que frequência, usados para os \"mais usados\" do Iniciar.",
+      "o_que_nao_faz": "Não apaga o histórico já gravado e não afeta a telemetria de diagnóstico do Windows.",
+      "ganho_real": "Placebo para desempenho: menos rastros locais de uso; a lista de mais usados deixa de se atualizar.",
+      "quando_usar": "Use se prefere que o Windows não registre quais programas você abre.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "Start_TrackProgs",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "Start_TrackProgs",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_language_list",
+      "categoria": "privacidade",
+      "titulo": "Impedir que sites vejam sua lista de idiomas",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava HttpAcceptLanguageOptOut=1 para o Windows não compartilhar a lista de idiomas instalados com os sites, que a usam para personalizar conteúdo.",
+      "o_que_nao_faz": "Não muda o idioma do navegador nem do Windows; só impede o compartilhamento da lista completa de idiomas.",
+      "ganho_real": "Placebo para desempenho: um pouco menos de rastreamento por navegador; nenhum efeito em jogos.",
+      "quando_usar": "Use se quer reduzir a quantidade de informação que os sites recebem do seu PC.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Control Panel\\International\\User Profile",
+          "nome": "HttpAcceptLanguageOptOut",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Control Panel\\International\\User Profile",
+          "nome": "HttpAcceptLanguageOptOut",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_input_personalization",
+      "categoria": "privacidade",
+      "titulo": "Desativar coleta de digitação e escrita à mão para personalização",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Liga RestrictImplicitInkCollection e RestrictImplicitTextCollection e desliga HarvestContacts e a política de privacidade de personalização, para o Windows não aprender com o que você digita ou escreve.",
+      "o_que_nao_faz": "Não desativa o teclado, a correção ortográfica básica nem o ditado; só a coleta para melhorar sugestões.",
+      "ganho_real": "Placebo para desempenho: menos dados de digitação aprendidos localmente; as sugestões do teclado podem ficar menos precisas.",
+      "quando_usar": "Use se não quer que o Windows aprenda com o que você digita.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\InputPersonalization",
+          "nome": "RestrictImplicitInkCollection",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\InputPersonalization",
+          "nome": "RestrictImplicitTextCollection",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+          "nome": "HarvestContacts",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Personalization\\Settings",
+          "nome": "AcceptedPrivacyPolicy",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\InputPersonalization",
+          "nome": "RestrictImplicitInkCollection",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\InputPersonalization",
+          "nome": "RestrictImplicitTextCollection",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\InputPersonalization\\TrainedDataStore",
+          "nome": "HarvestContacts",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Personalization\\Settings",
+          "nome": "AcceptedPrivacyPolicy",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "priv_online_speech",
+      "categoria": "privacidade",
+      "titulo": "Desativar reconhecimento de fala online",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava HasAccepted=0 em OnlineSpeechPrivacy, o que desliga o reconhecimento de fala em nuvem; áudio deixa de ser enviado à Microsoft para esse fim.",
+      "o_que_nao_faz": "Não desativa o microfone nem o chat de voz dos jogos; só o ditado e a fala em nuvem do Windows.",
+      "ganho_real": "Placebo para desempenho: menos áudio enviado à nuvem; o ditado por voz (Win+H) pode parar de funcionar.",
+      "quando_usar": "Use se não usa ditado por voz e prefere que nada de áudio vá para a nuvem.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+          "nome": "HasAccepted",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Speech_OneCore\\Settings\\OnlineSpeechPrivacy",
+          "nome": "HasAccepted",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "priv_search_highlights",
+      "categoria": "privacidade",
+      "titulo": "Desativar destaques de pesquisa (ilustrações e notícias na busca)",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava IsDynamicSearchBoxEnabled=0 para a caixa de busca parar de exibir ilustrações, efemérides e conteúdo da web como \"destaques\".",
+      "o_que_nao_faz": "Não desativa a busca local de arquivos e apps; só os destaques dinâmicos vindos da web.",
+      "ganho_real": "Placebo para desempenho: caixa de busca sem conteúdo promocional da web.",
+      "quando_usar": "Use se a busca do Windows mostra imagens e notícias que você não pediu.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "nome": "IsDynamicSearchBoxEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "nome": "IsDynamicSearchBoxEnabled",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "priv_search_cloud",
+      "categoria": "privacidade",
+      "titulo": "Busca do Windows só no PC (sem nuvem nem histórico do dispositivo)",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Desliga a busca em conteúdo de conta Microsoft e de trabalho/escola na nuvem e o histórico de buscas do dispositivo (IsMSACloudSearchEnabled, IsAADCloudSearchEnabled e IsDeviceSearchHistoryEnabled).",
+      "o_que_nao_faz": "Não desativa a indexação local nem o serviço Windows Search; só a busca em nuvem e o histórico.",
+      "ganho_real": "Placebo para desempenho: resultados da busca sem conteúdo de contas na nuvem; menos histórico guardado.",
+      "quando_usar": "Use se quer que a busca do Windows olhe só para o que está neste PC.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "nome": "IsMSACloudSearchEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "nome": "IsAADCloudSearchEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "nome": "IsDeviceSearchHistoryEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "nome": "IsMSACloudSearchEnabled",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "nome": "IsAADCloudSearchEnabled",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\SearchSettings",
+          "nome": "IsDeviceSearchHistoryEnabled",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "priv_notification_suggestions",
+      "categoria": "privacidade",
+      "titulo": "Desativar notificações de sugestões do Windows",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Desliga o canal de notificações Windows.SystemToast.Suggested, usado pelo Windows para sugerir recursos e aplicativos em avisos na área de notificação.",
+      "o_que_nao_faz": "Não desativa notificações de aplicativos, alertas de segurança nem do Windows Update.",
+      "ganho_real": "Placebo para desempenho: menos avisos de sugestão interrompendo a tela, inclusive durante jogos em janela.",
+      "quando_usar": "Use se o Windows exibe avisos com dicas e sugestões que você não quer.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.Suggested",
+          "nome": "Enabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Notifications\\Settings\\Windows.SystemToast.Suggested",
+          "nome": "Enabled",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_clipboard_cloud",
+      "categoria": "privacidade",
+      "titulo": "Desativar sincronização da área de transferência entre dispositivos",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Define a política AllowCrossDeviceClipboard=0, que impede o envio do conteúdo copiado para a nuvem da Microsoft para ser colado em outros dispositivos.",
+      "o_que_nao_faz": "Não desliga o histórico local da área de transferência (Win+V) nem o copiar e colar normal.",
+      "ganho_real": "Placebo para desempenho: senhas e textos copiados deixam de ser sincronizados com a nuvem.",
+      "quando_usar": "Use se copia dados sensíveis e não quer que eles passem pela nuvem.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "nome": "AllowCrossDeviceClipboard",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\System",
+          "nome": "AllowCrossDeviceClipboard",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_copilot_button",
+      "categoria": "privacidade",
+      "titulo": "Ocultar o botão do Copilot na barra de tarefas",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava ShowCopilotButton=0 para tirar o botão do Copilot da barra de tarefas. O Copilot continua instalado e pode ser aberto por outros meios.",
+      "o_que_nao_faz": "Não desinstala nem bloqueia o Copilot; para desativá-lo de vez use o ajuste de política do Copilot.",
+      "ganho_real": "Placebo para desempenho: barra de tarefas mais limpa, sem o ícone do assistente de IA.",
+      "quando_usar": "Use se não usa o Copilot e quer a barra de tarefas mais limpa.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "ShowCopilotButton",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "ShowCopilotButton",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_edge_ai",
+      "categoria": "privacidade",
+      "titulo": "Desativar recursos de IA e barra lateral no Edge",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Define políticas do Edge (HubsSidebarEnabled, Microsoft365CopilotChatIconEnabled, ComposeInlineEnabled e EdgeShoppingAssistantEnabled) para desligar barra lateral, Copilot, escrita assistida por IA e assistente de compras.",
+      "o_que_nao_faz": "Não desinstala o Edge nem afeta outros navegadores. Com políticas, o Edge pode exibir \"gerenciado pela sua organização\".",
+      "ganho_real": "Placebo para desempenho: Edge sem os recursos de IA e sem barra lateral; navegador mais enxuto.",
+      "quando_usar": "Use se o Edge é seu navegador e você não quer os recursos de IA nem a barra lateral.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "HubsSidebarEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "Microsoft365CopilotChatIconEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "ComposeInlineEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "EdgeShoppingAssistantEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "HubsSidebarEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "Microsoft365CopilotChatIconEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "ComposeInlineEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "EdgeShoppingAssistantEnabled",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_edge_telemetry",
+      "categoria": "privacidade",
+      "titulo": "Reduzir telemetria e relatórios do Edge",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Define políticas do Edge (MetricsReportingEnabled, PersonalizationReportingEnabled e UserFeedbackAllowed) para parar o envio de métricas de uso, personalização por histórico e pedidos de feedback.",
+      "o_que_nao_faz": "Não impede a navegação nem a sincronização da conta; não afeta a telemetria do próprio Windows.",
+      "ganho_real": "Placebo para desempenho: menos dados de uso do navegador enviados à Microsoft.",
+      "quando_usar": "Use se navega com o Edge e quer reduzir o que ele reporta sobre seu uso.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "MetricsReportingEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "PersonalizationReportingEnabled",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "UserFeedbackAllowed",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "MetricsReportingEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "PersonalizationReportingEnabled",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Edge",
+          "nome": "UserFeedbackAllowed",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_paint_ai",
+      "categoria": "privacidade",
+      "titulo": "Desativar recursos de IA do Paint",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Define as políticas DisableCocreator, DisableGenerativeFill e DisableImageCreator do Paint, que desligam a geração de imagens e o preenchimento generativo por IA.",
+      "o_que_nao_faz": "Não remove o Paint nem as ferramentas de desenho normais. Em versões do Paint sem essas políticas, nada muda.",
+      "ganho_real": "Placebo para desempenho: Paint sem recursos de IA na nuvem.",
+      "quando_usar": "Use se não quer recursos de IA no Paint enviando imagens ou comandos para a nuvem.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\Paint",
+          "nome": "DisableCocreator",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\Paint",
+          "nome": "DisableGenerativeFill",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\Paint",
+          "nome": "DisableImageCreator",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\Paint",
+          "nome": "DisableCocreator",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\Paint",
+          "nome": "DisableGenerativeFill",
+          "ausente": true
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\Microsoft\\Windows\\Paint",
+          "nome": "DisableImageCreator",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_notepad_ai",
+      "categoria": "privacidade",
+      "titulo": "Desativar recursos de IA do Bloco de Notas",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Define a política DisableAIFeatures=1 do Bloco de Notas, que desliga os recursos de escrita e resumo por IA do aplicativo.",
+      "o_que_nao_faz": "Não remove o Bloco de Notas nem altera a edição de texto; em versões sem essa política, nada muda.",
+      "ganho_real": "Placebo para desempenho: Bloco de Notas sem botões de IA que enviam seu texto para a nuvem.",
+      "quando_usar": "Use se não quer que o Bloco de Notas ofereça recursos de IA com seu texto.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\WindowsNotepad",
+          "nome": "DisableAIFeatures",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKLM",
+          "caminho": "SOFTWARE\\Policies\\WindowsNotepad",
+          "nome": "DisableAIFeatures",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "priv_spotlight_desktop",
+      "categoria": "privacidade",
+      "titulo": "Remover o ícone do Windows Spotlight da área de trabalho",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não altera FPS, latência nem desempenho em jogos: o benefício é privacidade (menos dados coletados ou enviados). Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: mais privacidade",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Define DisableSpotlightCollectionOnDesktop=1 na política do usuário, que tira o ícone \"Saiba mais sobre esta imagem\" do Spotlight da área de trabalho.",
+      "o_que_nao_faz": "Não muda seu papel de parede atual nem desativa o Spotlight na tela de bloqueio.",
+      "ganho_real": "Placebo para desempenho: área de trabalho sem o ícone promocional do Spotlight.",
+      "quando_usar": "Use se o Spotlight colocou um ícone de imagem na sua área de trabalho.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "nome": "DisableSpotlightCollectionOnDesktop",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Policies\\Microsoft\\Windows\\CloudContent",
+          "nome": "DisableSpotlightCollectionOnDesktop",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "ui_show_hidden_files",
+      "categoria": "interface",
+      "titulo": "Mostrar arquivos e pastas ocultos",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava Hidden=1 nas opções do Explorador de Arquivos para exibir arquivos e pastas marcados como ocultos. Arquivos protegidos do sistema continuam escondidos.",
+      "o_que_nao_faz": "Não mostra arquivos protegidos do sistema nem muda permissões; só a exibição.",
+      "ganho_real": "Placebo para desempenho: facilita achar pastas de configuração e jogos (AppData, ProgramData).",
+      "quando_usar": "Use se precisa acessar pastas ocultas como AppData ou ProgramData.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "Hidden",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "Hidden",
+          "valor_tipo": "dword",
+          "valor": "2"
+        }
+      ]
+    },
+    {
+      "id": "ui_open_this_pc",
+      "categoria": "interface",
+      "titulo": "Abrir o Explorador em \"Este Computador\"",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava LaunchTo=1 para o Explorador de Arquivos abrir em \"Este Computador\" (unidades) em vez de Início/Acesso rápido. É alternativa ao ajuste \"abrir em Downloads\".",
+      "o_que_nao_faz": "Não muda o conteúdo das pastas. Se o ajuste de Downloads estiver ativo, o último aplicado prevalece.",
+      "ganho_real": "Placebo para desempenho: vai direto às unidades ao abrir o Explorador.",
+      "quando_usar": "Use se prefere ver as unidades em vez do Início ao abrir o Explorador.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "LaunchTo",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "LaunchTo",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "ui_open_downloads",
+      "categoria": "interface",
+      "titulo": "Abrir o Explorador na pasta \"Downloads\"",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 22621,
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava LaunchTo=3 para o Explorador de Arquivos abrir direto em Downloads. É alternativa ao ajuste \"abrir em Este Computador\".",
+      "o_que_nao_faz": "Não move nem apaga arquivos. Se o ajuste de Este Computador estiver ativo, o último aplicado prevalece.",
+      "ganho_real": "Placebo para desempenho: abre direto onde ficam seus instaladores e arquivos baixados.",
+      "quando_usar": "Use se você abre o Explorador quase sempre para pegar algo baixado.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "LaunchTo",
+          "valor_tipo": "dword",
+          "valor": "3"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "LaunchTo",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "ui_hide_gallery",
+      "categoria": "interface",
+      "titulo": "Ocultar \"Galeria\" do painel do Explorador",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 22621,
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava System.IsPinnedToNameSpaceTree=0 na classe da Galeria, tirando esse item do painel de navegação do Explorador de Arquivos.",
+      "o_que_nao_faz": "Não apaga fotos nem a pasta Imagens; só esconde o atalho Galeria do painel.",
+      "ganho_real": "Placebo para desempenho: painel de navegação do Explorador mais enxuto.",
+      "quando_usar": "Use se não usa a Galeria e quer o painel do Explorador mais limpo.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+          "nome": "System.IsPinnedToNameSpaceTree",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Classes\\CLSID\\{e88865ea-0e1c-4e20-9aa6-edcd0212c87c}",
+          "nome": "System.IsPinnedToNameSpaceTree",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "ui_hide_home",
+      "categoria": "interface",
+      "titulo": "Ocultar \"Início\" do painel do Explorador",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 22621,
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava System.IsPinnedToNameSpaceTree=0 na classe do Início, tirando esse item do painel de navegação do Explorador de Arquivos.",
+      "o_que_nao_faz": "Não apaga o Acesso rápido nem seus arquivos. Se o Explorador abrir em Início, combine com o ajuste de abrir em Este Computador.",
+      "ganho_real": "Placebo para desempenho: painel de navegação do Explorador mais enxuto.",
+      "quando_usar": "Use se não usa a página Início do Explorador.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+          "nome": "System.IsPinnedToNameSpaceTree",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Classes\\CLSID\\{f874310e-b6b7-47dc-bc84-b9e6b38f5903}",
+          "nome": "System.IsPinnedToNameSpaceTree",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "ui_hide_network_nav",
+      "categoria": "interface",
+      "titulo": "Ocultar \"Rede\" do painel do Explorador",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 22000,
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava System.IsPinnedToNameSpaceTree=0 na classe da pasta Rede, tentando tirar esse item do painel de navegação do Explorador de Arquivos.",
+      "o_que_nao_faz": "Não desativa a rede nem o compartilhamento. Em algumas versões o Explorador ignora esta chave e o item continua visível.",
+      "ganho_real": "Placebo para desempenho: painel do Explorador sem o item Rede, quando a versão respeita a chave.",
+      "quando_usar": "Use se não acessa pastas de rede e quer o painel mais limpo; confira o resultado após reiniciar o Explorador.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Classes\\CLSID\\{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}",
+          "nome": "System.IsPinnedToNameSpaceTree",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Classes\\CLSID\\{F02C1A0D-BE21-4350-88B0-7367FC96EF3C}",
+          "nome": "System.IsPinnedToNameSpaceTree",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "ui_taskbar_align_left",
+      "categoria": "interface",
+      "titulo": "Alinhar a barra de tarefas e o Iniciar à esquerda",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 22000,
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava TaskbarAl=0 para os ícones da barra de tarefas e o botão Iniciar ficarem à esquerda, como no Windows 10.",
+      "o_que_nao_faz": "Não muda o menu Iniciar em si nem os apps fixados; só a posição dos ícones.",
+      "ganho_real": "Placebo para desempenho: posição do Iniciar previsível e igual à do Windows 10.",
+      "quando_usar": "Use se prefere o Iniciar no canto esquerdo.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "TaskbarAl",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "TaskbarAl",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "ui_hide_taskbar_search",
+      "categoria": "interface",
+      "titulo": "Ocultar a caixa de busca da barra de tarefas",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava SearchboxTaskbarMode=0 para remover a caixa/ícone de busca da barra de tarefas. A busca continua disponível ao digitar no Iniciar.",
+      "o_que_nao_faz": "Não desativa a busca do Windows nem o serviço de indexação.",
+      "ganho_real": "Placebo para desempenho: mais espaço livre na barra de tarefas.",
+      "quando_usar": "Use se busca sempre pelo Iniciar e quer espaço na barra de tarefas.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "nome": "SearchboxTaskbarMode",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Search",
+          "nome": "SearchboxTaskbarMode",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "ui_hide_task_view",
+      "categoria": "interface",
+      "titulo": "Ocultar o botão Visão de Tarefas da barra de tarefas",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava ShowTaskViewButton=0 para tirar o botão Visão de Tarefas da barra de tarefas. O atalho Win+Tab continua funcionando.",
+      "o_que_nao_faz": "Não desativa áreas de trabalho virtuais nem o atalho Win+Tab.",
+      "ganho_real": "Placebo para desempenho: barra de tarefas com menos botões.",
+      "quando_usar": "Use se não clica nesse botão e prefere a barra mais limpa.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "ShowTaskViewButton",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "ShowTaskViewButton",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "ui_hide_taskbar_widgets",
+      "categoria": "interface",
+      "titulo": "Ocultar o botão de Widgets da barra de tarefas",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 22000,
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava TaskbarDa=0 para tirar o botão de Widgets (clima e notícias) da barra de tarefas. Para desligar o recurso por política, use o ajuste de Widgets do catálogo.",
+      "o_que_nao_faz": "Não desativa o processo de Widgets nem a coleta; em algumas builds o Windows protege essa chave e o botão pode voltar.",
+      "ganho_real": "Placebo para desempenho: barra de tarefas sem o botão de clima e notícias.",
+      "quando_usar": "Use se só quer esconder o botão sem mexer em políticas.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "TaskbarDa",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "TaskbarDa",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "ui_taskbar_end_task",
+      "categoria": "interface",
+      "titulo": "Adicionar \"Finalizar tarefa\" ao clique direito da barra de tarefas",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 22621,
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava TaskbarEndTask=1 nas configurações de desenvolvedor para o menu de contexto de um app na barra de tarefas ganhar \"Finalizar tarefa\", que encerra o programa na hora.",
+      "o_que_nao_faz": "Não protege contra perda de dados: o programa é encerrado sem salvar. Exige Windows 11 versão 22H2 atualizada ou superior.",
+      "ganho_real": "Placebo para desempenho: encerra jogos e programas travados sem abrir o Gerenciador de Tarefas.",
+      "quando_usar": "Use se jogos ou programas travam com frequência e você quer um atalho rápido para fechá-los.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "nome": "TaskbarEndTask",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\\TaskbarDeveloperSettings",
+          "nome": "TaskbarEndTask",
+          "ausente": true
+        }
+      ]
+    },
+    {
+      "id": "ui_disable_snap_assist",
+      "categoria": "interface",
+      "titulo": "Desativar sugestões de Snap Assist e o menu de encaixe",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 22000,
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava SnapAssist=0, EnableSnapAssistFlyout=0 e EnableSnapBar=0 para parar de sugerir outras janelas ao encaixar uma e de mostrar o menu de layouts ao passar o mouse no botão de maximizar.",
+      "o_que_nao_faz": "Não impede encaixar janelas (arrastar para a borda ou Win+setas); só as sugestões e o menu de layouts.",
+      "ganho_real": "Placebo para desempenho: menos pop-ups ao organizar janelas; útil com jogos em janela sem borda.",
+      "quando_usar": "Use se o Snap Assist atrapalha ao mover janelas.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "SnapAssist",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "EnableSnapAssistFlyout",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "EnableSnapBar",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "SnapAssist",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "EnableSnapAssistFlyout",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "EnableSnapBar",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "ui_start_hide_recommendations",
+      "categoria": "interface",
+      "titulo": "Esconder recomendações e arquivos recentes do Iniciar",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 22000,
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava Start_IrisRecommendations=0 e Start_TrackDocs=0 para o menu Iniciar parar de mostrar dicas e itens recomendados e de registrar documentos recentes na seção \"Recomendado\".",
+      "o_que_nao_faz": "Não remove a seção Recomendado do layout nem apaga o histórico existente; só reduz o que entra nela.",
+      "ganho_real": "Placebo para desempenho: menu Iniciar com menos itens e sem rastro de arquivos recentes.",
+      "quando_usar": "Use se o Iniciar mostra recomendações ou arquivos recentes que você não quer ver.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "Start_IrisRecommendations",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "Start_TrackDocs",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "Start_IrisRecommendations",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced",
+          "nome": "Start_TrackDocs",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "ui_quick_access_no_recent",
+      "categoria": "interface",
+      "titulo": "Acesso rápido sem arquivos recentes e pastas frequentes",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava ShowRecent=0 e ShowFrequent=0 para o Explorador de Arquivos parar de listar arquivos recentes e pastas frequentes no Acesso rápido.",
+      "o_que_nao_faz": "Não apaga o histórico que já existe nem desativa o Acesso rápido; só para de preenchê-lo.",
+      "ganho_real": "Placebo para desempenho: menos rastros do que você abriu, visíveis para quem usa o PC.",
+      "quando_usar": "Use se divide o PC com outras pessoas ou não quer o histórico recente à mostra.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+          "nome": "ShowRecent",
+          "valor_tipo": "dword",
+          "valor": "0"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+          "nome": "ShowFrequent",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+          "nome": "ShowRecent",
+          "valor_tipo": "dword",
+          "valor": "1"
+        },
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+          "nome": "ShowFrequent",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "ui_phone_link_start",
+      "categoria": "interface",
+      "titulo": "Remover o painel do Phone Link do menu Iniciar",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "build_minimo": 26100,
+      "requer_reinicio": false,
+      "requer_logoff": true,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Grava RightCompanionToggledOpen=0 para recolher o painel lateral do celular (Phone Link) no menu Iniciar do Windows 11 24H2 ou superior.",
+      "o_que_nao_faz": "Não desinstala o Phone Link nem desvincula o celular; só recolhe o painel no Iniciar.",
+      "ganho_real": "Placebo para desempenho: menu Iniciar mais compacto, sem o painel do celular.",
+      "quando_usar": "Use se não vincula o celular ao PC e quer o Iniciar mais limpo.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+          "nome": "RightCompanionToggledOpen",
+          "valor_tipo": "dword",
+          "valor": "0"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Start",
+          "nome": "RightCompanionToggledOpen",
+          "valor_tipo": "dword",
+          "valor": "1"
+        }
+      ]
+    },
+    {
+      "id": "ui_onedrive_startup",
+      "categoria": "interface",
+      "titulo": "Impedir que o OneDrive inicie junto com o Windows",
+      "risco": "seguro",
+      "anticheat_safe": true,
+      "classificacao": "placebo",
+      "justificativa_classificacao": "Não melhora FPS nem latência: é preferência de interface e conveniência. Por isso é classificado como placebo para desempenho, de forma honesta.",
+      "hardware": [
+        "all"
+      ],
+      "requer_reinicio": false,
+      "impacto_badge": "Nenhum em FPS: conforto de uso",
+      "metricas": {
+        "fps_medio": "0% (sem efeito em FPS)",
+        "fps_1_low": "Nenhum",
+        "input_lag": "Nenhum",
+        "rede_ping": "Nenhum",
+        "ram_cpu": "Nenhum mensurável"
+      },
+      "o_que_faz": "Marca a entrada de inicialização do OneDrive como desativada em StartupApproved\\Run, o mesmo efeito de desligá-lo em Configurações > Aplicativos > Inicialização. Não desinstala nada.",
+      "o_que_nao_faz": "Não desinstala o OneDrive nem apaga arquivos sincronizados; a sincronização só começa quando você abrir o OneDrive.",
+      "ganho_real": "Placebo para desempenho: um processo a menos na inicialização e menos uso de disco/rede em segundo plano ao ligar o PC.",
+      "quando_usar": "Use se não usa o OneDrive e não quer que ele sincronize ao ligar o PC.",
+      "aplicar": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run",
+          "nome": "OneDrive",
+          "valor_tipo": "binary",
+          "valor": "030000000000000000000000"
+        }
+      ],
+      "reverter": [
+        {
+          "tipo": "registry",
+          "hive": "HKCU",
+          "caminho": "Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\StartupApproved\\Run",
+          "nome": "OneDrive",
+          "valor_tipo": "binary",
+          "valor": "020000000000000000000000"
+        }
+      ]
     }
   ]
 }

@@ -127,7 +127,8 @@ public class CatalogTests
         Assert.NotEmpty(merged);
     }
 
-    private static readonly string[] CategoriasFase2 = { "cpu", "gpu", "network", "input", "debloat", "kernel" };
+    // Seis categorias de desempenho (Fase 2) + privacidade e interface (v1.4.0).
+    private static readonly string[] CategoriasFase2 = { "cpu", "gpu", "network", "input", "debloat", "kernel", "privacidade", "interface" };
 
     [Fact]
     public void Fase2_CatalogoCobreAsSeisCategoriasComPeloMenosUmTweakCada()

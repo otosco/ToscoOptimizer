@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>Tosco</AssemblyName>
-    <Version>1.3.0</Version>
+    <Version>1.4.0</Version>
     <RootNamespace>Tosco.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets/tosco.ico</ApplicationIcon>
@@ -34,6 +34,7 @@
     <EmbeddedResource Include="wwwroot\app.js" LogicalName="wwwroot/app.js" />
     <EmbeddedResource Include="Assets/tosco.ico" LogicalName="Assets/tosco.ico" />
     <EmbeddedResource Include="Data\tweaks.json" LogicalName="Data/tweaks.json" />
+    <EmbeddedResource Include="Data\apps.json" LogicalName="Data/apps.json" />
     <EmbeddedResource Include="Data\i18n\tweaks.en.json" WithCulture="false" LogicalName="Data/i18n/tweaks.en.json" />
     <EmbeddedResource Include="Data\i18n\tweaks.es.json" WithCulture="false" LogicalName="Data/i18n/tweaks.es.json" />
     <EmbeddedResource Include="wwwroot\i18n\pt-BR.json" LogicalName="wwwroot/i18n/pt-BR.json" />

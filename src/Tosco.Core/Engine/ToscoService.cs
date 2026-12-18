@@ -370,6 +370,45 @@ public sealed class ToscoService
     public object BoosterSessaoEncerrar() => _booster.EncerrarSessao();
     public object BoosterSessaoStatus() => _booster.Tick();
 
+    // ---------- Pré-visualização (dry-run) ----------
+    /// <summary>
+    /// Lista, ajuste a ajuste, o que seria alterado ao aplicar ou reverter, sem escrever nada.
+    /// modo: "aplicar" | "reverter". Respeita os mesmos bloqueios do aplicar real (anti-cheat, hardware, NVIDIA).
+    /// </summary>
+    public object Previsualizar(IEnumerable<string> ids, string modo, bool modoSeguro)
+    {
+        bool aplicar = !string.Equals(modo, "reverter", StringComparison.OrdinalIgnoreCase);
+        var lista = new List<object>();
+        int mudancas = 0, bloqueados = 0, semMudanca = 0;
+        bool reinicio = false, logoff = false;
+        foreach (var id in ids.Distinct(StringComparer.OrdinalIgnoreCase))
+        {
+            string? bloqueio = null;
+            TweakDefinition? t;
+            if (aplicar) (t, bloqueio) = Resolver(id, modoSeguro);
+            else { t = Buscar(id); if (t is null) bloqueio = Loc.T("Tweak desconhecido: {0}", id); }
+            if (t is null)
+            {
+                bloqueados++;
+                lista.Add(new { id, titulo = id, bloqueado = true, motivo = bloqueio, muda = false, itens = Array.Empty<object>() });
+                continue;
+            }
+            var itens = _engine.Preview(t, aplicar);
+            bool muda = itens.Any(i => i.Muda);
+            if (muda) { mudancas++; reinicio |= t.RequerReinicio; logoff |= t.RequerLogoff; } else semMudanca++;
+            lista.Add(new
+            {
+                id = t.Id, titulo = CatalogI18n.Titulo(t), bloqueado = false, motivo = (string?)null, muda,
+                requer_reinicio = t.RequerReinicio, requer_logoff = t.RequerLogoff, itens
+            });
+        }
+        return new { modo = aplicar ? "aplicar" : "reverter", tweaks = lista, com_mudanca = mudancas, sem_mudanca = semMudanca, bloqueados, requer_reinicio = reinicio, requer_logoff = logoff };
+    }
+
+    // ---------- Apps pré-instalados ----------
+    /// <summary>Serviço de remoção de apps (injetado pela fábrica; null nos testes que não o usam).</summary>
+    public Tosco.Core.Apps.AppsService? Apps { get; set; }
+
     // ---------- Perfis ----------
     private ProfileService? _perfis;
     public ProfileService Perfis => _perfis ??= new ProfileService(this);

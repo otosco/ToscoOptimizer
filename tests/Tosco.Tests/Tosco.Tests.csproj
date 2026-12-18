@@ -17,6 +17,7 @@
   <ItemGroup>
     <Using Include="Xunit" />
     <Content Include="..\..\src\Tosco.App\Data\tweaks.json" Link="Data\tweaks.json" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\src\Tosco.App\Data\apps.json" Link="Data\apps.json" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\src\Tosco.App\Data\i18n\*.json" Link="Data\i18n\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\src\Tosco.App\wwwroot\i18n\*.json" Link="wwwroot\i18n\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="..\..\src\Tosco.App\wwwroot\*.*" Link="wwwroot\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />

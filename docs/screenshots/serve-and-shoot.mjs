@@ -26,16 +26,20 @@ const server = http.createServer((req, res) => {
   res.end(body);
 });
 
-const shots = [
+const only = process.env.ONLY;
+const shots0 = [
   ["dashboard", "pt-BR", 1440, 900], ["catalog", "pt-BR", 1440, 1100], ["filter", "pt-BR", 1440, 1000], ["card", "pt-BR", 1440, 1000],
+  ["detail", "pt-BR", 1440, 1000], ["apps", "pt-BR", 1440, 1200], ["analise", "pt-BR", 1440, 1000], ["medicao", "pt-BR", 1440, 1200], ["light", "pt-BR", 1440, 1000],
   ["cache", "pt-BR", 1440, 1000], ["extractor", "pt-BR", 1440, 1100], ["profiles", "pt-BR", 1440, 1350],
-  ["dashboard", "en", 1440, 900], ["card", "en", 1440, 1000], ["filter", "en", 1440, 1000], ["extractor", "en", 1440, 1100]
+  ["dashboard", "en", 1440, 900], ["card", "en", 1440, 1000], ["filter", "en", 1440, 1000], ["extractor", "en", 1440, 1100], ["apps", "en", 1440, 1200],
+  ["dashboard", "es", 1440, 900], ["apps", "es", 1440, 1200]
 ];
+const shots = only ? shots0.filter((x) => x[0] === only) : shots0;
 server.listen(0, "127.0.0.1", async () => {
   const port = server.address().port;
   const prof = fs.mkdtempSync(path.join(process.env.TEMP || ".", "edgeshot-"));
   for (const [name, lang, w, h] of shots) {
-    const suffix = lang === "pt-BR" ? "" : ".en";
+    const suffix = lang === "pt-BR" ? "" : "." + lang;
     const out = path.join(here, `${name}${suffix}.png`);
     const url = `http://127.0.0.1:${port}/?shot=${name}&lang=${lang}`;
     await new Promise((ok) => spawn(edge, ["--headless=new", "--disable-gpu", "--hide-scrollbars", `--user-data-dir=${prof}`, `--window-size=${w},${h}`, "--virtual-time-budget=9000", `--screenshot=${out}`, url], { stdio: "ignore" }).on("exit", ok));

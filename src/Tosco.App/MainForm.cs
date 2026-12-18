@@ -36,6 +36,27 @@ public sealed class MainForm : Form
             });
             return escolhida;
         };
+        _bridge.SalvarArquivo = (nome, titulo) =>
+        {
+            string? caminho = null;
+            Invoke(() =>
+            {
+                using var d = new SaveFileDialog { FileName = nome, Title = titulo, Filter = "JSON (*.json)|*.json", DefaultExt = "json", OverwritePrompt = true };
+                if (d.ShowDialog(this) == DialogResult.OK) caminho = d.FileName;
+            });
+            return caminho;
+        };
+        _bridge.AbrirArquivoJson = titulo =>
+        {
+            string? caminho = null;
+            Invoke(() =>
+            {
+                using var d = new OpenFileDialog { Title = titulo, Filter = "JSON (*.json)|*.json", CheckFileExists = true };
+                if (d.ShowDialog(this) == DialogResult.OK) caminho = d.FileName;
+            });
+            return caminho;
+        };
+        _bridge.AbrirUrlLoja = uri => System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(uri) { UseShellExecute = true });
         Load += async (_, _) => await InitAsync();
         // Zero consumo em segundo plano: fechar a janela encerra o processo por completo.
         FormClosed += (_, _) =>
